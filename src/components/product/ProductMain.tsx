@@ -5,7 +5,7 @@ import { addCartLineAction } from "@/app/cart/actions";
 import { publishCartUpdate } from "@/components/cart/cart-events";
 import { formatMoney } from "@/components/commerce/Money";
 import { PdpDeal } from "@/components/promo/PdpDeal";
-import { PREORDER_DELIVERY_NOTE, promoBar } from "@/config/promo";
+import { PREORDER_DELIVERY_NOTE, promoBar, UNAVAILABLE_LABEL, UNAVAILABLE_NOTE } from "@/config/promo";
 import { itemCategory, itemId, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
 import { isPreorderVariant } from "@/lib/preorder";
 import type { ProductInfoContent } from "@/lib/product-content";
@@ -110,7 +110,7 @@ export function ProductMain({
   const available = Boolean(variant?.availableForSale);
   const preorder = isPreorderVariant(variant);
   const terms = installments(price);
-  const buyLabel = isAdding ? "Adding…" : !available ? "Sold out" : preorder ? "Pre-order now" : "Add to cart";
+  const buyLabel = isAdding ? "Adding…" : !available ? UNAVAILABLE_LABEL : preorder ? "Pre-order now" : "Add to cart";
 
   // Phone sticky bar: shown while the main buy button is off screen.
   const buyRef = useRef<HTMLDivElement>(null);
@@ -226,7 +226,7 @@ export function ProductMain({
             ) : null}
             {preorder ? <span className="nwg-pdp-badge nwg-pdp-badge--preorder">Pre-order</span> : null}
             {!available ? (
-              <span className="nwg-pdp-badge">Sold out</span>
+              <span className="nwg-pdp-badge">{UNAVAILABLE_LABEL}</span>
             ) : onSale && compareAt ? (
               <span className="nwg-pdp-badge nwg-pdp-badge--sale">
                 Save {formatMoney({ amount: (Number(compareAt.amount) - Number(price.amount)).toFixed(2), currencyCode: price.currencyCode })}
@@ -279,7 +279,7 @@ export function ProductMain({
                       if (color) {
                         return (
                           <button
-                            aria-label={`${value}${valueAvailable ? "" : " (sold out)"}`}
+                            aria-label={`${value}${valueAvailable ? "" : ` (${UNAVAILABLE_LABEL.toLowerCase()})`}`}
                             aria-pressed={isSelected}
                             className={`nwg-pdp-color-swatch${isSelected ? " is-selected" : ""}${valueAvailable ? "" : " is-disabled"}`}
                             key={value}
@@ -299,7 +299,7 @@ export function ProductMain({
                           type="button"
                         >
                           <span>{value}</span>
-                          {valueAvailable ? null : <span className="sr-only"> (sold out)</span>}
+                          {valueAvailable ? null : <span className="sr-only"> ({UNAVAILABLE_LABEL.toLowerCase()})</span>}
                         </button>
                       );
                     })}
@@ -324,6 +324,7 @@ export function ProductMain({
                 <strong>Pre-order.</strong> {PREORDER_DELIVERY_NOTE}
               </p>
             ) : null}
+            {!available ? <p className="nwg-pdp-info__preorder-note">{UNAVAILABLE_NOTE}</p> : null}
             {cartMessage ? (
               <p aria-live="polite" className={`nwg-pdp-info__cart-message${cartMessage.ok ? "" : " is-error"}`}>{cartMessage.text}</p>
             ) : null}

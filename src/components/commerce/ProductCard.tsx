@@ -21,7 +21,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
     <article className="product-card">
       <span className="product-card__badges">
         {!product.availableForSale ? (
-          <span className="product-card__badge product-card__badge--sold-out">Sold out</span>
+          <span className="product-card__badge product-card__badge--sold-out">Coming soon</span>
         ) : onSale ? (
           <span className="product-card__badge product-card__badge--sale">
             Save {formatMoney({ amount: savings.toFixed(2), currencyCode: price.currencyCode })}
