@@ -137,7 +137,7 @@ export function ClubSlider({
                       width={slide.image.width}
                     />
                   ) : null}
-                  {slide.soldOut ? <span className="club-row__badge">Sold out</span> : null}
+                  {slide.soldOut ? <span className="club-row__badge">Coming soon</span> : null}
                 </span>
                 {slide.eyebrow ? <span className="club-row__eyebrow">{slide.eyebrow}</span> : null}
                 <span className="club-row__title">{slide.title}</span>

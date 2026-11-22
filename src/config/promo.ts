@@ -12,6 +12,12 @@
 /** Shown next to every pre-order button, badge and cart line, and saved on the order line. */
 export const PREORDER_SHIP_NOTE = "Ships by Dec 1";
 
+/** Label for a variant Shopify isn't selling yet (in place of "Sold out"). */
+export const UNAVAILABLE_LABEL = "Coming soon";
+
+/** Shown under the disabled buy button for a variant that isn't selling yet. */
+export const UNAVAILABLE_NOTE = "Available in January.";
+
 /** Longer reassurance on the product page. */
 export const PREORDER_DELIVERY_NOTE = "Every pre-order ships by December 1, in plenty of time for Christmas.";
 
