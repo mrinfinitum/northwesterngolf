@@ -139,12 +139,12 @@ export async function updateCartLine(
 
 export async function removeCartLine(
   cartId: string,
-  lineId: string,
+  lineId: string | string[],
 ): Promise<ServerCart> {
   const data = await shopifyFetch<{ cartLinesRemove: CartPayload }>({
     cache: "no-store",
     query: CART_LINES_REMOVE_MUTATION,
-    variables: { cartId, lineIds: [lineId] },
+    variables: { cartId, lineIds: Array.isArray(lineId) ? lineId : [lineId] },
   });
 
   return unwrapPayload(data.cartLinesRemove);
