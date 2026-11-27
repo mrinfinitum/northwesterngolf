@@ -50,6 +50,11 @@ export function useCart(initialCart: Cart | null) {
     startTransition(async () => {
       const result = await updateCartLineAction(lineId, quantity);
       if (!result.ok || !result.cart) {
+        // A stock-limited update still returns the (capped) cart: show it.
+        if (result.cart) {
+          setCart(result.cart);
+          publishCartUpdate(result.cart, false, result.message, false);
+        }
         setError(result.message);
         setNotice("");
         return;

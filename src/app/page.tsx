@@ -13,6 +13,7 @@ import { ProofPoints } from "@/components/content/ProofPoints";
 import { Testimonials } from "@/components/content/Testimonials";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/config/seo-keywords";
 import { homepageContent } from "@/config/site";
+import { isProductPurchasable } from "@/lib/preorder";
 import { getCollection, getProducts, type Product } from "@/lib/shopify";
 import "./home.css";
 
@@ -64,7 +65,7 @@ function toSlide(product: Product): ClubSlide {
       ? { alt: image.altText || product.title, height: image.height ?? 1000, url: image.url, width: image.width ?? 1000 }
       : undefined,
     price: `${priceVaries ? "From " : ""}${formatMoney(price)}`,
-    soldOut: !product.availableForSale,
+    soldOut: !isProductPurchasable(product),
     title: product.title,
   };
 }

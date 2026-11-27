@@ -6,6 +6,7 @@ import { SHIPPING } from "@/config/shipping";
 import { siteUrl } from "@/config/site";
 import { ProductMain } from "@/components/product/ProductMain";
 import { getProductPageContent } from "@/lib/product-content";
+import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import { getProduct } from "@/lib/shopify";
 import { isRetailCartEnabled } from "@/lib/shopify/commerce-boundary";
 import { jsonLdScript, metadataTitle, openGraphBase } from "@/lib/seo";
@@ -47,7 +48,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   }
 
   const requestedVariant = typeof query.variant === "string" ? query.variant : undefined;
-  const firstVariant = product.variants.find((variant) => variant.availableForSale) ?? product.variants[0];
+  const firstVariant = product.variants.find(isPurchasable) ?? product.variants[0];
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -57,11 +58,11 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
     name: product.title,
     offers: firstVariant ? {
       "@type": "Offer",
-      availability: !firstVariant.availableForSale
-        ? "https://schema.org/OutOfStock"
-        : firstVariant.currentlyNotInStock
-          ? "https://schema.org/PreOrder"
-          : "https://schema.org/InStock",
+      availability: isPreorderVariant(firstVariant)
+        ? "https://schema.org/PreOrder"
+        : isPurchasable(firstVariant)
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
       // From /policies/refund-policy: 30 days, by mail, buyer pays return shipping.
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",

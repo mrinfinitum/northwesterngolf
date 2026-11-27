@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { isPreorderProduct } from "@/lib/preorder";
+import { isPreorderProduct, isProductPurchasable } from "@/lib/preorder";
 import type { Product } from "@/lib/shopify";
 import { formatMoney } from "./Money";
 
@@ -20,7 +20,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
   return (
     <article className="product-card">
       <span className="product-card__badges">
-        {!product.availableForSale ? (
+        {!isProductPurchasable(product) ? (
           <span className="product-card__badge product-card__badge--sold-out">Coming soon</span>
         ) : onSale ? (
           <span className="product-card__badge product-card__badge--sale">
