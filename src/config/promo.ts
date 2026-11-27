@@ -9,6 +9,12 @@
  * struck-through prices and "Save" badges. This file only sets the messaging.
  */
 
+/**
+ * Pre-order messaging on/off. When false, out-of-stock-but-sellable variants show
+ * as ordinary "Add to cart" items: no Pre-order badges, buttons, notes or cart labels.
+ */
+export const SHOW_PREORDER = false;
+
 /** Shown next to every pre-order button, badge and cart line, and saved on the order line. */
 export const PREORDER_SHIP_NOTE = "Ships by Dec 1";
 
@@ -39,10 +45,10 @@ export const promoBar: PromoBar | null = {
   endsAt: "2026-11-30T23:00:00-06:00",
   hero: {
     cta: "Shop the sets",
-    eyebrow: "John Daly Signature Sets · Now on pre-order",
-    note: "Every pre-order ships by Dec\u00a01\u00a0· Delivered before Christmas",
+    eyebrow: "John Daly Signature Sets",
+    note: "Ends Cyber Monday",
   },
   label: "Launch Event",
   offer: "20% off sitewide",
-  subline: "Pre-orders ship by Dec 1 · Delivered before Christmas",
+  subline: "John Daly Signature Sets",
 };

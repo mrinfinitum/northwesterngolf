@@ -17,7 +17,7 @@ const days = `${SHIPPING.standardDays.min}–${SHIPPING.standardDays.max}`;
 /** Product page "Shipping & Returns" accordion body. */
 export const SHIPPING_RETURNS_HTML =
   `<p><strong>Shipping:</strong> ${standard} flat-rate standard shipping to U.S. addresses (${days} business days once it ships). ` +
-  `Faster FedEx options are priced at checkout. Pre-order sets ship by the date shown on this page.</p>` +
+  `Faster FedEx options are priced at checkout.</p>` +
   `<p><strong>Returns:</strong> Easy 30-day returns and a 1-year warranty, so you can play, test and get comfortable with your clubs. ` +
   `If the set isn’t right for you, we’ll help you make it right.</p>` +
   `<p><a href="/policies/shipping-policy">Shipping policy</a> · <a href="/policies/refund-policy">Return policy</a></p>`;
@@ -37,8 +37,6 @@ export const SHIPPING_POLICY = {
 <li><strong>FedEx Ground, FedEx Home Delivery and FedEx Express Saver:</strong> priced for your address at checkout, with the estimated delivery time shown for each.</li>
 </ul>
 <p>Sales tax, where it applies, is calculated at checkout.</p>
-<h3>Pre-orders</h3>
-<p>Sets marked “Pre-order” ship by the date shown on the product page.</p>
 <h3>Tracking</h3>
 <p>When your order ships you’ll get an email with a tracking number. You can also check your order status by signing in to your account.</p>
 <h3>Damaged, lost or wrong items</h3>
