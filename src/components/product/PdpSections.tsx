@@ -7,7 +7,7 @@ import { PdpRelatedProducts } from "./PdpRelatedProducts";
 import { PdpReviews } from "./PdpReviews";
 import { PdpSocialFeed } from "./PdpSocialFeed";
 import { PdpSplitTile } from "./PdpSplitTile";
-import { PdpFeatureVideo, PdpRichText } from "./PdpStory";
+import { PdpFeatureVideo, PdpQuote, PdpRichText } from "./PdpStory";
 
 /** Renders the template sections below the main product section, in live order. */
 export function PdpSections({ handle, sections }: { handle: string; sections: PdpSection[] }) {
@@ -32,6 +32,8 @@ export function PdpSections({ handle, sections }: { handle: string; sections: Pd
         return <PdpFaq key={key} section={section} />;
       case "relatedProducts":
         return <PdpRelatedProducts handle={handle} key={key} section={section} />;
+      case "quote":
+        return <PdpQuote key={key} section={section} />;
       case "reviews":
         return <PdpReviews handle={handle} key={key} />;
       default:
