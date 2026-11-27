@@ -21,13 +21,22 @@ type CartPayload = {
 export type ServerCart = {
   id: string;
   safe: Cart;
-  /** Shopify couldn't give the requested quantity (out of stock or not enough stock). */
-  stockLimited: boolean;
+  /** Targets (cart line or merchandise IDs) Shopify couldn't give the requested quantity for. */
+  stockLimitedTargets: string[];
   warnings: string[];
 };
 
 /** Cart warning codes Shopify uses when stock can't cover the requested quantity. */
 const STOCK_WARNING_CODES = new Set(["MERCHANDISE_NOT_ENOUGH_STOCK", "MERCHANDISE_OUT_OF_STOCK"]);
+
+const baseId = (id: string) => id.split("?")[0];
+
+/** True when Shopify flagged this line's quantity as limited by stock (warnings for other lines don't count). */
+export function isStockLimited(cart: ServerCart, line: { id: string; merchandise: { id: string } } | undefined) {
+  if (!line) return false;
+  const ids = new Set([baseId(line.id), baseId(line.merchandise.id)]);
+  return cart.stockLimitedTargets.some((target) => ids.has(baseId(target)));
+}
 
 export class CartOperationError extends Error {}
 
@@ -40,7 +49,7 @@ function normalizeCart(cart: RawCart): ServerCart {
       ...safeFields,
       lines: lines.nodes,
     },
-    stockLimited: false,
+    stockLimitedTargets: [],
     warnings: [],
   };
 }
@@ -56,7 +65,9 @@ function unwrapPayload(payload: CartPayload): ServerCart {
 
   return {
     ...normalizeCart(payload.cart),
-    stockLimited: payload.warnings.some((warning) => STOCK_WARNING_CODES.has(warning.code)),
+    stockLimitedTargets: payload.warnings
+      .filter((warning) => STOCK_WARNING_CODES.has(warning.code))
+      .map((warning) => warning.target),
     warnings: payload.warnings.map((warning) => warning.message),
   };
 }
