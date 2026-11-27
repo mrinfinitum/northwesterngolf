@@ -159,7 +159,7 @@ export const pageSections: Record<string, PageSection[]> = {
     {
       type: "imageLink",
       desktop: { alt: "", height: 1019, src: cdn("Talon-SS-Homepage-1-2048x1019.webp?v=1761224238"), width: 2048 },
-      href: "/collections/talon-ss-full-set",
+      href: "/collections/all",
       mobile: { alt: "", height: 1000, src: cdn("Talon-SS-Homepage-Mobile.webp?v=1761224339"), width: 800 },
     },
     {

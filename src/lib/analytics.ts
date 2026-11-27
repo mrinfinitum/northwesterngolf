@@ -4,6 +4,8 @@
  * Purchases (and checkout steps) are reported by Shopify checkout through the same tag.
  */
 
+import { metaContentId, trackMeta } from "./meta-pixel";
+
 /** The Shopify-managed Google tag; it forwards to GA4 G-T04EQ37VVZ and the Shopify channel. */
 export const GOOGLE_TAG_ID = "GT-5R3QNQJ8";
 
@@ -30,6 +32,12 @@ export type EcommerceEvent =
   | "view_item_list";
 
 const BRAND = "Northwestern Golf";
+
+/** GA ecommerce events that have a Meta standard event (checkout steps come from Shopify checkout). */
+const META_EVENTS: Partial<Record<EcommerceEvent, string>> = {
+  add_to_cart: "AddToCart",
+  view_item: "ViewContent",
+};
 
 type Gtag = (command: "event", name: string, params: Record<string, unknown>) => void;
 
@@ -71,6 +79,17 @@ export function trackEcommerce(
     items: items.map((item) => ({ item_brand: BRAND, ...item })),
     value: Number(value.toFixed(2)),
   });
+  const metaEvent = META_EVENTS[name];
+  if (metaEvent) {
+    trackMeta(metaEvent, {
+      content_ids: items.map((item) => metaContentId(item.item_id)),
+      content_name: items[0].item_name,
+      content_type: "product",
+      contents: items.map((item) => ({ id: metaContentId(item.item_id), item_price: item.price, quantity: item.quantity })),
+      currency,
+      value: Number(value.toFixed(2)),
+    });
+  }
 }
 
 /** Junior sets vs the men's set, for GA's item category reports. */
