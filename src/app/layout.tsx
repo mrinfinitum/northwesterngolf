@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import { Barlow } from "next/font/google";
 import { GoogleTag } from "@/components/analytics/GoogleTag";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { siteUrl } from "@/config/site";
 import { GOOGLE_TAG_ID } from "@/lib/analytics";
+import { META_PIXEL_ID } from "@/lib/meta-pixel";
 import { defaultShareImage, openGraphBase } from "@/lib/seo";
 import "./globals.css";
 
-// Only production reports to Google Analytics; previews (dev.northwestern.golf) stay out of the data.
+// Only production reports to Google Analytics and Meta; previews (dev.northwestern.golf) stay out of the data.
 const isProduction = process.env.VERCEL_ENV === "production";
+// Local check of the Meta pixel: META_PIXEL_LOCAL=1 npm run dev
+const showMetaPixel = isProduction || (process.env.NODE_ENV === "development" && process.env.META_PIXEL_LOCAL === "1");
 
 const barlow = Barlow({
   display: "swap",
@@ -53,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        {showMetaPixel ? <MetaPixel id={META_PIXEL_ID} /> : null}
       </body>
       {isProduction ? <GoogleTag id={GOOGLE_TAG_ID} /> : null}
     </html>
