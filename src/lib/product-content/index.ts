@@ -66,13 +66,26 @@ export const signatureSetContents: Record<string, string[]> = {
   "mens-john-daly-signature-set": ["Driver", "3-Wood", "5-Wood", "5-PW", "Sand Wedge", "Putter", "Bag"],
 };
 
-/** The John Daly Signature Sets: default template plus their own lead-in, contents and Doral reel. */
+/** Takes the place of "You may also like" on the Signature Set pages. */
+const DALY_QUOTE: PdpSection = {
+  type: "quote",
+  quote: "Grip it and rip it.",
+  attribution: "John Daly",
+  caption: "Two-time major champion",
+  image: "/images/daly/jd-caricature-white-sm.png",
+};
+
+/** The John Daly Signature Sets: default template plus their own lead-in, contents, Doral reel and Daly quote. */
 function signatureSetTemplate(id: string, introHtml: string, video: PdpSection): ProductPageTemplate {
   return {
     ...DEFAULT_TEMPLATE,
     id,
     info: { ...DEFAULT_TEMPLATE.info, introHtml },
-    sections: DEFAULT_TEMPLATE.sections.map((section) => (section.type === "featureVideo" ? video : section)),
+    sections: DEFAULT_TEMPLATE.sections.map((section) => {
+      if (section.type === "featureVideo") return video;
+      if (section.type === "relatedProducts") return DALY_QUOTE;
+      return section;
+    }),
   };
 }
 

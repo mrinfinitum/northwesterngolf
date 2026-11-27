@@ -92,6 +92,17 @@ export type RelatedProductsSection = {
   handles: string[];
 };
 
+/** A pull quote, e.g. John Daly on the Signature Set pages. */
+export type QuoteSection = {
+  type: "quote";
+  quote: string;
+  attribution: string;
+  /** Small caption under the name. */
+  caption?: string;
+  /** Optional mark shown above the quote (e.g. the Daly caricature). */
+  image?: string;
+};
+
 export type ReviewsSection = {
   type: "reviews";
 };
@@ -106,6 +117,7 @@ export type PdpSection =
   | FeatureVideoSection
   | FaqSection
   | RelatedProductsSection
+  | QuoteSection
   | ReviewsSection;
 
 export type ProductPageTemplate = {
