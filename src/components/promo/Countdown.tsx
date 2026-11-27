@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { PromoBar } from "@/config/promo";
 
 const UNITS = [
   { long: "Days", ms: 86_400_000, short: "days" },
@@ -9,17 +10,31 @@ const UNITS = [
   { long: "Seconds", ms: 1_000, short: "sec" },
 ] as const;
 
-/** Milliseconds left until `endsAt`, ticking every second. Null until mounted (server and first paint). */
-export function useRemaining(endsAt: number | null) {
+/**
+ * The promo event running now (first whose end is still ahead) and the milliseconds
+ * left on it. Before mount (server and first paint) it's the first event with
+ * `remaining` null; `promo` is null once every event has ended.
+ */
+export function useActivePromo(promos: PromoBar[]) {
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
-    if (endsAt === null) return;
     const tick = () => setNow(Date.now());
     tick();
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
-  }, [endsAt]);
-  return endsAt === null || now === null ? null : Math.max(0, endsAt - now);
+  }, []);
+  if (now === null) return { endsAt: endOf(promos[0]), promo: promos[0] ?? null, remaining: null };
+  const promo = promos.find((candidate) => {
+    const end = endOf(candidate);
+    return end === null || end > now;
+  });
+  if (!promo) return { endsAt: null, promo: null, remaining: 0 };
+  const endsAt = endOf(promo);
+  return { endsAt, promo, remaining: endsAt === null ? null : endsAt - now };
+}
+
+function endOf(promo: PromoBar | undefined) {
+  return promo?.endsAt ? Date.parse(promo.endsAt) : null;
 }
 
 /** Boxed DD:HH:MM:SS clock. Shows "--" before mount so the layout never jumps. */

@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Countdown, endsLabel, useRemaining } from "@/components/promo/Countdown";
+import { Countdown, endsLabel, useActivePromo } from "@/components/promo/Countdown";
 import type { PromoBar as PromoBarContent } from "@/config/promo";
 
-export function PromoBar({ promo }: { promo: PromoBarContent }) {
-  const endsAt = promo.endsAt ? Date.parse(promo.endsAt) : null;
-  const remaining = useRemaining(endsAt);
-  if (remaining === 0) return null;
+export function PromoBar({ promos }: { promos: PromoBarContent[] }) {
+  const { endsAt, promo, remaining } = useActivePromo(promos);
+  if (!promo) return null;
 
   return (
     <Link className="promo-bar" href={promo.cta.href}>

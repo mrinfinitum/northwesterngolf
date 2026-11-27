@@ -1,6 +1,6 @@
 "use client";
 
-import { useRemaining } from "@/components/promo/Countdown";
+import { useActivePromo } from "@/components/promo/Countdown";
 import type { PromoBar } from "@/config/promo";
 
 const pad = (value: number) => String(value).padStart(2, "0");
@@ -18,10 +18,9 @@ function compact(remaining: number) {
  * Launch Event strip under the product price: the offer plus a live "ends in" clock.
  * Shown only while the product is on sale and the event hasn't ended.
  */
-export function PdpDeal({ percentOff, promo }: { percentOff: number; promo: PromoBar }) {
-  const endsAt = promo.endsAt ? Date.parse(promo.endsAt) : null;
-  const remaining = useRemaining(endsAt);
-  if (remaining === 0) return null;
+export function PdpDeal({ percentOff, promos }: { percentOff: number; promos: PromoBar[] }) {
+  const { endsAt, promo, remaining } = useActivePromo(promos);
+  if (!promo) return null;
 
   return (
     <p className="nwg-pdp-deal">
