@@ -1,6 +1,7 @@
 import { formatMoney } from "@/components/commerce/Money";
 import { siteUrl, socialLinks } from "@/config/site";
 import { signatureSetContents } from "@/lib/product-content";
+import { isProductPurchasable } from "@/lib/preorder";
 import { getProducts, isShopifyConfigured, type Product } from "@/lib/shopify";
 
 // llms.txt (https://llmstxt.org): a plain-markdown map of the site for AI assistants.
@@ -15,7 +16,7 @@ function price(product: Product) {
 function productEntry(product: Product) {
   const contents = signatureSetContents[product.handle];
   const lines = [
-    `- [${product.title}](${siteUrl}/products/${product.handle}): ${price(product)}${product.availableForSale ? "" : " (currently sold out)"}. ${product.description.trim()}`,
+    `- [${product.title}](${siteUrl}/products/${product.handle}): ${price(product)}${isProductPurchasable(product) ? "" : " (currently sold out)"}. ${product.description.trim()}`,
   ];
   if (contents) lines.push(`  - In the set: ${contents.join(", ")}`);
   return lines.join("\n");

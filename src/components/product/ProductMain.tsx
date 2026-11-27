@@ -7,7 +7,7 @@ import { formatMoney } from "@/components/commerce/Money";
 import { PdpDeal } from "@/components/promo/PdpDeal";
 import { PREORDER_DELIVERY_NOTE, promoBar, UNAVAILABLE_LABEL, UNAVAILABLE_NOTE } from "@/config/promo";
 import { itemCategory, itemId, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
-import { isPreorderVariant } from "@/lib/preorder";
+import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import type { ProductInfoContent } from "@/lib/product-content";
 import type { Money, Product, ProductVariant } from "@/lib/shopify";
 import { ChevronSmallIcon, InfoCircleIcon, OfferIcon, ShopPayLogo } from "./icons";
@@ -91,7 +91,7 @@ export function ProductMain({
 }) {
   const requestedVariant = product.variants.find((variant) => numericVariantId(variant.id) === initialVariantId);
   const initialVariant =
-    requestedVariant ?? product.variants.find((variant) => variant.availableForSale) ?? product.variants[0];
+    requestedVariant ?? product.variants.find(isPurchasable) ?? product.variants[0];
   const [selected, setSelected] = useState<Record<string, string>>(initialVariant ? optionMap(initialVariant) : {});
   const [hasSelectedVariant, setHasSelectedVariant] = useState(false);
   const media = product.images;
@@ -107,7 +107,7 @@ export function ProductMain({
   const price = variant?.price ?? product.priceRange.minVariantPrice;
   const compareAt = variant?.compareAtPrice;
   const onSale = Boolean(compareAt && Number(compareAt.amount) > Number(price.amount));
-  const available = Boolean(variant?.availableForSale);
+  const available = isPurchasable(variant);
   const preorder = isPreorderVariant(variant);
   const terms = installments(price);
   const buyLabel = isAdding ? "Adding…" : !available ? UNAVAILABLE_LABEL : preorder ? "Pre-order now" : "Add to cart";
@@ -273,7 +273,7 @@ export function ProductMain({
                       const matches = (candidate: ProductVariant) =>
                         candidate.selectedOptions.some((item) => item.name === option.name && item.value === value) &&
                         previous.every((prev) => candidate.selectedOptions.some((item) => item.name === prev.name && item.value === selected[prev.name]));
-                      const valueAvailable = product.variants.some((candidate) => candidate.availableForSale && matches(candidate));
+                      const valueAvailable = product.variants.some((candidate) => isPurchasable(candidate) && matches(candidate));
                       const isSelected = selected[option.name] === value;
                       const color = option.swatches[value];
                       if (color) {

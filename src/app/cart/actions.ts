@@ -16,6 +16,7 @@ import { PREORDER_SHIP_NOTE } from "@/config/promo";
 import { getStoreDomain } from "@/lib/shopify";
 import { isRetailCartEnabled } from "@/lib/shopify/commerce-boundary";
 import type {
+  Cart,
   CartActionResult,
   CheckoutActionResult,
 } from "@/lib/shopify/types";
@@ -68,6 +69,10 @@ function expectedCheckoutUrl(value: string) {
   }
 }
 
+function lineFor(lines: Cart["lines"] | undefined, merchandiseId: string) {
+  return lines?.find((line) => line.merchandise.id === merchandiseId);
+}
+
 async function currentServerCart() {
   const cartId = await readCartId();
   if (!cartId) return null;
@@ -109,17 +114,40 @@ export async function addCartLineAction(
   try {
     const cartId = await readCartId();
     let cart;
+    // How many of this item were already in the cart, so a stock-limited add can be undone.
+    let previousQuantity = 0;
 
     if (cartId) {
       try {
+        const existing = await getCartById(cartId);
+        previousQuantity = lineFor(existing?.safe.lines, merchandiseId)?.quantity ?? 0;
         cart = await addCartLine(cartId, merchandiseId, quantity, attributes);
       } catch (error) {
         const existing = await getCartById(cartId).catch(() => null);
         if (existing) throw error;
+        previousQuantity = 0;
         cart = await createCart(merchandiseId, quantity, attributes);
       }
     } else {
       cart = await createCart(merchandiseId, quantity, attributes);
+    }
+
+    if (cart.stockLimited) {
+      // Never leave a partial or out-of-stock add in the cart: put the line back as it was.
+      const line = lineFor(cart.safe.lines, merchandiseId);
+      if (line && line.quantity !== previousQuantity) {
+        cart = previousQuantity > 0
+          ? await updateCartLine(cart.id, line.id, previousQuantity)
+          : await removeCartLine(cart.id, line.id);
+      }
+      await writeCartId(cart.id);
+      return {
+        cart: cart.safe,
+        message: previousQuantity > 0
+          ? `Sorry, we don't have more of this set in stock. Your cart already has ${previousQuantity}.`
+          : "Sorry, this set is out of stock right now.",
+        ok: false,
+      };
     }
 
     await writeCartId(cart.id);
@@ -143,6 +171,17 @@ export async function updateCartLineAction(
     if (!cartId) return { cart: null, message: "Your cart has expired.", ok: false };
     const cart = await updateCartLine(cartId, lineId, quantity);
     await writeCartId(cart.id);
+    if (cart.stockLimited) {
+      // Shopify caps the line at what's in stock; show that cart and say why.
+      const line = cart.safe.lines.find((candidate) => candidate.id === lineId);
+      return {
+        cart: cart.safe,
+        message: line
+          ? `Sorry, only ${line.quantity} of this set ${line.quantity === 1 ? "is" : "are"} in stock.`
+          : "Sorry, this set is out of stock right now.",
+        ok: false,
+      };
+    }
     return { cart: cart.safe, message: cart.warnings[0] || "Cart updated.", ok: true };
   } catch (error) {
     return { cart: null, message: messageFor(error), ok: false };

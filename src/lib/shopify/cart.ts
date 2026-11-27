@@ -21,8 +21,13 @@ type CartPayload = {
 export type ServerCart = {
   id: string;
   safe: Cart;
+  /** Shopify couldn't give the requested quantity (out of stock or not enough stock). */
+  stockLimited: boolean;
   warnings: string[];
 };
+
+/** Cart warning codes Shopify uses when stock can't cover the requested quantity. */
+const STOCK_WARNING_CODES = new Set(["MERCHANDISE_NOT_ENOUGH_STOCK", "MERCHANDISE_OUT_OF_STOCK"]);
 
 export class CartOperationError extends Error {}
 
@@ -35,6 +40,7 @@ function normalizeCart(cart: RawCart): ServerCart {
       ...safeFields,
       lines: lines.nodes,
     },
+    stockLimited: false,
     warnings: [],
   };
 }
@@ -50,6 +56,7 @@ function unwrapPayload(payload: CartPayload): ServerCart {
 
   return {
     ...normalizeCart(payload.cart),
+    stockLimited: payload.warnings.some((warning) => STOCK_WARNING_CODES.has(warning.code)),
     warnings: payload.warnings.map((warning) => warning.message),
   };
 }
