@@ -69,7 +69,7 @@ export const signatureSetContents: Record<string, string[]> = {
 /** Takes the place of "You may also like" on the Signature Set pages. */
 const DALY_QUOTE: PdpSection = {
   type: "quote",
-  quote: "Grip it and rip it.",
+  quote: "Northwestern Golf is part of golf history, and I’m proud to help bring it back.",
   attribution: "John Daly",
   caption: "Two-time major champion",
   image: "/images/daly/jd-caricature-white-sm.png",
