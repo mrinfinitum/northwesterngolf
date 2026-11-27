@@ -2,17 +2,16 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Countdown, endsLabel, useRemaining } from "@/components/promo/Countdown";
+import { Countdown, endsLabel, useActivePromo } from "@/components/promo/Countdown";
 import type { PromoBar } from "@/config/promo";
 
 /**
  * Launch Event panel over the homepage video. Falls back to the regular hero
  * copy (`children`) once the countdown runs out.
  */
-export function HeroPromo({ children, promo }: { children: ReactNode; promo: PromoBar }) {
-  const endsAt = promo.endsAt ? Date.parse(promo.endsAt) : null;
-  const remaining = useRemaining(endsAt);
-  if (remaining === 0) return children;
+export function HeroPromo({ children, promos }: { children: ReactNode; promos: PromoBar[] }) {
+  const { endsAt, promo, remaining } = useActivePromo(promos);
+  if (!promo) return children;
 
   return (
     <div className="hero-promo">

@@ -5,7 +5,7 @@ import { addCartLineAction } from "@/app/cart/actions";
 import { publishCartUpdate } from "@/components/cart/cart-events";
 import { formatMoney } from "@/components/commerce/Money";
 import { PdpDeal } from "@/components/promo/PdpDeal";
-import { PREORDER_DELIVERY_NOTE, promoBar, UNAVAILABLE_LABEL, UNAVAILABLE_NOTE } from "@/config/promo";
+import { PREORDER_DELIVERY_NOTE, promoEvents, UNAVAILABLE_LABEL, UNAVAILABLE_NOTE } from "@/config/promo";
 import { itemCategory, itemId, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import type { ProductInfoContent } from "@/lib/product-content";
@@ -242,10 +242,10 @@ export function ProductMain({
             ) : null}
           </div>
 
-          {promoBar && onSale && compareAt && available ? (
+          {promoEvents.length > 0 && onSale && compareAt && available ? (
             <PdpDeal
               percentOff={Math.round((1 - Number(price.amount) / Number(compareAt.amount)) * 100)}
-              promo={promoBar}
+              promos={promoEvents}
             />
           ) : null}
 

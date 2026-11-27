@@ -1,4 +1,4 @@
-import { promoBar } from "@/config/promo";
+import { promoEvents } from "@/config/promo";
 import { accountUrl } from "@/config/site";
 import { AccountIcon } from "@/components/ui/icons";
 import { isRetailCartEnabled } from "@/lib/shopify/commerce-boundary";
@@ -16,7 +16,7 @@ export async function Header() {
 
   return (
     <>
-    {promoBar ? <PromoBar promo={promoBar} /> : null}
+    {promoEvents.length > 0 ? <PromoBar promos={promoEvents} /> : null}
     <HeaderFrame>
       <div className="site-header__wrapper">
         <div className="site-header__main-nav">

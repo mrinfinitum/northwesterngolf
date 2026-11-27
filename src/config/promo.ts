@@ -38,17 +38,37 @@ export type PromoBar = {
   subline: string;
 };
 
-/** Bar above the header. Set to null to hide it. */
-export const promoBar: PromoBar | null = {
-  cta: { href: "/collections/all", label: "Shop sets" },
-  // Cyber Monday, 11:00 PM Central (CST).
-  endsAt: "2026-11-30T23:00:00-06:00",
-  hero: {
-    cta: "Shop the sets",
-    eyebrow: "John Daly Signature Sets",
-    note: "Ends Cyber Monday",
+/**
+ * Promo events in order. The site shows the first one that hasn't ended yet and
+ * switches to the next when its countdown runs out (no deploy needed). Once the
+ * last one ends, the bar, hero panel and product-page strip hide themselves.
+ * Empty the list to hide them all.
+ */
+export const promoEvents: PromoBar[] = [
+  {
+    cta: { href: "/collections/all", label: "Shop sets" },
+    // Cyber Monday, 11:00 PM Central (CST).
+    endsAt: "2026-11-30T23:00:00-06:00",
+    hero: {
+      cta: "Shop the sets",
+      eyebrow: "John Daly Signature Sets",
+      note: "Ends Cyber Monday",
+    },
+    label: "Launch Event",
+    offer: "20% off sitewide",
+    subline: "John Daly Signature Sets",
   },
-  label: "Launch Event",
-  offer: "20% off sitewide",
-  subline: "John Daly Signature Sets",
-};
+  {
+    cta: { href: "/collections/all", label: "Shop sets" },
+    // Wednesday Dec 2, 11:59 PM Eastern, matching the Meta campaign end.
+    endsAt: "2026-12-02T23:59:00-05:00",
+    hero: {
+      cta: "Shop the sets",
+      eyebrow: "John Daly Signature Sets",
+      note: "Ends Wednesday",
+    },
+    label: "Extended Launch Event",
+    offer: "20% off sitewide",
+    subline: "John Daly Signature Sets",
+  },
+];
