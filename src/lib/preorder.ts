@@ -1,8 +1,9 @@
+import { SHOW_PREORDER } from "@/config/promo";
 import type { Product, ProductVariant } from "@/lib/shopify/types";
 
 /** Sellable with no stock on hand: Shopify's "Continue selling when out of stock". */
 export function isPreorderVariant(variant: Pick<ProductVariant, "availableForSale" | "currentlyNotInStock"> | null | undefined) {
-  return Boolean(variant?.availableForSale && variant.currentlyNotInStock);
+  return SHOW_PREORDER && Boolean(variant?.availableForSale && variant.currentlyNotInStock);
 }
 
 /** Every sellable variant is a pre-order (nothing ships today). */
