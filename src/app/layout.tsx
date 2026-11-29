@@ -36,7 +36,11 @@ const metadataOrigin =
 export const metadata: Metadata = {
   metadataBase: new URL(metadataOrigin),
   // Google Search Console token carried over from the Shopify theme so the existing property stays verified.
-  verification: { google: "wLqi7euXlFlDl5Mya7GEWBaUAvHOteY6_saJvnYqcoA" },
+  // Meta Business Manager domain verification for northwestern.golf (Brand Safety → Domains).
+  verification: {
+    google: "wLqi7euXlFlDl5Mya7GEWBaUAvHOteY6_saJvnYqcoA",
+    other: { "facebook-domain-verification": "3nk2qavm7q17dlwcswxbrwnj0f1t7q" },
+  },
   title: {
     default: "Northwestern Golf",
     template: "%s | Northwestern Golf",
