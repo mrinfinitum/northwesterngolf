@@ -227,8 +227,6 @@ button:hover > .circle-chevron { background: var(--color-brand); color: var(--co
 .promo-bar__label, .promo-bar__offer { font-size: 1.125rem; font-weight: 800; letter-spacing: 0.06em; line-height: 1.5; text-transform: uppercase; }
 .promo-bar__offer { color: var(--color-campaign); }
 .promo-bar__subline { color: rgb(255 255 255 / 0.82); flex-basis: 100%; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; }
-.promo-bar__timer { align-items: center; display: inline-flex; gap: 10px; }
-.promo-bar__timer-label { white-space: nowrap; color: rgb(255 255 255 / 0.82); font-size: 0.65625rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
 .promo-clock { display: inline-flex; }
 .promo-clock__group { align-items: flex-start; display: inline-flex; }
 .promo-clock__unit { align-items: center; display: inline-flex; flex-direction: column; }
@@ -239,14 +237,12 @@ button:hover > .circle-chevron { background: var(--color-brand); color: var(--co
 .promo-bar:hover .promo-bar__cta { background: #fff; }
 @media (min-width: 1000px) {
   .promo-bar { flex-wrap: nowrap; }
-  .promo-bar__headline { justify-content: flex-start; }
   .promo-bar__subline { flex-basis: auto; font-size: 0.8125rem; }
 }
 @media (max-width: 699px) {
   .promo-bar { gap: 8px 16px; padding-block: 10px 12px; }
   .promo-bar__headline { flex-basis: 100%; }
   .promo-bar__label, .promo-bar__offer { font-size: 1rem; }
-  .promo-bar__timer-label { display: none; }
   .promo-bar__cta { font-size: 0.75rem; line-height: 32px; padding: 0 12px; }
   .promo-bar__subline { font-size: 0.6875rem; }
 }

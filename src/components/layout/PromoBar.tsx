@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Countdown, endsLabel, useActivePromo } from "@/components/promo/Countdown";
+import { useActivePromo } from "@/components/promo/Countdown";
 import type { PromoBar as PromoBarContent } from "@/config/promo";
 
 export function PromoBar({ promos }: { promos: PromoBarContent[] }) {
-  const { endsAt, promo, remaining } = useActivePromo(promos);
+  // No countdown here: the bar only names the offer. Hero and product pages keep the timer.
+  const { promo } = useActivePromo(promos);
   if (!promo) return null;
 
   return (
@@ -15,13 +16,6 @@ export function PromoBar({ promos }: { promos: PromoBarContent[] }) {
         <span className="promo-bar__offer">{promo.offer}</span>
         <span className="promo-bar__subline">{promo.subline}</span>
       </span>
-      {endsAt ? (
-        <span className="promo-bar__timer">
-          <span aria-hidden="true" className="promo-bar__timer-label">Ends in</span>
-          <span className="sr-only">Ends {endsLabel(endsAt)}</span>
-          <Countdown remaining={remaining} />
-        </span>
-      ) : null}
       <span className="promo-bar__cta">
         {promo.cta.label}
         <svg aria-hidden="true" height="10" viewBox="0 0 18 10" width="14">
