@@ -110,7 +110,11 @@ export async function POST(request: NextRequest) {
           headers: { "content-type": "application/json" },
           method: "POST",
         });
-        if (!response.ok) console.error("Meta CAPI", response.status, (await response.text()).slice(0, 500));
+        // One line per event either way, so Vercel's runtime logs show what Meta answered
+        // (events_received on success, the Graph error otherwise).
+        const reply = (await response.text()).slice(0, 300);
+        if (response.ok) console.info("Meta CAPI ok", event, reply);
+        else console.error("Meta CAPI", response.status, event, reply);
       } catch (error) {
         console.error("Meta CAPI request failed", error);
       }
