@@ -436,6 +436,25 @@
 }
 .nwg-pdp-buy.is-subdued { background: rgb(var(--pdp-text) / 0.1); color: rgb(var(--pdp-text)); }
 .nwg-pdp-buy:disabled { cursor: not-allowed; }
+/* Secondary "Buy it now": straight to checkout, outlined so Add to cart stays the main action. */
+.nwg-pdp-buy--now {
+  background: transparent;
+  border: 2px solid rgb(var(--pdp-text));
+  color: rgb(var(--pdp-text));
+  margin-top: 10px;
+  padding-block: 14px;
+}
+
+/* Phones: price, options and the buy buttons come straight after the title; the
+   intro copy, GOVX bar and accordions move below them. Flex column, so block
+   margins no longer collapse: keep only the top margin on each block. */
+@media (max-width: 999px) {
+  .nwg-pdp-info { display: flex; flex-direction: column; }
+  .nwg-pdp-info > * { margin-bottom: 0; }
+  .nwg-pdp-info > .nwg-pdp-info__intro,
+  .nwg-pdp-info > .nwg-pdp-govx,
+  .nwg-pdp-info > .nwg-pdp-accordions { order: 1; }
+}
 .nwg-pdp-info__cart-message { font-size: 14px; margin-top: 12px; }
 .nwg-pdp-info__cart-message.is-error { color: #c21f1f; }
 .nwg-pdp-info__preorder-note { font-size: 14px; line-height: 1.4; margin: 12px 0 0; }

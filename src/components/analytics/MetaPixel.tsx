@@ -17,8 +17,8 @@ n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 if (${OPTED_OUT_EXPRESSION}) fbq('consent', 'revoke');
-fbq('init', ${JSON.stringify(id)});
-fbq('track', 'PageView');`;
+fbq('init', ${JSON.stringify(id)});`;
+  // PageView (with its event ID for the Conversions API copy) comes from MetaPixelPageViews.
 
   return (
     <>

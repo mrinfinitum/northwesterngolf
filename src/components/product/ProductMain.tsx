@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useTransition, type CSSProperties } from "react";
-import { addCartLineAction } from "@/app/cart/actions";
+import { addCartLineAction, getCheckoutUrlAction } from "@/app/cart/actions";
 import { publishCartUpdate } from "@/components/cart/cart-events";
 import { formatMoney } from "@/components/commerce/Money";
 import { PdpDeal } from "@/components/promo/PdpDeal";
 import { PREORDER_DELIVERY_NOTE, promoEvents, UNAVAILABLE_LABEL, UNAVAILABLE_NOTE } from "@/config/promo";
-import { itemCategory, itemId, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
+import { decorateForCrossDomain, itemCategory, itemId, trackCart, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import type { ProductInfoContent } from "@/lib/product-content";
 import type { Money, Product, ProductVariant } from "@/lib/shopify";
@@ -100,6 +100,7 @@ export function ProductMain({
   const [activeMediaIndex, setActiveMediaIndex] = useState(initialMediaIndex);
   const [cartMessage, setCartMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [isAdding, startAdding] = useTransition();
+  const [isBuying, startBuying] = useTransition();
 
   const variant =
     product.variants.find((candidate) => candidate.selectedOptions.every((option) => selected[option.name] === option.value)) ??
@@ -122,15 +123,16 @@ export function ProductMain({
     observer.observe(target);
     return () => observer.disconnect();
   }, []);
-  // The option that actually varies (Flex, Hand); the sticky bar asks for it before adding.
+  // The option that actually varies (Flex, Hand); the sticky bar names the one it will add.
   const choiceName = useMemo(() => {
     const names = product.variants[0]?.selectedOptions.map((option) => option.name) ?? [];
     return names.find((name) => new Set(product.variants.map((item) => item.selectedOptions.find((option) => option.name === name)?.value)).size > 1);
   }, [product.variants]);
-  const needsChoice = Boolean(choiceName) && !hasSelectedVariant;
 
+  // One tap adds the selected variant (the first in-stock one by default). Only a
+  // variant that can't be bought sends the shopper back up to the options.
   function stickyBuy() {
-    if (needsChoice) {
+    if (!available) {
       buyRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
       return;
     }
@@ -182,6 +184,28 @@ export function ProductMain({
           gaItem(product, variant),
         ]);
       }
+    });
+  }
+
+  // Buy now: add this set and go straight to Shopify checkout (skips the cart drawer).
+  function buyNow() {
+    if (!variant || !cartEnabled || !available) return;
+    setCartMessage(null);
+    startBuying(async () => {
+      const added = await addCartLineAction(variant.id, 1, preorder);
+      if (!added.ok || !added.cart) {
+        setCartMessage({ ok: false, text: added.message });
+        return;
+      }
+      trackEcommerce("add_to_cart", variant.price.currencyCode, [gaItem(product, variant)]);
+      const checkout = await getCheckoutUrlAction();
+      if (!checkout.ok || !checkout.url) {
+        publishCartUpdate(added.cart, true, added.message);
+        setCartMessage({ ok: false, text: checkout.message });
+        return;
+      }
+      trackCart("begin_checkout", added.cart);
+      window.location.assign(decorateForCrossDomain(checkout.url));
     });
   }
 
@@ -319,6 +343,11 @@ export function ProductMain({
             >
               {buyLabel}
             </button>
+            {available && cartEnabled ? (
+              <button className="nwg-pdp-buy nwg-pdp-buy--now" disabled={isAdding || isBuying} onClick={buyNow} type="button">
+                {isBuying ? "Opening checkout…" : "Buy it now"}
+              </button>
+            ) : null}
             {preorder ? (
               <p className="nwg-pdp-info__preorder-note">
                 <strong>Pre-order.</strong> {PREORDER_DELIVERY_NOTE}
@@ -371,15 +400,15 @@ export function ProductMain({
         <div className="nwg-pdp-sticky__price">
           <strong>{formatMoney(price)}</strong>
           {onSale && compareAt ? <s>{formatMoney(compareAt)}</s> : null}
-          {choiceName && hasSelectedVariant ? <span>{selected[choiceName]}</span> : null}
+          {choiceName && available ? <span>{choiceName}: {selected[choiceName]}</span> : null}
         </div>
         <button
           className="nwg-pdp-sticky__button"
-          disabled={!cartEnabled || !available || isAdding}
+          disabled={!cartEnabled || isAdding || isBuying}
           onClick={stickyBuy}
           type="button"
         >
-          {needsChoice && available ? `Choose ${choiceName}` : buyLabel}
+          {available ? buyLabel : `Choose ${choiceName ?? "option"}`}
         </button>
       </div>
     </section>
