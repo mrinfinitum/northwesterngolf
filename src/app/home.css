@@ -39,12 +39,7 @@
 .home-hero .hero-promo__eyebrow { color: #e2e2e2; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.16em; line-height: 1.4; margin: 0 0 18px; text-shadow: none; text-transform: uppercase; }
 .home-hero .hero-promo__title { font-size: clamp(3.5rem, 7.5vw, 7rem); font-weight: 800; letter-spacing: -0.01em; line-height: 0.92; margin: 0; text-shadow: 0 2px 24px rgb(0 0 0 / 35%); text-transform: uppercase; text-wrap: balance; }
 .hero-promo__offer { color: var(--color-campaign); display: block; font-size: 0.42em; letter-spacing: 0.01em; line-height: 1; margin-top: 0.3em; }
-.hero-promo__timer { backdrop-filter: blur(4px); background: rgb(0 0 0 / 55%); border: 1px solid rgb(255 255 255 / 14%); border-radius: 6px; margin-top: 32px; padding: 20px 28px 18px; }
-.hero-promo__timer-label { font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.14em; margin: 0 0 12px; text-transform: uppercase; }
-.hero-promo .promo-clock__digits { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 22%); font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 800; line-height: 1.1; min-width: 1.6em; padding: 10px 6px 8px; }
-.hero-promo .promo-clock__name { color: #9a9a9a; font-size: 0.625rem; margin-top: 8px; }
-.hero-promo .promo-clock__colon { color: #888; font-size: clamp(1.75rem, 3.2vw, 2.75rem); padding: 10px 6px 0; }
-.hero-promo__note { text-wrap: balance; color: #e2e2e2; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.02em; margin: 20px 0 0; }
+.hero-promo__note { text-wrap: balance; color: #e2e2e2; font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.02em; margin: 24px 0 0; }
 .hero-promo__cta { align-items: center; background: var(--color-campaign); border-radius: 2px; color: #0a0a0a; display: inline-flex; font-size: 1rem; font-weight: 800; gap: 12px; letter-spacing: 0.1em; line-height: 58px; margin-top: 24px; padding: 0 38px; text-transform: uppercase; transition: background 200ms; }
 .hero-promo__cta:hover { background: #fff; }
 
@@ -54,9 +49,6 @@
   .home-hero--promo { display: flex; align-items: center; }
   .home-hero .hero-promo__eyebrow { font-size: 0.6875rem; letter-spacing: 0.12em; }
   .home-hero .hero-promo__title { font-size: 3.25rem; }
-  .hero-promo__timer { padding: 14px 14px 12px; }
-  .hero-promo .promo-clock__digits { font-size: 1.875rem; }
-  .hero-promo .promo-clock__colon { font-size: 1.5rem; padding-inline: 3px; }
   .hero-promo__note { font-size: 0.8125rem; }
   .hero-promo__cta { line-height: 52px; padding: 0 28px; font-size: 0.9375rem; }
 }
