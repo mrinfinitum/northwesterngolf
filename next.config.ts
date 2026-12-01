@@ -23,11 +23,15 @@ const GOOGLE_SCRIPT = " https://*.googletagmanager.com https://www.googleadservi
 const GOOGLE_IMG = " https://*.google-analytics.com https://*.googletagmanager.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://www.google.com";
 const GOOGLE_CONNECT = " https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://googleads.g.doubleclick.net https://stats.g.doubleclick.net https://www.google.com https://pagead2.googlesyndication.com https://www.merchant-center-analytics.goog";
 const GOOGLE_FRAME = "https://td.doubleclick.net https://www.googletagmanager.com";
-// Meta pixel: fbevents.js from connect.facebook.net, events to www.facebook.com/tr (image or beacon).
+// Meta pixel: fbevents.js from connect.facebook.net, events to www.facebook.com/tr (image, beacon or form post).
 // https://developers.facebook.com/docs/meta-pixel/advanced/content-security-policy
 const META_SCRIPT = " https://connect.facebook.net";
 const META_IMG = " https://www.facebook.com";
 const META_CONNECT = " https://connect.facebook.net https://www.facebook.com";
+// Larger pixel events (content IDs, event IDs) don't fit a GET: fbevents.js posts them
+// through a hidden form into a hidden www.facebook.com iframe, which needs both of these.
+const META_FRAME = " https://www.facebook.com";
+const META_FORM = " https://www.facebook.com";
 
 // Static rendering is kept, so scripts use 'unsafe-inline' rather than per-request
 // nonces (Next.js "Without Nonces" CSP); everything else is locked to known origins.
@@ -39,10 +43,10 @@ const contentSecurityPolicy = [
   `media-src 'self' ${MEDIA_ORIGINS}`,
   `font-src 'self'${isPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
   `connect-src 'self'${GOOGLE_CONNECT}${META_CONNECT}${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}${isDev ? " ws:" : ""}`,
-  `frame-src ${GOOGLE_FRAME}${isPreview ? " https://vercel.live" : ""}`,
+  `frame-src ${GOOGLE_FRAME}${META_FRAME}${isPreview ? " https://vercel.live" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
-  `form-action 'self'`,
+  `form-action 'self'${META_FORM}`,
   "frame-ancestors 'none'",
   "upgrade-insecure-requests",
 ].join("; ");
