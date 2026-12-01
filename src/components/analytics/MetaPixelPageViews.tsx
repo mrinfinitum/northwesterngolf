@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { trackMeta } from "@/lib/meta-pixel";
 
-/** The init script tracks the first page view; this tracks client-side navigations. */
+/** One PageView per page: the first load and every client-side navigation. */
 export function MetaPixelPageViews() {
   const pathname = usePathname();
-  const tracked = useRef(pathname);
+  const tracked = useRef<string | null>(null);
   useEffect(() => {
     if (tracked.current === pathname) return;
     tracked.current = pathname;
