@@ -5,7 +5,7 @@ import { useActivePromo } from "@/components/promo/Countdown";
 import type { PromoBar as PromoBarContent } from "@/config/promo";
 
 export function PromoBar({ promos }: { promos: PromoBarContent[] }) {
-  // No countdown here: the bar only names the offer. Hero and product pages keep the timer.
+  // No countdown anywhere on the site: the bar only names the offer.
   const { promo } = useActivePromo(promos);
   if (!promo) return null;
 

@@ -270,6 +270,7 @@ export function ProductMain({
             <PdpDeal
               percentOff={Math.round((1 - Number(price.amount) / Number(compareAt.amount)) * 100)}
               promos={promoEvents}
+              savings={formatMoney({ amount: (Number(compareAt.amount) - Number(price.amount)).toFixed(2), currencyCode: price.currencyCode })}
             />
           ) : null}
 
