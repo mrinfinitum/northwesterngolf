@@ -25,7 +25,9 @@
   line-height: 1.4;
   text-transform: uppercase;
 }
-.jd-eyebrow { color: var(--color-campaign); margin: 0; }
+.jd-eyebrow { color: var(--color-campaign-text); margin: 0; }
+.jd-hero .jd-eyebrow,
+.jd-signature-split .jd-eyebrow { color: var(--color-campaign-on-dark-text); }
 .jd-heading {
   font-size: clamp(2.25rem, 4.6vw, 4rem);
   font-weight: 700;
@@ -136,7 +138,7 @@
 .jd-stats__list { display: grid; gap: 40px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0 auto; max-width: var(--jd-max); padding: 0; }
 .jd-stats__item { border-top: 1px solid rgb(255 255 255 / 18%); padding: 32px 0 8px; }
 .jd-stats__value {
-  color: var(--jd-orange);
+  color: var(--color-campaign-on-dark);
   font-size: clamp(4.25rem, 10vw, 9.5rem);
   font-variant-numeric: tabular-nums;
   font-weight: 700;
@@ -224,7 +226,7 @@
 .jd-closer { align-items: center; background: var(--color-white); color: #000; display: flex; flex-direction: column; gap: 32px; padding: clamp(64px, 9vw, 128px) var(--container-gutter); text-align: center; }
 .jd-closer__headline { font-size: clamp(2.75rem, 8vw, 7rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.88; margin: 0; text-transform: uppercase; }
 .jd-closer__headline span { display: block; }
-.jd-closer .jd-button { background: var(--color-campaign); color: var(--color-white); }
+.jd-closer .jd-button { background: var(--color-campaign); color: var(--color-ink); }
 .jd-closer .jd-button:hover { background: var(--color-brand-deep); }
 
 /* ---------- Motion (scroll-driven, progressive) ---------- */

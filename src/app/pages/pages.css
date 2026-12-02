@@ -80,7 +80,7 @@
   z-index: -1;
 }
 .nwg-center-hero__content { display: grid; justify-items: center; max-width: 920px; }
-.nwg-center-hero__eyebrow { color: var(--color-campaign, #ff711f); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.nwg-center-hero__eyebrow { color: var(--color-campaign-text); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
 .nwg-center-hero__title { color: #fff; font-size: clamp(3.5rem, 10vw, 8.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.86; margin-top: 18px; text-transform: uppercase; }
 .nwg-center-hero__rule { background: var(--color-campaign, #ff711f); display: block; height: 4px; margin-top: clamp(22px, 3vw, 32px); width: 72px; }
 .nwg-center-hero__body { color: rgb(255 255 255 / 86%); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.55; margin-top: 22px; max-width: 40ch; }
@@ -375,7 +375,7 @@
 .nwg-page-contact__photo img { object-fit: cover; object-position: 40% 35%; }
 .nwg-page-contact__photo::after { background: linear-gradient(180deg, rgb(54 102 131 / 0%) 45%, var(--color-brand) 100%); content: ""; inset: 0; position: absolute; }
 .nwg-page-contact__info-body { padding: 4px clamp(24px, 3.5vw, 48px) clamp(28px, 3.5vw, 48px); }
-.nwg-page-contact__eyebrow { color: var(--color-campaign, #ff711f); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; margin: 0; text-transform: uppercase; }
+.nwg-page-contact__eyebrow { color: var(--color-campaign-on-dark-text); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; margin: 0; text-transform: uppercase; }
 .nwg-page-contact__heading { color: #fff; font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 0.95; margin: 12px 0 0; text-transform: uppercase; }
 .nwg-page-contact__description { color: rgb(255 255 255 / 72%); font-size: 1rem; line-height: 1.6; margin: 14px 0 0; max-width: 38ch; }
 .nwg-page-contact__details { display: grid; gap: 18px; list-style: none; margin: 28px 0 0; padding: 0; }
@@ -455,7 +455,7 @@
 .nwg-page-contact__help-link:hover { border-color: var(--color-campaign, #ff711f); box-shadow: 0 12px 28px rgb(17 17 17 / 7%); transform: translateY(-2px); }
 .nwg-page-contact__help-title { font-size: 1rem; font-weight: 700; text-transform: uppercase; }
 .nwg-page-contact__help-text { color: var(--color-muted, #6b6b6b); font-size: 0.9375rem; grid-column: 1; }
-.nwg-page-contact__help-arrow { color: var(--color-campaign, #ff711f); font-size: 1.25rem; grid-column: 2; grid-row: 1 / span 2; transition: transform 200ms ease; }
+.nwg-page-contact__help-arrow { color: var(--color-campaign-text); font-size: 1.25rem; grid-column: 2; grid-row: 1 / span 2; transition: transform 200ms ease; }
 .nwg-page-contact__help-link:hover .nwg-page-contact__help-arrow { transform: translateX(4px); }
 
 @media (min-width: 700px) {
