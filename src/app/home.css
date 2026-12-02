@@ -45,13 +45,18 @@
 .hero-promo__cta:hover { background: #fff; }
 
 @media (max-width: 749px) {
-  .home-hero--promo { height: auto; min-height: 640px; }
-  .home-hero--promo .home-hero__content { padding-block: 48px; position: relative; left: auto; top: auto; transform: none; margin-inline: auto; }
+  /* Phones: size the promo hero to its content (not the screen) so the set cards
+     start on the first screen. Clarity showed ~60% of phone visitors never scrolled past it. */
+  .home-hero.home-hero--promo { height: auto; min-height: 0; }
+  .home-hero--promo .home-hero__poster, .home-hero--promo .home-hero__video { object-position: 50% 15%; }
+  .home-hero--promo .home-hero__content { padding-block: 36px 40px; position: relative; left: auto; top: auto; transform: none; margin-inline: auto; }
   .home-hero--promo { display: flex; align-items: center; }
   .home-hero .hero-promo__eyebrow { font-size: 0.6875rem; letter-spacing: 0.12em; }
-  .home-hero .hero-promo__title { font-size: 3.25rem; }
-  .hero-promo__note { font-size: 0.8125rem; }
-  .hero-promo__cta { line-height: 52px; padding: 0 28px; font-size: 0.9375rem; }
+  .home-hero .hero-promo__eyebrow { margin-bottom: 12px; }
+  .home-hero .hero-promo__title { font-size: 2.75rem; }
+  .hero-promo__note { font-size: 0.8125rem; margin-top: 14px; }
+  .hero-promo__cta { line-height: 52px; margin-top: 18px; padding: 0 28px; font-size: 0.9375rem; }
+  .club-row--sets { padding-top: 32px; }
 }
 @media (max-width: 749px) {
   .home-hero { height: 600px; }
