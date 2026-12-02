@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Barlow } from "next/font/google";
 import { GoogleTag } from "@/components/analytics/GoogleTag";
+import { KlaviyoOnsite } from "@/components/analytics/KlaviyoOnsite";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { CLARITY_PROJECT_ID, MicrosoftClarity } from "@/components/analytics/MicrosoftClarity";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { siteUrl } from "@/config/site";
 import { GOOGLE_TAG_ID } from "@/lib/analytics";
+import { KLAVIYO_COMPANY_ID, klaviyoEnabled } from "@/lib/klaviyo";
 import { META_PIXEL_ID } from "@/lib/meta-pixel";
 import { defaultShareImage, openGraphBase } from "@/lib/seo";
 import "./globals.css";
@@ -63,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main-content">{children}</main>
         <Footer />
         {showMetaPixel ? <MetaPixel id={META_PIXEL_ID} /> : null}
+        {klaviyoEnabled ? <KlaviyoOnsite companyId={KLAVIYO_COMPANY_ID} /> : null}
         {isProduction ? <MicrosoftClarity id={CLARITY_PROJECT_ID} /> : null}
       </body>
       {isProduction ? <GoogleTag id={GOOGLE_TAG_ID} /> : null}

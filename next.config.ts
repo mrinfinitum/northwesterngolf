@@ -38,17 +38,25 @@ const META_FORM = " https://www.facebook.com";
 const CLARITY_SCRIPT = " https://www.clarity.ms https://scripts.clarity.ms";
 const CLARITY_IMG = " https://*.clarity.ms https://c.bing.com";
 const CLARITY_CONNECT = " https://*.clarity.ms https://c.bing.com";
+// Klaviyo onsite (klaviyo.js, signup forms, tracking). Forms pull styles and fonts from
+// Klaviyo and Google Fonts, and form images from Klaviyo's CloudFront bucket.
+// Origins from Klaviyo's content security policy help article.
+const KLAVIYO_SCRIPT = " https://*.klaviyo.com";
+const KLAVIYO_STYLE = " https://*.klaviyo.com https://fonts.googleapis.com";
+const KLAVIYO_FONT = " https://*.klaviyo.com https://fonts.gstatic.com";
+const KLAVIYO_IMG = " https://*.klaviyo.com https://d3k81ch9hvuctc.cloudfront.net";
+const KLAVIYO_CONNECT = " https://*.klaviyo.com";
 
 // Static rendering is kept, so scripts use 'unsafe-inline' rather than per-request
 // nonces (Next.js "Without Nonces" CSP); everything else is locked to known origins.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${GOOGLE_SCRIPT}${META_SCRIPT}${CLARITY_SCRIPT}${VERCEL_TOOLBAR}`,
-  `style-src 'self' 'unsafe-inline'${VERCEL_TOOLBAR}`,
-  `img-src 'self' data: blob: ${MEDIA_ORIGINS}${GOOGLE_IMG}${META_IMG}${CLARITY_IMG}${isPreview ? " https://vercel.live https://vercel.com" : ""}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${GOOGLE_SCRIPT}${META_SCRIPT}${CLARITY_SCRIPT}${KLAVIYO_SCRIPT}${VERCEL_TOOLBAR}`,
+  `style-src 'self' 'unsafe-inline'${KLAVIYO_STYLE}${VERCEL_TOOLBAR}`,
+  `img-src 'self' data: blob: ${MEDIA_ORIGINS}${GOOGLE_IMG}${META_IMG}${CLARITY_IMG}${KLAVIYO_IMG}${isPreview ? " https://vercel.live https://vercel.com" : ""}`,
   `media-src 'self' ${MEDIA_ORIGINS}`,
-  `font-src 'self'${isPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
-  `connect-src 'self'${GOOGLE_CONNECT}${META_CONNECT}${CLARITY_CONNECT}${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}${isDev ? " ws:" : ""}`,
+  `font-src 'self'${KLAVIYO_FONT}${isPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
+  `connect-src 'self'${GOOGLE_CONNECT}${META_CONNECT}${CLARITY_CONNECT}${KLAVIYO_CONNECT}${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}${isDev ? " ws:" : ""}`,
   `frame-src ${GOOGLE_FRAME}${META_FRAME}${isPreview ? " https://vercel.live" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
