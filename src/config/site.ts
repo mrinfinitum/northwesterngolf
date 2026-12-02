@@ -91,6 +91,8 @@ export const accountUrl = "/account";
 export const homepageContent = {
   hero: {
     buttonLabel: "SHOP NOW",
+    // The homepage H1 (search topic: "John Daly golf clubs"); the heading is the display line.
+    eyebrow: "John Daly Golf Clubs",
     heading: "THE LEGACY LIVES ON.",
     href: "/collections/all",
     // Encoded from "Northwestern- WebsiteVideo-Nov26.mp4": H.264, no audio,

@@ -18,5 +18,8 @@ export const FALLBACK_COLLECTION_SORT = "price-descending";
  */
 export const allProductsCollection = {
   defaultSort: "price-ascending",
-  title: "All Golf Club Sets",
+  title: "John Daly Golf Club Sets",
+  // Crawlable intro under the H1 (the grid itself is product cards).
+  intro:
+    "Every set in the John Daly Signature line: the men's complete set and junior sets for ages 5-8 and 9-12, each with a matching stand bag. 30-day returns and a 1-year warranty on every set.",
 } as const;
