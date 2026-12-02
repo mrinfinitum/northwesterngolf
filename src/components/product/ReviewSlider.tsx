@@ -39,7 +39,6 @@ export function ReviewSlider({ reviews }: { reviews: ProductReview[] }) {
               aria-label={`Review ${position + 1} of ${count}`}
               className="nwg-review-slider__slide"
               key={review.dateCreated + review.reviewer.name}
-              role="group"
             >
               <article className="nwg-review-card">
                 <span aria-label={`Rated ${review.rating} out of 5 stars`} className="nwg-review-card__stars" role="img">

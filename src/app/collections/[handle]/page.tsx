@@ -85,6 +85,7 @@ export default async function CollectionPage({ params, searchParams }: Collectio
   const pathname = `/collections/${handle}`;
 
   let title: string;
+  let intro: string | undefined;
   let effectiveSort: string;
   let listing;
   if (handle === "all") {
@@ -92,6 +93,7 @@ export default async function CollectionPage({ params, searchParams }: Collectio
     const [sortKey, reverse] = productSortKeys[state.sort ?? effectiveSort];
     listing = await getAllProductsListing({ filters, reverse, sortKey });
     title = allProductsCollection.title;
+    intro = allProductsCollection.intro;
   } else {
     effectiveSort = collectionDefaultSort[handle] ?? FALLBACK_COLLECTION_SORT;
     const [sortKey, reverse] = state.sort ? collectionSortKeys[state.sort] : (["COLLECTION_DEFAULT", false] as const);
@@ -112,6 +114,7 @@ export default async function CollectionPage({ params, searchParams }: Collectio
     <div className="nwg-col">
       <header className="nwg-col-header">
         <h1 className="nwg-col-title">{title}</h1>
+        {intro ? <p className="nwg-col-intro">{intro}</p> : null}
       </header>
       <div className="nwg-col-container">
         {!listing.products.length && !isFiltered ? (

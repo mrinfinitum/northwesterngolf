@@ -8,6 +8,7 @@ import Link from "next/link";
 import { formatMoney } from "@/components/commerce/Money";
 import { FeatureSplit } from "@/components/content/FeatureSplit";
 import { Hero } from "@/components/content/Hero";
+import { HomeFaq } from "@/components/content/HomeFaq";
 import { ImageOverlay } from "@/components/content/ImageOverlay";
 import { ProofPoints } from "@/components/content/ProofPoints";
 import { Testimonials } from "@/components/content/Testimonials";
@@ -113,6 +114,7 @@ export default async function Home() {
       <ProofPoints />
       <FeatureSplit />
       <Testimonials />
+      <HomeFaq />
     </div>
   );
 }

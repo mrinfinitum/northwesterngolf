@@ -8,7 +8,7 @@ import { HeroVideo } from "./HeroVideo";
 const MOBILE_MAX_WIDTH = 749;
 
 export function Hero() {
-  const { buttonLabel, heading, href, poster, video } = homepageContent.hero;
+  const { buttonLabel, eyebrow, heading, href, poster, video } = homepageContent.hero;
 
   return (
     <section className={`home-hero${promoEvents.length ? " home-hero--promo" : ""}`}>
@@ -31,12 +31,15 @@ export function Hero() {
       <div className="home-hero__content">
         {promoEvents.length > 0 ? (
           <HeroPromo promos={promoEvents}>
-            <h1>{heading}</h1>
+            <h1 className="home-hero__eyebrow">{eyebrow}</h1>
+            <p className="home-hero__heading">{heading}</p>
             <Link className="home-hero__button" href={href}>{buttonLabel}</Link>
           </HeroPromo>
         ) : (
           <>
-            <h1>{heading}</h1>
+            {/* The H1 names the page topic; the big display line is a paragraph. */}
+            <h1 className="home-hero__eyebrow">{eyebrow}</h1>
+            <p className="home-hero__heading">{heading}</p>
             <Link className="home-hero__button" href={href}>{buttonLabel}</Link>
           </>
         )}

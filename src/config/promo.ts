@@ -51,7 +51,7 @@ export const promoEvents: PromoBar[] = [
     endsAt: "2026-11-30T23:00:00-06:00",
     hero: {
       cta: "Shop the sets",
-      eyebrow: "John Daly Signature Sets",
+      eyebrow: "John Daly Golf Clubs",
       note: "Ends Cyber Monday",
     },
     label: "Launch Event",
@@ -64,7 +64,7 @@ export const promoEvents: PromoBar[] = [
     endsAt: "2026-12-02T23:59:00-05:00",
     hero: {
       cta: "Shop the sets",
-      eyebrow: "John Daly Signature Sets",
+      eyebrow: "John Daly Golf Clubs",
       note: "Ends Wednesday",
     },
     label: "Extended Launch Event",
