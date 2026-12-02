@@ -227,7 +227,7 @@ button:hover > .circle-chevron { background: var(--color-brand); color: var(--co
 
 .site-header { position: sticky; top: 0; z-index: 40; }
 /* Promo bar above the header. */
-.promo-bar { align-items: center; background: var(--color-brand); border-bottom: 2px solid var(--color-campaign); color: #fff; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; padding: 12px var(--container-padding) 13px; text-align: center; }
+.promo-bar { align-items: center; background: var(--color-brand); border-bottom: 2px solid var(--color-campaign); color: #fff; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; padding: 12px var(--container-padding); text-align: center; }
 .promo-bar__headline { align-items: baseline; display: flex; flex-wrap: wrap; gap: 2px 10px; justify-content: center; }
 .promo-bar__label, .promo-bar__offer { font-size: 1.125rem; font-weight: 800; letter-spacing: 0.06em; line-height: 1.5; text-transform: uppercase; }
 .promo-bar__offer { color: var(--color-campaign); }
@@ -236,10 +236,12 @@ button:hover > .circle-chevron { background: var(--color-brand); color: var(--co
 .promo-bar:hover .promo-bar__cta { background: #fff; }
 @media (min-width: 1000px) {
   .promo-bar { flex-wrap: nowrap; }
+  /* One row: centre the small subline on the headline instead of its baseline. */
+  .promo-bar__headline { align-items: center; }
   .promo-bar__subline { flex-basis: auto; font-size: 0.8125rem; }
 }
 @media (max-width: 699px) {
-  .promo-bar { gap: 8px 16px; padding-block: 10px 12px; }
+  .promo-bar { gap: 8px 16px; padding-block: 11px; }
   .promo-bar__headline { flex-basis: 100%; }
   .promo-bar__label, .promo-bar__offer { font-size: 1rem; }
   .promo-bar__cta { font-size: 0.75rem; line-height: 32px; padding: 0 12px; }
