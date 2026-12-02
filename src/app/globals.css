@@ -672,10 +672,10 @@ button:hover > .circle-chevron { background: var(--color-brand); color: var(--co
 .site-footer__heading { color: #26222f; font-size: 21px; font-weight: 600; line-height: 1; margin: 0 0 18px; }
 .site-footer__menu { list-style: none; margin: 0; padding: 0; }
 .site-footer__menu li { margin-bottom: 6px; }
-.site-footer__menu a { color: #8b8698; font-size: 15px; }
+.site-footer__menu a { color: #6b6676; font-size: 15px; }
 .site-footer__bottom {
   border-top: 1px solid #26222f;
-  color: #8b8698;
+  color: #6b6676;
   font-size: 15px;
   justify-content: center;
   padding-top: 20px;

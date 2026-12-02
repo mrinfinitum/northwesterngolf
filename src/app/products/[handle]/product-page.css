@@ -117,20 +117,31 @@
 .nwg-pdp-gallery__dots {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 16px;
+  gap: 4px 0;
   justify-content: center;
 }
+/* 24px tap target (WCAG 2.5.8) around the 6px dot drawn by ::before. */
 .nwg-pdp-gallery__dots button {
-  background: rgb(var(--pdp-text));
-  border-radius: 9999px;
+  background: none;
+  border: 0;
   cursor: pointer;
-  height: 6px;
+  height: 24px;
   opacity: 0.3;
+  padding: 0;
   position: relative;
   transition: opacity 0.2s ease;
+  width: 24px;
+}
+.nwg-pdp-gallery__dots button::before {
+  background: rgb(var(--pdp-text));
+  border-radius: 9999px;
+  content: "";
+  height: 6px;
+  left: 9px;
+  position: absolute;
+  top: 9px;
   width: 6px;
 }
-.nwg-pdp-gallery__dots button::after { content: ""; inset: -8px; position: absolute; }
 .nwg-pdp-gallery__dots button[aria-current="true"] { opacity: 1; }
 
 .nwg-pdp-gallery__thumbs-wrapper { display: none; }
