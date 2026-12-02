@@ -32,17 +32,23 @@ const META_CONNECT = " https://connect.facebook.net https://www.facebook.com";
 // through a hidden form into a hidden www.facebook.com iframe, which needs both of these.
 const META_FRAME = " https://www.facebook.com";
 const META_FORM = " https://www.facebook.com";
+// Microsoft Clarity: the tag from www.clarity.ms loads scripts.clarity.ms and uploads to
+// *.clarity.ms (plus c.bing.com for its Microsoft Ads link).
+// https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-csp
+const CLARITY_SCRIPT = " https://www.clarity.ms https://scripts.clarity.ms";
+const CLARITY_IMG = " https://*.clarity.ms https://c.bing.com";
+const CLARITY_CONNECT = " https://*.clarity.ms https://c.bing.com";
 
 // Static rendering is kept, so scripts use 'unsafe-inline' rather than per-request
 // nonces (Next.js "Without Nonces" CSP); everything else is locked to known origins.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${GOOGLE_SCRIPT}${META_SCRIPT}${VERCEL_TOOLBAR}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${GOOGLE_SCRIPT}${META_SCRIPT}${CLARITY_SCRIPT}${VERCEL_TOOLBAR}`,
   `style-src 'self' 'unsafe-inline'${VERCEL_TOOLBAR}`,
-  `img-src 'self' data: blob: ${MEDIA_ORIGINS}${GOOGLE_IMG}${META_IMG}${isPreview ? " https://vercel.live https://vercel.com" : ""}`,
+  `img-src 'self' data: blob: ${MEDIA_ORIGINS}${GOOGLE_IMG}${META_IMG}${CLARITY_IMG}${isPreview ? " https://vercel.live https://vercel.com" : ""}`,
   `media-src 'self' ${MEDIA_ORIGINS}`,
   `font-src 'self'${isPreview ? " https://vercel.live https://assets.vercel.com" : ""}`,
-  `connect-src 'self'${GOOGLE_CONNECT}${META_CONNECT}${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}${isDev ? " ws:" : ""}`,
+  `connect-src 'self'${GOOGLE_CONNECT}${META_CONNECT}${CLARITY_CONNECT}${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}${isDev ? " ws:" : ""}`,
   `frame-src ${GOOGLE_FRAME}${META_FRAME}${isPreview ? " https://vercel.live" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
