@@ -12,7 +12,7 @@
 .set-card__compare { color: var(--color-muted); display: block; font-size: 0.9375rem; font-weight: 400; margin-top: 4px; text-align: right; }
 .set-card__cta {
   align-items: center;
-  color: var(--color-campaign);
+  color: var(--color-campaign-text);
   display: inline-flex;
   font-size: 0.75rem;
   font-weight: 700;

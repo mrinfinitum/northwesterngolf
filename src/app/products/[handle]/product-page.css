@@ -31,7 +31,7 @@
 .nwg-pdp-prose > * + * { margin-top: 16px; }
 .nwg-pdp-prose ul { list-style: disc; padding-left: 20px; }
 .nwg-pdp-prose strong { font-weight: 700; }
-.nwg-pdp-prose .nwg-pdp-set-lead { color: var(--color-campaign, #ff711f); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }
+.nwg-pdp-prose .nwg-pdp-set-lead { color: var(--color-campaign-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }
 .nwg-pdp-prose .nwg-pdp-set-lead + p { margin-top: 6px; }
 .nwg-pdp-prose .nwg-pdp-set-heading { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; margin-top: 22px; text-transform: uppercase; }
 .nwg-pdp-prose .nwg-pdp-set-list { display: grid; gap: 8px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin-top: 12px; padding: 0; }
@@ -963,7 +963,7 @@
 .nwg-pdp-faq { background: #fff; padding: clamp(56px, 7vw, 104px) var(--pdp-gutter); }
 .nwg-pdp-faq__container { margin-inline: auto; max-width: 1180px; }
 .nwg-pdp-faq__header { margin-bottom: clamp(28px, 4vw, 48px); text-align: center; }
-.nwg-pdp-faq__eyebrow { color: var(--color-campaign, #ff711f); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; margin: 0 0 12px; text-transform: uppercase; }
+.nwg-pdp-faq__eyebrow { color: var(--color-campaign-text); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; margin: 0 0 12px; text-transform: uppercase; }
 .nwg-pdp-faq__heading { color: #111; font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin: 0; text-transform: uppercase; }
 .nwg-pdp-faq__subheading { color: #555; font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.5; margin: 14px 0 0; }
 .nwg-pdp-faq__list { border-top: 2px solid var(--color-campaign, #ff711f); display: flex; flex-direction: column; }
@@ -984,7 +984,7 @@
 }
 .nwg-pdp-faq__question span { flex: 1; }
 .nwg-pdp-faq__question:hover,
-.nwg-pdp-faq__item.is-open .nwg-pdp-faq__question { color: var(--color-campaign, #ff711f); }
+.nwg-pdp-faq__item.is-open .nwg-pdp-faq__question { color: var(--color-campaign-text); }
 .nwg-pdp-faq__icon { color: var(--color-campaign, #ff711f); flex-shrink: 0; height: 24px; transition: transform 0.3s ease; width: 24px; }
 .nwg-pdp-faq__item.is-open .nwg-pdp-faq__icon { transform: rotate(180deg); }
 .nwg-pdp-faq__divider { display: none; }

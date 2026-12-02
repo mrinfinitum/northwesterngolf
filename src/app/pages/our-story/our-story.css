@@ -1,7 +1,7 @@
 /* Our Story: same visual language as the homepage and John Daly page. */
 .os { --os-orange: #e3672a; --os-blue: #366683; --os-graphite: #111; --os-max: 1320px; overflow-x: clip; }
 
-.os-eyebrow { color: var(--color-campaign, #ff711f); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; line-height: 1.4; margin: 0; text-transform: uppercase; }
+.os-eyebrow { color: var(--color-campaign-text); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; line-height: 1.4; margin: 0; text-transform: uppercase; }
 .os-heading { font-size: clamp(2.25rem, 4.6vw, 4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 0.92; margin: 16px 0 0; text-transform: uppercase; text-wrap: balance; }
 .os-button {
   align-items: center;
@@ -45,7 +45,7 @@
 /* ---------- Statement ---------- */
 .os-statement { background: #fff; padding: clamp(44px, 5.5vw, 80px) var(--container-gutter); text-align: center; }
 .os-statement__text { font-size: clamp(1.625rem, 3.2vw, 3rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; margin: 0 auto; max-width: 30ch; text-transform: uppercase; text-wrap: balance; }
-.os-statement__text span { color: var(--color-campaign, #ff711f); }
+.os-statement__text span { color: var(--color-campaign-display); }
 
 /* ---------- Legacy split ---------- */
 .os-legacy { background: #f3f3f1; padding: clamp(64px, 8vw, 120px) var(--container-gutter); }
@@ -75,7 +75,7 @@
 }
 .os-numbers__list { display: grid; gap: 40px clamp(32px, 4vw, 64px); list-style: none; margin: 0 auto; max-width: var(--os-max); padding: 0; }
 .os-numbers__item { border-top: 1px solid rgb(255 255 255 / 18%); padding-top: 32px; }
-.os-numbers__value { color: var(--os-orange); font-size: clamp(4.25rem, 10vw, 9.5rem); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.045em; line-height: 0.85; margin: 0; }
+.os-numbers__value { color: var(--color-campaign-on-dark); font-size: clamp(4.25rem, 10vw, 9.5rem); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.045em; line-height: 0.85; margin: 0; }
 .os-numbers__label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; margin: 24px 0 0; text-transform: uppercase; }
 .os-numbers__text { color: rgb(255 255 255 / 64%); font-size: 1rem; line-height: 1.55; margin: 10px 0 0; max-width: 32ch; }
 @media (min-width: 900px) {
@@ -103,7 +103,7 @@
 .os-closer__card { align-items: center; background: var(--os-blue); border-radius: 20px; color: #fff; display: flex; flex-wrap: wrap; gap: 24px 40px; justify-content: space-between; margin-inline: auto; max-width: var(--os-max); padding: clamp(36px, 5vw, 64px); }
 .os-closer__headline { font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 0.92; margin: 0; text-transform: uppercase; }
 .os-closer__body { color: rgb(255 255 255 / 85%); font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.55; margin: 12px 0 0; max-width: 44ch; }
-.os-closer .os-button { background: var(--color-campaign, #ff711f); color: #fff; }
+.os-closer .os-button { background: var(--color-campaign, #ff711f); color: var(--color-ink); }
 .os-closer .os-button:hover { background: #fff; color: var(--os-blue); }
 
 /* ---------- Motion ---------- */
