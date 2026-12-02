@@ -7,6 +7,7 @@ import { formatMoney } from "@/components/commerce/Money";
 import { PdpDeal } from "@/components/promo/PdpDeal";
 import { PREORDER_DELIVERY_NOTE, promoEvents, UNAVAILABLE_LABEL, UNAVAILABLE_NOTE } from "@/config/promo";
 import { decorateForCrossDomain, itemCategory, itemId, trackCart, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
+import { trackKlaviyoAddedToCart, trackKlaviyoViewedProduct } from "@/lib/klaviyo";
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import type { ProductInfoContent } from "@/lib/product-content";
 import type { Money, Product, ProductVariant } from "@/lib/shopify";
@@ -169,6 +170,7 @@ export function ProductMain({
     trackEcommerce("view_item", viewed.price.currencyCode, [
       gaItem(product, viewed),
     ]);
+    trackKlaviyoViewedProduct(product, viewed);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per product
   }, [product.id]);
 
@@ -183,6 +185,7 @@ export function ProductMain({
         trackEcommerce("add_to_cart", variant.price.currencyCode, [
           gaItem(product, variant),
         ]);
+        trackKlaviyoAddedToCart(product, variant);
       }
     });
   }
@@ -198,6 +201,7 @@ export function ProductMain({
         return;
       }
       trackEcommerce("add_to_cart", variant.price.currencyCode, [gaItem(product, variant)]);
+      trackKlaviyoAddedToCart(product, variant);
       const checkout = await getCheckoutUrlAction();
       if (!checkout.ok || !checkout.url) {
         publishCartUpdate(added.cart, true, added.message);
