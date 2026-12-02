@@ -75,7 +75,7 @@
 }
 .os-numbers__list { display: grid; gap: 40px clamp(32px, 4vw, 64px); list-style: none; margin: 0 auto; max-width: var(--os-max); padding: 0; }
 .os-numbers__item { border-top: 1px solid rgb(255 255 255 / 18%); padding-top: 32px; }
-.os-numbers__value { color: var(--color-campaign-on-dark); font-size: clamp(4.25rem, 10vw, 9.5rem); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.045em; line-height: 0.85; margin: 0; }
+.os-numbers__value { color: var(--os-orange); font-size: clamp(4.25rem, 10vw, 9.5rem); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: -0.045em; line-height: 0.85; margin: 0; }
 .os-numbers__label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; margin: 24px 0 0; text-transform: uppercase; }
 .os-numbers__text { color: rgb(255 255 255 / 64%); font-size: 1rem; line-height: 1.55; margin: 10px 0 0; max-width: 32ch; }
 @media (min-width: 900px) {

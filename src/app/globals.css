@@ -13,13 +13,11 @@
   --color-border: #dedede;
   --color-rule: rgb(26 26 26 / 12%);
   --color-campaign: #ff711f;
-  /* Orange for TEXT, tuned to pass WCAG AA contrast (the brand orange is ~2.7:1 on white).
-     -text: small text on white/light grey (4.7:1). -display: large text (24px+, or 19px+ bold) on light (3.1:1).
-     -on-dark: large text on Northwestern blue (3.1:1). -on-dark-text: small text on blue (4.6:1). */
+  /* Orange for TEXT on white/light grey, tuned to pass WCAG AA contrast (the brand orange is ~2.7:1 on white).
+     -text: small text (4.7:1). -display: large text, 24px+ or 19px+ bold (3.1:1).
+     Orange on Northwestern blue keeps the brand orange by choice. */
   --color-campaign-text: #bd4500;
   --color-campaign-display: #ee5700;
-  --color-campaign-on-dark: #ffa16c;
-  --color-campaign-on-dark-text: #ffd7c0;
   --color-brand: #366683; /* Northwestern blue, header wordmark */
   --color-brand-deep: #2a5068;
   --color-hero: #f96f1e;
@@ -232,7 +230,7 @@ button:hover > .circle-chevron { background: var(--color-brand); color: var(--co
 .promo-bar { align-items: center; background: var(--color-brand); border-bottom: 2px solid var(--color-campaign); color: #fff; display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; padding: 12px var(--container-padding) 13px; text-align: center; }
 .promo-bar__headline { align-items: baseline; display: flex; flex-wrap: wrap; gap: 2px 10px; justify-content: center; }
 .promo-bar__label, .promo-bar__offer { font-size: 1.125rem; font-weight: 800; letter-spacing: 0.06em; line-height: 1.5; text-transform: uppercase; }
-.promo-bar__offer { color: var(--color-campaign-on-dark); font-size: 1.1875rem; } /* 19px bold = large text */
+.promo-bar__offer { color: var(--color-campaign); }
 .promo-bar__subline { color: rgb(255 255 255 / 0.82); flex-basis: 100%; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; }
 .promo-bar__cta { white-space: nowrap; align-items: center; background: var(--color-campaign); border-radius: 2px; color: #0a0a0a; display: inline-flex; font-size: 0.8125rem; font-weight: 800; gap: 8px; letter-spacing: 0.08em; line-height: 36px; padding: 0 18px; text-transform: uppercase; transition: background 200ms; }
 .promo-bar:hover .promo-bar__cta { background: #fff; }
@@ -243,7 +241,7 @@ button:hover > .circle-chevron { background: var(--color-brand); color: var(--co
 @media (max-width: 699px) {
   .promo-bar { gap: 8px 16px; padding-block: 10px 12px; }
   .promo-bar__headline { flex-basis: 100%; }
-  .promo-bar__label { font-size: 1rem; }
+  .promo-bar__label, .promo-bar__offer { font-size: 1rem; }
   .promo-bar__cta { font-size: 0.75rem; line-height: 32px; padding: 0 12px; }
   .promo-bar__subline { font-size: 0.6875rem; }
 }
