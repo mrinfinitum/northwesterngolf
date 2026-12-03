@@ -7,11 +7,12 @@ import { formatMoney } from "@/components/commerce/Money";
 import { PdpDeal } from "@/components/promo/PdpDeal";
 import { PREORDER_DELIVERY_NOTE, promoEvents, UNAVAILABLE_LABEL, UNAVAILABLE_NOTE } from "@/config/promo";
 import { decorateForCrossDomain, itemCategory, itemId, trackCart, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
-import { trackKlaviyoAddedToCart, trackKlaviyoViewedProduct } from "@/lib/klaviyo";
+import { numericId, trackKlaviyoAddedToCart, trackKlaviyoViewedProduct } from "@/lib/klaviyo";
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import type { ProductInfoContent } from "@/lib/product-content";
 import type { Money, Product, ProductVariant } from "@/lib/shopify";
 import { ChevronSmallIcon, InfoCircleIcon, OfferIcon, ShopPayLogo } from "./icons";
+import { KlaviyoStarRating } from "./KlaviyoReviews";
 import { ProductGallery } from "./ProductGallery";
 
 const GOVX_ICON = "https://cdn.shopify.com/extensions/01a13144-9e58-72de-8899-4066b420ebeb/0.0.18/assets/govx-id.svg";
@@ -260,14 +261,7 @@ export function ProductMain({
                 Save {formatMoney({ amount: (Number(compareAt.amount) - Number(price.amount)).toFixed(2), currencyCode: price.currencyCode })}
               </span>
             ) : null}
-            {info.rating ? (
-              <a className="nwg-pdp-rating" href="#nwg-pdp-reviews" title={`${info.rating.count} review${info.rating.count === 1 ? "" : "s"}`}>
-                <span>{info.rating.value.toFixed(1)}</span>
-                <svg aria-label={`${info.rating.value.toFixed(1)} out of 5.0 stars`} height="12" role="img" viewBox="0 0 15 15" width="12">
-                  <path d="M7.5 0L9.58587 5.2731L15 5.72949L10.875 9.44483L12.1353 15L7.5 12.0231L2.86475 15L4.125 9.44483L0 5.72949L5.41414 5.2731L7.5 0Z" fill="currentColor" />
-                </svg>
-              </a>
-            ) : null}
+            <KlaviyoStarRating productId={numericId(product.id)} productTitle={product.title} productType={product.productType} />
           </div>
 
           {promoEvents.length > 0 && onSale && compareAt && available ? (

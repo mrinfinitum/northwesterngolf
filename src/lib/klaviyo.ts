@@ -21,7 +21,8 @@ function klaviyo(): unknown[][] | null {
   return (w._klOnsite ??= []);
 }
 
-const numericId = (gid: string) => gid.split("/").pop() ?? gid;
+/** Shopify's numeric ID from a GID ("gid://shopify/Product/123" -> "123"), as Klaviyo's catalog uses. */
+export const numericId = (gid: string) => gid.split("/").pop() ?? gid;
 
 function productPayload(product: Product, variant: ProductVariant) {
   const price = Number(variant.price.amount);

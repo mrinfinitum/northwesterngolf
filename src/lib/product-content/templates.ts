@@ -273,10 +273,6 @@ export const PRODUCT_TEMPLATES: Record<string, ProductPageTemplate> = {
         }
       ],
       govx: true,
-      rating: {
-        count: 1,
-        value: 5
-      },
       accordions: [
         {
           title: "ABOUT THIS SET",
@@ -438,10 +434,6 @@ export const PRODUCT_TEMPLATES: Record<string, ProductPageTemplate> = {
         }
       ],
       govx: true,
-      rating: {
-        count: 1,
-        value: 5
-      },
       accordions: [
         {
           title: "ABOUT THIS SET",
@@ -773,10 +765,6 @@ export const PRODUCT_TEMPLATES: Record<string, ProductPageTemplate> = {
         }
       ],
       govx: true,
-      rating: {
-        count: 3,
-        value: 5
-      },
       accordions: [
         {
           title: "ABOUT THIS SET",
@@ -2604,10 +2592,6 @@ export const PRODUCT_TEMPLATES: Record<string, ProductPageTemplate> = {
         }
       ],
       govx: true,
-      rating: {
-        count: 1,
-        value: 4
-      },
       accordions: [
         {
           title: "ABOUT THIS CLUB",
@@ -2751,10 +2735,6 @@ export const PRODUCT_TEMPLATES: Record<string, ProductPageTemplate> = {
         }
       ],
       govx: true,
-      rating: {
-        count: 1,
-        value: 3
-      },
       accordions: [
         {
           title: "ABOUT THIS CLUB",

@@ -1,15 +1,11 @@
 /* Reviews: centred card slider (product pages and homepage). */
 
 .nwg-pdp-reviews { background: #f3f3f1; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; padding: clamp(56px, 7vw, 96px) var(--container-gutter, 20px); text-align: center; }
-.nwg-pdp-reviews__stars { align-items: center; display: inline-flex; gap: 3px; }
-.nwg-pdp-reviews__stars svg { color: #d6d6d2; height: 16px; width: 16.7px; }
-.nwg-pdp-reviews__stars svg.is-filled { color: var(--color-campaign, #ff711f); }
 
 .nwg-pdp-reviews__header { display: grid; gap: 12px; justify-items: center; margin: 0 auto clamp(28px, 3.5vw, 44px); max-width: 900px; }
 .nwg-pdp-reviews__eyebrow { color: var(--color-muted, #6b6b6b); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.18em; margin: 0; text-transform: uppercase; }
 .nwg-pdp-reviews__heading { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; margin: 0; text-wrap: balance; }
 .nwg-pdp-reviews__summary { align-items: center; color: var(--color-ink-subdued, #444); display: flex; flex-wrap: wrap; font-size: 1rem; gap: 10px; justify-content: center; margin: 4px 0 0; }
-.nwg-pdp-reviews__summary strong { color: var(--color-ink, #111); }
 
 .nwg-review-slider { align-items: center; column-gap: clamp(8px, 9vw, 140px); display: grid; grid-template-columns: auto minmax(0, 860px) auto; justify-content: center; margin: 0 auto; max-width: 1240px; }
 .nwg-review-slider__viewport { margin: -16px -24px -40px; overflow: hidden; touch-action: pan-y; }
@@ -33,3 +29,9 @@
   .nwg-review-slider { grid-template-columns: minmax(0, 1fr); }
   .nwg-review-slider__arrow { display: none; }
 }
+
+/* Klaviyo Reviews widget (styled in Klaviyo: Reviews > Settings > Onsite widgets). */
+.nwg-pdp-reviews__widget { margin: 0 auto; max-width: 1100px; text-align: left; }
+/* No heading over an empty space: hidden until Klaviyo fills the widget. */
+.nwg-pdp-reviews:has(.nwg-pdp-reviews__widget:empty) { display: none; }
+.nwg-pdp-rating .klaviyo-star-rating-widget:empty { display: none; }
