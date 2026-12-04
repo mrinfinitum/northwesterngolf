@@ -71,4 +71,17 @@ export const promoEvents: PromoBar[] = [
     offer: "20% off sitewide",
     subline: "John Daly Signature Sets",
   },
+  {
+    cta: { href: "/collections/all", label: "Shop sets" },
+    // Wednesday Dec 9, 11:59 PM Eastern.
+    endsAt: "2026-12-09T23:59:00-05:00",
+    hero: {
+      cta: "Shop the sets",
+      eyebrow: "John Daly Golf Clubs",
+      note: "Ends Wednesday",
+    },
+    label: "Launch Event",
+    offer: "20% off sitewide",
+    subline: "John Daly Signature Sets",
+  },
 ];
