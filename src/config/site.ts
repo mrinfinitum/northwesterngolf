@@ -96,14 +96,17 @@ export const homepageContent = {
     heading: "THE LEGACY LIVES ON.",
     href: "/collections/all",
     // Encoded from "Northwestern- WebsiteVideo-Nov26.mp4": H.264, no audio,
-    // faststart. Mobile is a centre crop matching the portrait hero.
+    // faststart. Mobile is a centre crop matching the portrait hero; mobileLandscape is the
+    // full frame at 960x540 for the shorter promo hero on phones.
     poster: {
       desktop: { height: 1080, src: "/video/hero-poster.webp", width: 1920 },
       mobile: { height: 864, src: "/video/hero-poster-mobile.webp", width: 540 },
+      mobileLandscape: { height: 540, src: "/video/hero-poster-mobile-landscape.webp", width: 960 },
     },
     video: {
       desktop: "/video/hero-1080.mp4",
       mobile: "/video/hero-mobile.mp4",
+      mobileLandscape: "/video/hero-mobile-landscape.mp4",
     },
   },
   partnership: {
