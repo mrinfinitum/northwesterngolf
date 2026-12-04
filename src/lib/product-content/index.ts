@@ -46,12 +46,18 @@ function buildDefaultTemplate(): ProductPageTemplate {
 
 const DEFAULT_TEMPLATE = buildDefaultTemplate();
 
+/** "Driver (34″)" → the club, with its length in a quieter span. */
+function setItem(item: string): string {
+  const match = /^(.*) \((.+)\)$/.exec(item);
+  return match ? `<li>${match[1]} <span class="nwg-pdp-set-length">${match[2]}</span></li>` : `<li>${item}</li>`;
+}
+
 function setIntro(lead: string, body: string, contents: string[]): string {
   return [
     `<p class="nwg-pdp-set-lead">${lead}</p>`,
     `<p>${body}</p>`,
     `<p class="nwg-pdp-set-heading">What’s in the set</p>`,
-    `<ul class="nwg-pdp-set-list">${contents.map((item) => `<li>${item}</li>`).join("")}</ul>`,
+    `<ul class="nwg-pdp-set-list">${contents.map(setItem).join("")}</ul>`,
   ].join("");
 }
 
@@ -69,10 +75,14 @@ function doralVideo(name: "daly-doral-3" | "daly-doral-4"): PdpSection {
   };
 }
 
-/** What ships in each John Daly Signature Set, keyed by product handle (also used by /llms.txt). */
+/** What ships in each John Daly Signature Set, keyed by product handle (also used by /llms.txt). "(…)" is the club length. */
 export const signatureSetContents: Record<string, string[]> = {
-  "junior-john-daly-signature-set-ages-5-8": ["Driver", "Hybrid", "7 Iron", "Sand Wedge", "Putter", "Bag"],
-  "junior-john-daly-signature-set-ages-9-12": ["Driver", "Fairway Wood", "Hybrid", "7 Iron", "Wedge", "Putter", "Bag"],
+  "junior-john-daly-signature-set-ages-5-8": [
+    "Driver (34″)", "Hybrid (31″)", "7 Iron (29.5″)", "9 Iron (28.5″)", "Sand Wedge (28″)", "Putter (27″)", "Bag",
+  ],
+  "junior-john-daly-signature-set-ages-9-12": [
+    "Driver (40″)", "Fairway Wood (37″)", "Hybrid (35″)", "7 Iron (33″)", "9 Iron (32″)", "Sand Wedge (31″)", "Putter (30″)", "Bag",
+  ],
   "mens-john-daly-signature-set": ["Driver", "3-Wood", "5-Wood", "5-PW", "Sand Wedge", "Putter", "Bag"],
 };
 
