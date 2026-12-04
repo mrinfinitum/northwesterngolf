@@ -24,8 +24,6 @@ export type ProductInfoContent = {
   offers: Array<{ icon: "timer" | "shield" | "box"; text: string }>;
   /** GOVX ID verified-discount bar (third-party app block). */
   govx: boolean;
-  /** Product rating summary shown beside the price (Shopify reviews metafield). */
-  rating?: { count: number; value: number };
   accordions: Array<{ title: string; html: HtmlString }>;
 };
 

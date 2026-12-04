@@ -331,9 +331,14 @@
 .nwg-pdp-badge--sale { background: #f83a3a; }
 .nwg-pdp-badge--preorder { background: #366683; }
 
-.nwg-pdp-rating { align-items: center; display: flex; gap: 6px; margin-left: auto; }
-.nwg-pdp-rating span { font-size: 14px; line-height: 1.6; }
-.nwg-pdp-rating svg { color: var(--color-campaign, #ff711f); }
+/* Klaviyo review stars under the title; jumps to the reviews section. */
+.nwg-pdp-stars { align-items: center; color: var(--color-ink, #111); display: inline-flex; flex-wrap: wrap; font-size: 15px; gap: 8px; line-height: 1.4; margin-top: 10px; text-decoration: none; }
+.nwg-pdp-stars__icons { display: inline-flex; gap: 2px; }
+.nwg-pdp-stars__icons svg { color: #d6d6d2; height: 17px; width: 17.7px; }
+.nwg-pdp-stars__icons svg.is-filled { color: var(--color-campaign, #ff711f); }
+.nwg-pdp-stars__value { font-weight: 700; }
+.nwg-pdp-stars__count { text-decoration: underline; text-underline-offset: 3px; }
+.nwg-pdp-stars:hover .nwg-pdp-stars__count { color: var(--color-campaign-text, #bd4500); }
 
 /* Launch Event strip under the price: dark pill with the offer and a live countdown. */
 .nwg-pdp-deal { align-items: center; background: #0a0a0a; border-left: 4px solid var(--color-campaign); border-radius: 6px; color: #fff; display: flex; gap: 16px; justify-content: space-between; line-height: 1.25; margin: 14px 0 4px; padding: 12px 16px; }

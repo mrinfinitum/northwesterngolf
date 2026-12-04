@@ -10,7 +10,7 @@ import { PdpSplitTile } from "./PdpSplitTile";
 import { PdpFeatureVideo, PdpQuote, PdpRichText } from "./PdpStory";
 
 /** Renders the template sections below the main product section, in live order. */
-export function PdpSections({ handle, sections }: { handle: string; sections: PdpSection[] }) {
+export function PdpSections({ handle, productId, productTitle, sections }: { handle: string; productId: string; productTitle: string; sections: PdpSection[] }) {
   return sections.map((section, index) => {
     const key = `${section.type}-${index}`;
     switch (section.type) {
@@ -35,7 +35,7 @@ export function PdpSections({ handle, sections }: { handle: string; sections: Pd
       case "quote":
         return <PdpQuote key={key} section={section} />;
       case "reviews":
-        return <PdpReviews handle={handle} key={key} />;
+        return <PdpReviews key={key} productId={productId} productTitle={productTitle} />;
       default:
         return null;
     }
