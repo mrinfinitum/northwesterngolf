@@ -19,8 +19,6 @@ export type Review = {
   body: string;
   createdAt: string;
   id: string;
-  /** Which product it reviews; set on store-wide reviews (Shopify title). */
-  product?: { handle: string; id: string; title: string };
   rating: number;
   reply: string | null;
   title: string;
@@ -132,31 +130,6 @@ export async function getProductReviews(productId: string): Promise<ProductRevie
   const reviews = (await getReviewsByProduct())?.get(productId) ?? [];
   if (reviews.length === 0) return NO_REVIEWS;
   return { average: reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length, count: reviews.length, reviews };
-}
-
-/**
- * Published reviews of every other product, newest first, each tagged with its product ID
- * (handle and title from `products`; reviews of products not in it are left out). Shown when a
- * product has no reviews of its own, so the spot by the price is never empty.
- */
-export async function getStoreReviews(
-  excludeProductId: string,
-  products: ReadonlyMap<string, { handle: string; title: string }>,
-): Promise<ProductReviews> {
-  const reviews: Review[] = [];
-  for (const [productId, list] of (await getReviewsByProduct()) ?? []) {
-    const product = products.get(productId);
-    if (productId === excludeProductId || !product) continue;
-    for (const review of list) reviews.push({ ...review, product: { ...product, id: productId } });
-  }
-  if (reviews.length === 0) return NO_REVIEWS;
-  reviews.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  return { average: reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length, count: reviews.length, reviews };
-}
-
-/** True when any product has a published review (skips the title lookup when none do). */
-export async function hasAnyReviews() {
-  return ((await getReviewsByProduct())?.size ?? 0) > 0;
 }
 
 const QUOTE_MIN = 40;

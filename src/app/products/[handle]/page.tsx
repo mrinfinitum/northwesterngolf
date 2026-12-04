@@ -7,9 +7,9 @@ import { siteUrl } from "@/config/site";
 import { ProductMain } from "@/components/product/ProductMain";
 import { getProductPageContent } from "@/lib/product-content";
 import { numericId } from "@/lib/klaviyo";
-import { getProductReviews, getStoreReviews, hasAnyReviews, pickQuote } from "@/lib/klaviyo-reviews";
+import { getProductReviews, pickQuote } from "@/lib/klaviyo-reviews";
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
-import { getProduct, getProducts } from "@/lib/shopify";
+import { getProduct } from "@/lib/shopify";
 import { isRetailCartEnabled } from "@/lib/shopify/commerce-boundary";
 import { jsonLdScript, metadataTitle, openGraphBase } from "@/lib/seo";
 import "./product-page.css";
@@ -51,25 +51,11 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
 
   const productId = numericId(product.id);
   const reviews = await getProductReviews(productId);
-  // The product's own rating feeds the JSON-LD; the page falls back to the store's.
+  // Only the product's own reviews: stars under the title, JSON-LD and the quote by the price.
   const rating = reviews.count > 0 ? { count: reviews.count, value: reviews.average } : undefined;
-  const own = reviews.count > 0;
-  const storeReviews =
-    !own && (await hasAnyReviews())
-      ? await getStoreReviews(productId, new Map((await getProducts({ first: 100 })).map((item) => [numericId(item.id), { handle: item.handle, title: item.title }])))
-      : null;
-  const shown = own ? reviews : storeReviews;
-  const picked = shown ? pickQuote(shown.reviews) : null;
-  const reviewSummary = shown && shown.count > 0 ? { count: shown.count, storeWide: !own, value: shown.average } : undefined;
-  const reviewQuote = picked && shown
-    ? {
-        author: picked.review.author,
-        product: own ? null : (picked.review.product ?? null),
-        rating: picked.review.rating,
-        text: picked.text,
-        total: shown.count,
-        verified: picked.review.verified,
-      }
+  const picked = pickQuote(reviews.reviews);
+  const reviewQuote = picked
+    ? { author: picked.review.author, rating: picked.review.rating, text: picked.text, total: reviews.count, verified: picked.review.verified }
     : undefined;
   const requestedVariant = typeof query.variant === "string" ? query.variant : undefined;
   const firstVariant = product.variants.find(isPurchasable) ?? product.variants[0];
@@ -132,7 +118,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
         initialVariantId={requestedVariant}
         key={product.handle}
         product={product}
-        rating={reviewSummary}
+        rating={rating}
         reviewQuote={reviewQuote}
       />
       <PdpSections handle={product.handle} productId={productId} productTitle={product.title} sections={content.sections} />
