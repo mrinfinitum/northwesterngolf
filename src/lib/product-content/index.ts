@@ -18,6 +18,14 @@ const GENERIC_SECTION_TYPES = new Set<PdpSection["type"]>([
   "reviews",
 ]);
 
+/** Reviews sit right after the product story, above the FAQ, instead of at the very end. */
+function reviewsBeforeFaq(sections: PdpSection[]): PdpSection[] {
+  const reviews = sections.filter((section) => section.type === "reviews");
+  const rest = sections.filter((section) => section.type !== "reviews");
+  const faq = rest.findIndex((section) => section.type === "faq");
+  return faq === -1 ? [...rest, ...reviews] : [...rest.slice(0, faq), ...reviews, ...rest.slice(faq)];
+}
+
 function buildDefaultTemplate(): ProductPageTemplate {
   const source = PRODUCT_TEMPLATES[DEFAULT_SOURCE_HANDLE];
   return {
@@ -28,9 +36,11 @@ function buildDefaultTemplate(): ProductPageTemplate {
       introHtml: null,
       offers: source.info.offers,
     },
-    sections: source.sections
-      .filter((section) => GENERIC_SECTION_TYPES.has(section.type))
-      .map((section) => (section.type === "relatedProducts" ? { ...section, handles: [] } : section)),
+    sections: reviewsBeforeFaq(
+      source.sections
+        .filter((section) => GENERIC_SECTION_TYPES.has(section.type))
+        .map((section) => (section.type === "relatedProducts" ? { ...section, handles: [] } : section)),
+    ),
   };
 }
 
