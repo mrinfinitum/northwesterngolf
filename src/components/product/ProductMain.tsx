@@ -85,13 +85,16 @@ export function ProductMain({
   initialVariantId,
   product,
   rating,
+  reviewQuote,
 }: {
   cartEnabled: boolean;
   info: ProductInfoContent;
   initialVariantId?: string;
   product: Product;
-  /** Klaviyo Reviews summary, shown beside the price when there are reviews. */
-  rating?: { count: number; value: number };
+  /** Klaviyo Reviews summary under the title: the product's own, or the store's when it has none. */
+  rating?: { count: number; storeWide: boolean; value: number };
+  /** A five-star customer quote under the price (product set when it's about another product). */
+  reviewQuote?: { author: string; product: { handle: string; title: string } | null; rating: number; text: string; total: number; verified: boolean };
 }) {
   const requestedVariant = product.variants.find((variant) => numericVariantId(variant.id) === initialVariantId);
   const initialVariant =
@@ -249,7 +252,11 @@ export function ProductMain({
               </span>
               <span className="sr-only">Rated {rating.value.toFixed(1)} out of 5. </span>
               <span className="nwg-pdp-stars__value" aria-hidden="true">{rating.value.toFixed(1)}</span>
-              <span className="nwg-pdp-stars__count">{rating.count} review{rating.count === 1 ? "" : "s"}</span>
+              <span className="nwg-pdp-stars__count">
+                {rating.storeWide
+                  ? `(${rating.count} Northwestern customer review${rating.count === 1 ? "" : "s"})`
+                  : `${rating.count} review${rating.count === 1 ? "" : "s"}`}
+              </span>
             </a>
           ) : null}
 
@@ -292,6 +299,34 @@ export function ProductMain({
               <span className="nwg-pdp-info__shop-logo"><ShopPayLogo height={14} width={34} /></span>
               <InfoCircleIcon className="nwg-pdp-info__installments-icon" height={20} width={20} />
             </p>
+          ) : null}
+
+          {reviewQuote ? (
+            <figure className="nwg-pdp-info__block nwg-pdp-highlight">
+              <span aria-label={`Rated ${reviewQuote.rating} out of 5 stars`} className="nwg-pdp-stars__icons" role="img">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <StarIcon className={index < reviewQuote.rating ? "is-filled" : undefined} key={index} />
+                ))}
+              </span>
+              <blockquote className="nwg-pdp-highlight__text">“{reviewQuote.text}”</blockquote>
+              <figcaption className="nwg-pdp-highlight__meta">
+                <span className="nwg-pdp-highlight__author">
+                  {reviewQuote.author}
+                  {reviewQuote.verified ? " · Verified buyer" : null}
+                  {reviewQuote.product ? ` · on the ${reviewQuote.product.title}` : null}
+                </span>
+                {reviewQuote.product ? (
+                  // About another set: this page has no reviews yet, so read it where it was written.
+                  <a className="nwg-pdp-highlight__more" href={`/products/${reviewQuote.product.handle}#nwg-pdp-reviews`}>
+                    Read the review
+                  </a>
+                ) : (
+                  <a className="nwg-pdp-highlight__more" href="#nwg-pdp-reviews">
+                    {reviewQuote.total === 1 ? "Read the review" : `Read all ${reviewQuote.total} reviews`}
+                  </a>
+                )}
+              </figcaption>
+            </figure>
           ) : null}
 
           <hr className="nwg-pdp-info__block nwg-pdp-info__separator" />
