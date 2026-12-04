@@ -4,10 +4,21 @@ import Link from "next/link";
 import { useActivePromo } from "@/components/promo/Countdown";
 import type { PromoBar as PromoBarContent } from "@/config/promo";
 
+/** Between promos the bar stays, with what's true of every set. */
+function StandingBar() {
+  return (
+    <p className="promo-bar promo-bar--standing">
+      <span>30-day returns</span>
+      <span aria-hidden="true" className="promo-bar__dot">·</span>
+      <span>1-year warranty<span className="promo-bar__wide"> on every set</span></span>
+    </p>
+  );
+}
+
 export function PromoBar({ promos }: { promos: PromoBarContent[] }) {
   // No countdown anywhere on the site: the bar only names the offer.
   const { promo } = useActivePromo(promos);
-  if (!promo) return null;
+  if (!promo) return <StandingBar />;
 
   return (
     <Link className="promo-bar" href={promo.cta.href}>

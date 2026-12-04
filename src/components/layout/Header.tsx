@@ -16,7 +16,7 @@ export async function Header() {
 
   return (
     <>
-    {promoEvents.length > 0 ? <PromoBar promos={promoEvents} /> : null}
+    <PromoBar promos={promoEvents} />
     <HeaderFrame>
       <div className="site-header__wrapper">
         <div className="site-header__main-nav">
