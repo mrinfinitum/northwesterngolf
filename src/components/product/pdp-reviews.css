@@ -1,0 +1,61 @@
+/* Product page reviews (PdpReviews.tsx), laid out like UpSwing's: a tile panel with the
+   average and star breakdown, "Write a review", then one white row per review. */
+
+.nwg-reviews { background: #fff; padding: clamp(56px, 7vw, 96px) var(--pdp-gutter, 20px); }
+.nwg-reviews__container { margin-inline: auto; max-width: 1180px; }
+.nwg-reviews__title { color: #111; font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin: 0 0 clamp(20px, 3vw, 32px); text-transform: uppercase; }
+
+.nwg-reviews__panel,
+.nwg-reviews__empty { background: #f3f3f1; border-radius: 8px; padding: 28px 20px; }
+@media (min-width: 768px) {
+  .nwg-reviews__panel,
+  .nwg-reviews__empty { padding: 40px; }
+}
+
+.nwg-reviews__empty-title { font-size: 1.125rem; font-weight: 700; margin: 0 0 6px; }
+.nwg-reviews__empty > p:not(.nwg-reviews__empty-title) { color: #444; font-size: 0.9375rem; margin: 0; }
+
+.nwg-reviews__stars { align-items: center; display: inline-flex; flex-shrink: 0; gap: 2px; }
+.nwg-reviews__stars svg { color: #d6d6d2; }
+.nwg-reviews__stars svg.is-filled { color: var(--color-campaign, #ff711f); }
+.nwg-reviews__stars--md svg { height: 17px; width: 17.7px; }
+.nwg-reviews__stars--lg svg { height: 21px; width: 21.9px; }
+
+.nwg-reviews__summary { align-items: center; display: flex; flex-wrap: wrap; gap: 24px 64px; margin-bottom: 28px; }
+.nwg-reviews__average { align-items: center; display: flex; gap: 14px; }
+.nwg-reviews__score { font-size: 3.5rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin: 0; }
+.nwg-reviews__based { color: var(--color-muted, #717171); font-size: 0.875rem; margin: 4px 0 0; }
+
+.nwg-reviews__histogram { display: grid; gap: 4px; margin: 0; min-width: 220px; }
+.nwg-reviews__bar { align-items: center; display: grid; font-size: 0.8125rem; gap: 10px; grid-template-columns: 30px 1fr; }
+.nwg-reviews__bar dt { white-space: nowrap; }
+.nwg-reviews__bar dd { align-items: center; display: flex; gap: 10px; margin: 0; }
+.nwg-reviews__track { background: #deded9; border-radius: 999px; height: 6px; overflow: hidden; position: relative; width: 140px; }
+.nwg-reviews__fill { background: var(--color-brand, #366683); border-radius: 999px; bottom: 0; left: 0; position: absolute; top: 0; }
+.nwg-reviews__bar-count { color: var(--color-muted, #717171); min-width: 16px; }
+
+/* The review form sits in the panel: left-aligned, not the centred homepage layout. */
+.nwg-reviews .nwg-review-form__open { margin: 0 0 24px; }
+.nwg-reviews__empty .nwg-review-form__open { margin: 20px 0 0; }
+.nwg-reviews .nwg-review-form { margin: 0 0 24px; max-width: 640px; }
+.nwg-reviews__empty .nwg-review-form { margin: 20px 0 0; }
+
+.nwg-reviews__list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.nwg-review { background: #fff; border-radius: 6px; display: grid; gap: 10px 32px; padding: 20px; }
+@media (min-width: 768px) {
+  .nwg-review { grid-template-columns: 180px minmax(0, 1fr) auto; padding: 24px 28px; }
+}
+.nwg-review__author { font-size: 0.9375rem; font-weight: 700; margin: 0; }
+.nwg-review__verified { align-items: center; color: var(--color-muted, #717171); display: flex; font-size: 0.75rem; gap: 6px; margin: 4px 0 0; }
+.nwg-review__verified svg { fill: var(--color-brand, #366683); height: 14px; width: 14px; }
+.nwg-review__heading { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.nwg-review__title { font-size: 0.9375rem; font-weight: 700; margin: 0; }
+.nwg-review__body { color: #444; font-size: 0.9375rem; line-height: 1.6; margin: 0; white-space: pre-line; }
+.nwg-review__body + .nwg-review__body { margin-top: 8px; }
+.nwg-review__reply { border-left: 2px solid var(--color-campaign, #ff711f); font-size: 0.875rem; margin-top: 14px; padding: 12px 16px; }
+.nwg-review__reply p { margin: 0; }
+.nwg-review__reply-label { font-weight: 700; margin-bottom: 4px !important; }
+.nwg-review__date { color: var(--color-muted, #717171); font-size: 0.8125rem; white-space: nowrap; }
+
+.nwg-reviews__more { background: none; border: 1px solid #111; border-radius: 999px; color: #111; cursor: pointer; font: inherit; font-size: 0.875rem; font-weight: 700; margin-top: 20px; padding: 12px 24px; transition: background 200ms ease, color 200ms ease; }
+.nwg-reviews__more:hover { background: #111; color: #fff; }
