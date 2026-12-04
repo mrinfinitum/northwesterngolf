@@ -37,6 +37,7 @@
 .nwg-pdp-prose .nwg-pdp-set-list { display: grid; gap: 8px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin-top: 12px; padding: 0; }
 .nwg-pdp-set-list li { align-items: center; display: flex; gap: 10px; }
 .nwg-pdp-set-list li::before { background: var(--color-campaign, #ff711f); border-radius: 50%; content: ""; flex: none; height: 6px; width: 6px; }
+.nwg-pdp-set-length { color: var(--color-muted, #717171); }
 
 /* ---------------------------------------------------------------- main */
 
