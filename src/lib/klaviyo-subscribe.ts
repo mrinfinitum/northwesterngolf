@@ -1,4 +1,4 @@
-import { KLAVIYO_COMPANY_ID, KLAVIYO_REVISION } from "@/lib/klaviyo";
+import { identifyKlaviyo, KLAVIYO_COMPANY_ID, KLAVIYO_REVISION } from "@/lib/klaviyo";
 
 /** Klaviyo "Email List" (single opt-in): the newsletter list the welcome flow starts from. */
 export const NEWSLETTER_LIST_ID = "XKnN7S";
@@ -12,9 +12,10 @@ export const subscriptionsEnabled = Boolean(process.env.NEXT_PUBLIC_VERCEL_ENV);
  * Subscribes an email to the newsletter with email marketing consent, straight from the
  * browser: Klaviyo's client API needs no secret key and blocks server-side calls.
  * Resolves to Klaviyo's response (202 when accepted); throws when the request is blocked.
+ * An accepted signup also identifies the visitor to klaviyo.js.
  */
-export function subscribeToNewsletter(email: string, source: string) {
-  return fetch(SUBSCRIBE, {
+export async function subscribeToNewsletter(email: string, source: string) {
+  const response = await fetch(SUBSCRIBE, {
     body: JSON.stringify({
       data: {
         attributes: {
@@ -33,4 +34,6 @@ export function subscribeToNewsletter(email: string, source: string) {
     headers: { accept: "application/vnd.api+json", "content-type": "application/vnd.api+json", revision: KLAVIYO_REVISION },
     method: "POST",
   });
+  if (response.ok) identifyKlaviyo(email);
+  return response;
 }

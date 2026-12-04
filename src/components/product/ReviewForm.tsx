@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { KLAVIYO_COMPANY_ID, KLAVIYO_REVISION } from "@/lib/klaviyo";
+import { identifyKlaviyo, KLAVIYO_COMPANY_ID, KLAVIYO_REVISION } from "@/lib/klaviyo";
 import { StarIcon } from "./icons";
 
 type Status = { state: "idle" | "sending" | "sent" | "blocked" } | { message: string; state: "error" };
@@ -85,6 +85,7 @@ export function ReviewForm({ productId, productTitle }: { productId: string; pro
         console.warn("Klaviyo refused the review", response.status, message);
         return setStatus({ message, state: "error" });
       }
+      identifyKlaviyo(email);
       form.reset();
       setRating(0);
       setStatus({ state: "sent" });
