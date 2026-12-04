@@ -1,13 +1,13 @@
 import { getProductReviews } from "@/lib/klaviyo-reviews";
-import type { ProductReview } from "@/lib/product-content/reviews";
 import { StarIcon } from "./icons";
 import { ReviewForm } from "./ReviewForm";
-import { ReviewSlider } from "./ReviewSlider";
+import { ReviewList } from "./ReviewList";
 import "./review-slider.css";
+import "./pdp-reviews.css";
 
-function Stars({ rating }: { rating: number }) {
+export function ReviewStars({ rating, size }: { rating: number; size: "lg" | "md" }) {
   return (
-    <span aria-label={`Rated ${rating.toFixed(1)} out of 5 stars`} className="nwg-pdp-reviews__stars" role="img">
+    <span aria-hidden="true" className={`nwg-reviews__stars nwg-reviews__stars--${size}`}>
       {Array.from({ length: 5 }, (_, index) => (
         <StarIcon className={index < Math.round(rating) ? "is-filled" : undefined} key={index} />
       ))}
@@ -15,38 +15,65 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-/** This product's customer reviews from Klaviyo Reviews, plus the "Write a review" form. */
+/**
+ * This product's own customer reviews from Klaviyo Reviews (never another product's), laid
+ * out like UpSwing's: average and star breakdown, "Write a review", then the reviews.
+ */
 export async function PdpReviews({ productId, productTitle }: { productId: string; productTitle: string }) {
   const { average, count, reviews } = await getProductReviews(productId);
-  const cards: ProductReview[] = reviews.map((review) => ({
-    body: review.reply ? `${review.body}\n\nNorthwestern Golf: ${review.reply}` : review.body,
-    dateCreated: review.createdAt,
-    helpful: { no: 0, yes: 0 },
-    rating: review.rating,
-    recommends: review.rating >= 4,
-    reviewer: { name: review.author, verified: review.verified },
-    title: review.title,
-  }));
+  const form = <ReviewForm productId={productId} productTitle={productTitle} />;
+  // How many reviews gave 5, 4, 3, 2 and 1 stars.
+  const distribution = [5, 4, 3, 2, 1].map((stars) => reviews.filter((review) => Math.round(review.rating) === stars).length);
 
   return (
-    <section aria-labelledby="nwg-pdp-reviews-heading" className="nwg-pdp-reviews" id="nwg-pdp-reviews">
-      <div className="nwg-pdp-reviews__header">
-        <p className="nwg-pdp-reviews__eyebrow">Reviews</p>
-        <h2 className="nwg-pdp-reviews__heading" id="nwg-pdp-reviews-heading">
-          {count > 0 ? "Don’t Just Take Our Word For It" : "Be the First to Review"}
-        </h2>
-        {count > 0 ? (
-          <p className="nwg-pdp-reviews__summary">
-            <Stars rating={average} />
-            <span><strong>{average.toFixed(1)}</strong> out of 5 from {count} review{count === 1 ? "" : "s"}</span>
-          </p>
+    <section aria-labelledby="nwg-reviews-title" className="nwg-reviews" id="nwg-pdp-reviews">
+      <div className="nwg-reviews__container">
+        <h2 className="nwg-reviews__title" id="nwg-reviews-title">Reviews</h2>
+
+        {count === 0 ? (
+          <div className="nwg-reviews__empty">
+            <p className="nwg-reviews__empty-title">No reviews yet</p>
+            <p>Played the {productTitle}? Tell other golfers what you think.</p>
+            {form}
+          </div>
         ) : (
-          <p className="nwg-pdp-reviews__summary">Played the {productTitle}? Tell other golfers what you think.</p>
+          <div className="nwg-reviews__panel">
+            <div className="nwg-reviews__summary">
+              <div className="nwg-reviews__average">
+                <p className="nwg-reviews__score">{average.toFixed(1)}</p>
+                <div>
+                  <ReviewStars rating={average} size="lg" />
+                  <p className="nwg-reviews__based">
+                    <span className="sr-only">Rated {average.toFixed(1)} out of 5. </span>
+                    Based on {count} review{count === 1 ? "" : "s"}
+                  </p>
+                </div>
+              </div>
+
+              <dl className="nwg-reviews__histogram">
+                {distribution.map((stars, index) => (
+                  <div className="nwg-reviews__bar" key={index}>
+                    <dt>
+                      {5 - index}
+                      <span className="sr-only"> stars</span>
+                      <span aria-hidden="true"> ★</span>
+                    </dt>
+                    <dd>
+                      <span aria-hidden="true" className="nwg-reviews__track">
+                        <span className="nwg-reviews__fill" style={{ width: `${(stars / count) * 100}%` }} />
+                      </span>
+                      <span className="nwg-reviews__bar-count">{stars}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {form}
+
+            <ReviewList reviews={reviews} />
+          </div>
         )}
-      </div>
-      {count > 0 ? <ReviewSlider reviews={cards} /> : null}
-      <div className="nwg-pdp-reviews__write">
-        <ReviewForm productId={productId} productTitle={productTitle} />
       </div>
     </section>
   );
