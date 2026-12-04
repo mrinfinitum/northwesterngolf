@@ -1,13 +1,23 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { NavigationItem } from "@/config/site";
 import { ChevronDownIcon } from "@/components/ui/icons";
 
+/** The menu item for the page you're on: its own link, or a page in its dropdown. */
+function isCurrent(item: NavigationItem, pathname: string) {
+  const hrefs = [item.href, ...(item.children ?? []).map((child) => child.href)];
+  return hrefs.some((href) => href && href !== "/" && (pathname === href || pathname.startsWith(`${href}/`)));
+}
+
 export function DesktopNavigation({ items }: { items: NavigationItem[] }) {
+  const pathname = usePathname();
   return (
     <nav aria-label="Primary navigation" className="desktop-nav">
       <ul className="desktop-nav__list">
         {items.map((item) => (
-          <li className="desktop-nav__item" key={item.label}>
+          <li className={`desktop-nav__item${isCurrent(item, pathname) ? " is-current" : ""}`} key={item.label}>
             {item.children ? (
               <>
                 {item.href ? (
