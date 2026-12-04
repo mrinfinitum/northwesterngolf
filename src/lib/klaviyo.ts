@@ -65,3 +65,13 @@ export function trackKlaviyoAddedToCart(product: Product, variant: ProductVarian
   const item = productPayload(product, variant);
   queue.push(["track", "Added to Cart", { ...item, $value: item.Price, AddedItemPrice: item.Price, AddedItemQuantity: 1 }]);
 }
+
+/**
+ * Tells klaviyo.js who this visitor is once they give their email on one of the site's own
+ * forms (Klaviyo's hosted forms do this themselves). Their product views and cart adds then
+ * belong to their profile, so browse and cart flows can reach them. Identifying never
+ * subscribes anyone: marketing consent comes only from the signup itself.
+ */
+export function identifyKlaviyo(email: string) {
+  klaviyo()?.push(["identify", { email }]);
+}
