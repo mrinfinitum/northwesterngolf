@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getFooterNavigation } from "@/lib/shopify/navigation";
+import { NewsletterSignup } from "./NewsletterSignup";
 import { SocialLinks } from "./SocialLinks";
 import { PRIVACY_CHOICES_PATH } from "@/lib/privacy";
 
@@ -8,6 +9,7 @@ export async function Footer() {
 
   return (
     <footer className="site-footer">
+      <NewsletterSignup />
       <div className="site-footer__container">
         <div className="site-footer__row site-footer__top">
           <div className="site-footer__col site-footer__brand">
