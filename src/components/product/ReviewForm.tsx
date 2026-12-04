@@ -9,6 +9,22 @@ type Status = { state: "idle" | "sending" | "sent" | "blocked" } | { message: st
 const CREATE_REVIEW = `https://a.klaviyo.com/client/reviews?company_id=${KLAVIYO_COMPANY_ID}`;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TRY_AGAIN = "Your review didn’t send. Please try again, or email info@northwestern.golf.";
+const BLOCKED =
+  "Your browser or an ad blocker stopped the review from sending. Turn it off for this site and try again, or email info@northwestern.golf.";
+
+/** Klaviyo's reason for refusing a review (JSON:API errors), worded for the shopper. */
+async function refusalMessage(response: Response) {
+  let detail = "";
+  try {
+    const body = (await response.json()) as { errors?: Array<{ detail?: string; title?: string }> };
+    detail = body.errors?.[0]?.detail?.trim() || body.errors?.[0]?.title?.trim() || "";
+  } catch {
+    // Not JSON (a proxy or an outage page).
+  }
+  if (response.status === 429) return "Too many reviews were sent from here just now. Please wait a minute and try again.";
+  if (!detail) return `${TRY_AGAIN} (Error ${response.status})`;
+  return `Your review didn’t send: ${detail.replace(/\.?$/, ".")} Please fix that and try again, or email info@northwestern.golf.`;
+}
 const RATING_LABELS = ["1 star: Poor", "2 stars: Fair", "3 stars: Good", "4 stars: Great", "5 stars: Excellent"];
 
 /** Only Vercel deployments (www and dev.northwestern.golf) send; local builds never do. */
@@ -64,12 +80,18 @@ export function ReviewForm({ productId, productTitle }: { productId: string; pro
         headers: { accept: "application/vnd.api+json", "content-type": "application/vnd.api+json", revision: KLAVIYO_REVISION },
         method: "POST",
       });
-      if (!response.ok) return setStatus({ message: TRY_AGAIN, state: "error" });
+      if (!response.ok) {
+        const message = await refusalMessage(response);
+        console.warn("Klaviyo refused the review", response.status, message);
+        return setStatus({ message, state: "error" });
+      }
       form.reset();
       setRating(0);
       setStatus({ state: "sent" });
-    } catch {
-      setStatus({ message: TRY_AGAIN, state: "error" });
+    } catch (error) {
+      // fetch only throws when the request never got an answer: blocked by an extension, or offline.
+      setStatus({ message: navigator.onLine === false ? `You’re offline. ${TRY_AGAIN}` : BLOCKED, state: "error" });
+      console.warn("Review request failed", error);
     }
   }
 
