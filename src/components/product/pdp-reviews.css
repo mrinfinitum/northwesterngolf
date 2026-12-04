@@ -1,7 +1,8 @@
 /* Product page reviews (PdpReviews.tsx), laid out like UpSwing's: a tile panel with the
    average and star breakdown, "Write a review", then one white row per review. */
 
-.nwg-reviews { background: #fff; padding: clamp(56px, 7vw, 96px) var(--pdp-gutter, 20px); }
+/* Little bottom padding: the white FAQ below brings its own top space. */
+.nwg-reviews { background: #fff; padding: clamp(56px, 7vw, 96px) var(--pdp-gutter, 20px) clamp(8px, 1.5vw, 16px); }
 .nwg-reviews__container { margin-inline: auto; max-width: 1180px; }
 .nwg-reviews__title { color: #111; font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin: 0 0 clamp(20px, 3vw, 32px); text-transform: uppercase; }
 
