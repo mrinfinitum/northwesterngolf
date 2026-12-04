@@ -31,6 +31,9 @@
 @media (max-width: 699px) {
   .nwg-review-slider { grid-template-columns: minmax(0, 1fr); }
   .nwg-review-slider__arrow { display: none; }
+  /* The shadow room may only reach the 20px page gutter, or the page scrolls sideways. */
+  .nwg-review-slider__viewport { margin-inline: -20px; }
+  .nwg-review-slider__slide { padding-inline: 20px; }
 }
 
 /* "Write a review" (src/components/product/ReviewForm.tsx). */
