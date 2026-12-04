@@ -11,6 +11,9 @@ import type { Product, ProductVariant } from "@/lib/shopify";
 /** Klaviyo public API key (site ID). Public by design: it is in every page's script URL. */
 export const KLAVIYO_COMPANY_ID = "UTQkcx";
 
+/** Klaviyo API revision sent with client API calls (reviews). */
+export const KLAVIYO_REVISION = "2026-10-15";
+
 export const klaviyoEnabled =
   process.env.NEXT_PUBLIC_VERCEL_ENV === "production" ||
   (process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_KLAVIYO_LOCAL === "1");

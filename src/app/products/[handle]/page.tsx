@@ -7,6 +7,7 @@ import { siteUrl } from "@/config/site";
 import { ProductMain } from "@/components/product/ProductMain";
 import { getProductPageContent } from "@/lib/product-content";
 import { numericId } from "@/lib/klaviyo";
+import { getProductReviews } from "@/lib/klaviyo-reviews";
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import { getProduct } from "@/lib/shopify";
 import { isRetailCartEnabled } from "@/lib/shopify/commerce-boundary";
@@ -48,13 +49,17 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
     permanentRedirect("/collections/all");
   }
 
+  const productId = numericId(product.id);
+  const reviews = await getProductReviews(productId);
+  const rating = reviews.count > 0 ? { count: reviews.count, value: reviews.average } : undefined;
   const requestedVariant = typeof query.variant === "string" ? query.variant : undefined;
   const firstVariant = product.variants.find(isPurchasable) ?? product.variants[0];
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    // Klaviyo Reviews finds the Product by an @id containing the handle and adds AggregateRating to it.
-    "@id": `${siteUrl}/products/${product.handle}#product`,
+    aggregateRating: rating
+      ? { "@type": "AggregateRating", bestRating: 5, ratingValue: rating.value.toFixed(1), reviewCount: rating.count, worstRating: 1 }
+      : undefined,
     brand: { "@type": "Brand", name: product.vendor || "Northwestern Golf" },
     description: product.description,
     image: product.images.map((image) => image.url),
@@ -108,11 +113,10 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
         initialVariantId={requestedVariant}
         key={product.handle}
         product={product}
+        rating={rating}
       />
-      <PdpSections handle={product.handle} productId={numericId(product.id)} sections={content.sections} />
-      {/* Product in a script of its own: Klaviyo Reviews only reads a single JSON-LD object per script. */}
-      <script dangerouslySetInnerHTML={jsonLdScript(productJsonLd)} type="application/ld+json" />
-      <script dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd)} type="application/ld+json" />
+      <PdpSections handle={product.handle} productId={productId} productTitle={product.title} sections={content.sections} />
+      <script dangerouslySetInnerHTML={jsonLdScript([productJsonLd, breadcrumbJsonLd])} type="application/ld+json" />
     </div>
   );
 }

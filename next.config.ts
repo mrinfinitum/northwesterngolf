@@ -44,8 +44,7 @@ const CLARITY_CONNECT = " https://*.clarity.ms https://c.bing.com";
 const KLAVIYO_SCRIPT = " https://*.klaviyo.com";
 const KLAVIYO_STYLE = " https://*.klaviyo.com https://fonts.googleapis.com";
 const KLAVIYO_FONT = " https://*.klaviyo.com https://fonts.gstatic.com";
-// Review photos come from Klaviyo's S3 bucket (klaviyo.s3.amazonaws.com).
-const KLAVIYO_IMG = " https://*.klaviyo.com https://d3k81ch9hvuctc.cloudfront.net https://klaviyo.s3.amazonaws.com";
+const KLAVIYO_IMG = " https://*.klaviyo.com https://d3k81ch9hvuctc.cloudfront.net";
 const KLAVIYO_CONNECT = " https://*.klaviyo.com";
 
 // Static rendering is kept, so scripts use 'unsafe-inline' rather than per-request
