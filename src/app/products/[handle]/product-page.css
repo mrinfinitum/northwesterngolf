@@ -355,6 +355,7 @@
 .nwg-pdp-deal__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .nwg-pdp-deal__tag { color: var(--color-campaign); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .nwg-pdp-deal__offer { font-size: 15px; font-weight: 700; }
+.nwg-pdp-deal__perk { color: rgb(255 255 255 / 0.82); font-size: 13px; font-weight: 600; }
 .nwg-pdp-deal__badge { color: var(--color-campaign); flex-shrink: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; line-height: 1; text-align: right; text-transform: uppercase; white-space: nowrap; }
 .nwg-pdp-deal__badge strong { display: block; font-size: 30px; letter-spacing: -0.01em; }
 .nwg-pdp-info__installments {

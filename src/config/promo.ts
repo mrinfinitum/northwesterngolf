@@ -35,6 +35,8 @@ export type PromoBar = {
   hero: { cta: string; eyebrow: string; note: string };
   label: string;
   offer: string;
+  /** Optional extra perk, such as a free-shipping code, shown on the product-page strip. */
+  perk?: string;
   subline: string;
 };
 
@@ -73,15 +75,17 @@ export const promoEvents: PromoBar[] = [
   },
   {
     cta: { href: "/collections/all", label: "Shop sets" },
-    // Wednesday Dec 9, 11:59 PM Eastern.
+    // Wednesday Dec 9, 11:59 PM Eastern. Free shipping is the Shopify code GRIPIT
+    // (standard shipping, ends Dec 9 at 10:59 PM Central = 11:59 PM Eastern).
     endsAt: "2026-12-09T23:59:00-05:00",
     hero: {
       cta: "Shop the sets",
       eyebrow: "John Daly Golf Clubs",
-      note: "Ends Wednesday",
+      note: "Free shipping with code GRIPIT. Ends Wednesday.",
     },
     label: "Launch Event",
-    offer: "20% off sitewide",
-    subline: "John Daly Signature Sets",
+    offer: "20% off + free shipping",
+    perk: "Free shipping with code GRIPIT",
+    subline: "Use code GRIPIT at checkout",
   },
 ];
