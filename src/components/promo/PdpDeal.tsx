@@ -17,6 +17,7 @@ export function PdpDeal({ percentOff, promos, savings }: { percentOff: number; p
       <span className="nwg-pdp-deal__text">
         <span className="nwg-pdp-deal__tag">{promo.label}</span>
         <span className="nwg-pdp-deal__offer">You save {savings} on this set</span>
+        {promo.perk ? <span className="nwg-pdp-deal__perk">{promo.perk}</span> : null}
       </span>
       <span className="nwg-pdp-deal__badge">
         <strong>{percentOff}%</strong> off
