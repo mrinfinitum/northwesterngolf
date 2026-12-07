@@ -3,7 +3,7 @@
 
 /* Little bottom padding: the white FAQ below brings its own top space. */
 .nwg-reviews { background: #fff; padding: clamp(56px, 7vw, 96px) var(--pdp-gutter, 20px) clamp(8px, 1.5vw, 16px); }
-.nwg-reviews__container { margin-inline: auto; max-width: 1180px; }
+.nwg-reviews__container { margin-inline: auto; max-width: 1600px; }
 .nwg-reviews__title { color: #111; font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin: 0 0 clamp(20px, 3vw, 32px); text-transform: uppercase; }
 
 .nwg-reviews__panel,
@@ -51,6 +51,7 @@
 .nwg-review { background: #fff; border-radius: 12px; display: grid; gap: 12px 40px; padding: 24px 20px; }
 @media (min-width: 768px) {
   .nwg-review { grid-template-columns: 240px minmax(0, 1fr) auto; padding: 36px 36px 32px; }
+  .nwg-review__content { max-width: 1100px; }
 }
 .nwg-review__author { color: #222; font-size: 1.0625rem; margin: 0; }
 .nwg-review__verified { align-items: center; color: #333; display: flex; font-size: 0.9375rem; gap: 8px; margin: 8px 0 0; }
