@@ -27,6 +27,8 @@ export type ProductInfoContent = {
   accordions: Array<{ title: string; html: HtmlString }>;
   /** "What’s in the bag" board (a /public path), shown second in the gallery. */
   setBoard?: string;
+  /** Shopify images to leave out of the gallery, matched by a piece of the file name (e.g. a duplicate shot). */
+  hiddenImages?: string[];
 };
 
 export type MarqueeSection = {

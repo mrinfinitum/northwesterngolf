@@ -162,6 +162,8 @@ function signatureSetTemplate(id: string, handle: string, introHtml: string, vid
       accordions: [detailsAccordion(handle), ...DEFAULT_TEMPLATE.info.accordions],
       introHtml,
       setBoard: SET_BOARDS[handle],
+      // The "bag on course" shot repeats the main photo (same shot, slightly different crop).
+      hiddenImages: ["-bag-course"],
       // The trust row under the buy buttons.
       offers: [
         { icon: "box", text: "30-day returns" },
