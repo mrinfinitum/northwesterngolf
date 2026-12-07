@@ -486,6 +486,12 @@
 .nwg-pdp-specs > div:first-child { border-top: 0; padding-top: 0; }
 .nwg-pdp-specs dt { color: rgb(var(--pdp-text) / 0.6); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; line-height: 22px; text-transform: uppercase; }
 .nwg-pdp-specs dd { font-size: 15px; line-height: 22px; margin: 0; }
+/* Desktop: Product details in two columns, label over value, so the card is about half as tall. */
+@media (min-width: 1000px) {
+  .nwg-pdp-specs--split { column-gap: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nwg-pdp-specs--split > div { gap: 2px; grid-template-columns: minmax(0, 1fr); }
+  .nwg-pdp-specs--split > div:nth-child(2) { border-top: 0; padding-top: 0; }
+}
 .nwg-pdp-prose .nwg-pdp-specs-links { display: flex; font-size: 13px; gap: 16px; margin-top: 12px; }
 .nwg-pdp-specs-links a { color: rgb(var(--pdp-text) / 0.7); text-decoration: underline; text-underline-offset: 3px; }
 
