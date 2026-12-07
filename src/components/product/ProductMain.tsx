@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useTransition, type CSSProperties } from "react";
-import { addCartLineAction, getCheckoutUrlAction } from "@/app/cart/actions";
+import { addCartLineAction } from "@/app/cart/actions";
 import { publishCartUpdate } from "@/components/cart/cart-events";
 import { formatMoney } from "@/components/commerce/Money";
 import { PdpDeal } from "@/components/promo/PdpDeal";
 import { PREORDER_DELIVERY_NOTE, promoEvents, UNAVAILABLE_LABEL, UNAVAILABLE_NOTE } from "@/config/promo";
-import { decorateForCrossDomain, itemCategory, itemId, trackCart, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
+import { itemCategory, itemId, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
 import { trackKlaviyoAddedToCart, trackKlaviyoViewedProduct } from "@/lib/klaviyo";
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import type { ProductInfoContent } from "@/lib/product-content";
@@ -115,7 +115,6 @@ export function ProductMain({
   const [activeMediaIndex, setActiveMediaIndex] = useState(initialMediaIndex);
   const [cartMessage, setCartMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [isAdding, startAdding] = useTransition();
-  const [isBuying, startBuying] = useTransition();
 
   const variant =
     product.variants.find((candidate) => candidate.selectedOptions.every((option) => selected[option.name] === option.value)) ??
@@ -201,29 +200,6 @@ export function ProductMain({
         ]);
         trackKlaviyoAddedToCart(product, variant);
       }
-    });
-  }
-
-  // Buy now: add this set and go straight to Shopify checkout (skips the cart drawer).
-  function buyNow() {
-    if (!variant || !cartEnabled || !available) return;
-    setCartMessage(null);
-    startBuying(async () => {
-      const added = await addCartLineAction(variant.id, 1, preorder);
-      if (!added.ok || !added.cart) {
-        setCartMessage({ ok: false, text: added.message });
-        return;
-      }
-      trackEcommerce("add_to_cart", variant.price.currencyCode, [gaItem(product, variant)]);
-      trackKlaviyoAddedToCart(product, variant);
-      const checkout = await getCheckoutUrlAction();
-      if (!checkout.ok || !checkout.url) {
-        publishCartUpdate(added.cart, true, added.message);
-        setCartMessage({ ok: false, text: checkout.message });
-        return;
-      }
-      trackCart("begin_checkout", added.cart);
-      window.location.assign(decorateForCrossDomain(checkout.url));
     });
   }
 
@@ -367,11 +343,6 @@ export function ProductMain({
             >
               {buyLabel}
             </button>
-            {available && cartEnabled ? (
-              <button className="nwg-pdp-buy nwg-pdp-buy--now" disabled={isAdding || isBuying} onClick={buyNow} type="button">
-                {isBuying ? "Opening checkout…" : "Buy it now"}
-              </button>
-            ) : null}
             {preorder ? (
               <p className="nwg-pdp-info__preorder-note">
                 <strong>Pre-order.</strong> {PREORDER_DELIVERY_NOTE}
@@ -432,7 +403,7 @@ export function ProductMain({
         </div>
         <button
           className="nwg-pdp-sticky__button"
-          disabled={!cartEnabled || isAdding || isBuying}
+          disabled={!cartEnabled || isAdding}
           onClick={stickyBuy}
           type="button"
         >
