@@ -115,43 +115,20 @@
 }
 .nwg-pdp-gallery__zoom:hover { transform: scale(1.1); }
 
-.nwg-pdp-gallery__dots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 0;
-  justify-content: center;
-}
-/* 24px tap target (WCAG 2.5.8) around the 6px dot drawn by ::before. */
-.nwg-pdp-gallery__dots button {
-  background: none;
-  border: 0;
-  cursor: pointer;
-  height: 24px;
-  opacity: 0.3;
-  padding: 0;
-  position: relative;
-  transition: opacity 0.2s ease;
-  width: 24px;
-}
-.nwg-pdp-gallery__dots button::before {
-  background: rgb(var(--pdp-text));
-  border-radius: 9999px;
-  content: "";
-  height: 6px;
-  left: 9px;
-  position: absolute;
-  top: 9px;
-  width: 6px;
-}
-.nwg-pdp-gallery__dots button[aria-current="true"] { opacity: 1; }
-
-.nwg-pdp-gallery__thumbs-wrapper { display: none; }
+/* Phones: a scrollable thumbnail strip (the sets have ~25 photos, too many for dots). */
+.nwg-pdp-gallery__thumbs-wrapper { display: grid; min-width: 0; position: relative; }
+.nwg-pdp-gallery__thumbs { display: grid; gap: 8px; grid-auto-columns: 56px; grid-auto-flow: column; overflow-x: auto; scrollbar-width: none; }
+.nwg-pdp-gallery__thumbs::-webkit-scrollbar { display: none; }
+.nwg-pdp-gallery__thumb { background: none; border: 0; cursor: pointer; display: block; padding: 0; }
+.nwg-pdp-gallery__thumb img { aspect-ratio: 1; border-radius: 6px; display: block; height: 56px; object-fit: contain; width: 56px; }
+.nwg-pdp-gallery__thumb::after { background: currentColor; content: ""; display: block; height: 2px; margin-top: 4px; opacity: 0; transition: opacity 0.15s; width: 100%; }
+.nwg-pdp-gallery__thumb[aria-current="true"]::after { opacity: 1; }
+.nwg-pdp-gallery__thumbs-nav { display: none; }
 
 @media (min-width: 1000px) {
   .nwg-pdp-gallery { gap: 24px; }
   .nwg-pdp-gallery__viewport { margin-inline: 0; }
   .nwg-pdp-gallery__track { gap: 12px; padding-inline: 0; scroll-padding-inline: 0; }
-  .nwg-pdp-gallery__dots { display: none; }
 
   .nwg-pdp-gallery__zoom {
     bottom: 30px;
@@ -315,8 +292,8 @@
 }
 .nwg-pdp-info__intro + .nwg-pdp-info__price { margin-top: 24px; }
 
-.nwg-pdp-price { font-size: 20px; line-height: 32px; }
-.nwg-pdp-price--compare { color: rgb(var(--pdp-text) / 0.7); font-size: 16px; }
+.nwg-pdp-price { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; line-height: 34px; }
+.nwg-pdp-price--compare { color: rgb(var(--pdp-text) / 0.55); font-size: 17px; font-weight: 400; }
 
 .nwg-pdp-badge {
   align-items: center;
@@ -329,7 +306,7 @@
   line-height: 1.6;
   padding: 3px 8px;
 }
-.nwg-pdp-badge--sale { background: #f83a3a; }
+.nwg-pdp-badge--sale { background: var(--color-campaign-text, #bd4500); font-size: 12px; padding: 3px 10px; }
 .nwg-pdp-badge--preorder { background: #366683; }
 
 /* Klaviyo review stars under the title; jumps to the reviews section. */
@@ -342,14 +319,17 @@
 .nwg-pdp-stars:hover .nwg-pdp-stars__count { color: var(--color-campaign-text, #bd4500); }
 
 
-/* Launch Event strip under the price: dark pill with the offer and a live countdown. */
-.nwg-pdp-deal { align-items: center; background: #0a0a0a; border-left: 4px solid var(--color-campaign); border-radius: 6px; color: #fff; display: flex; gap: 16px; justify-content: space-between; line-height: 1.25; margin: 14px 0 4px; padding: 12px 16px; }
-.nwg-pdp-deal__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.nwg-pdp-deal__tag { color: var(--color-campaign); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
-.nwg-pdp-deal__offer { font-size: 15px; font-weight: 700; }
-.nwg-pdp-deal__perk { color: rgb(255 255 255 / 0.82); font-size: 13px; font-weight: 600; }
-.nwg-pdp-deal__badge { color: var(--color-campaign); flex-shrink: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; line-height: 1; text-align: right; text-transform: uppercase; white-space: nowrap; }
-.nwg-pdp-deal__badge strong { display: block; font-size: 30px; letter-spacing: -0.01em; }
+/* Promo strip under the price: event and end date, then the perk with a copyable code. */
+.nwg-pdp-deal { background: #fff; border: 1px solid rgb(var(--pdp-text) / 0.1); border-left: 4px solid var(--color-campaign); border-radius: 8px; margin: 14px 0 4px; padding: 12px 14px; }
+.nwg-pdp-deal__head { align-items: baseline; display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: space-between; margin: 0; }
+.nwg-pdp-deal__tag { color: var(--color-campaign-text, #bd4500); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.nwg-pdp-deal__ends { color: rgb(var(--pdp-text) / 0.65); font-size: 13px; font-weight: 600; }
+.nwg-pdp-deal__body { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 8px; }
+.nwg-pdp-deal__perk { font-size: 15px; font-weight: 700; }
+.nwg-pdp-deal__code { align-items: center; background: rgb(var(--pdp-text) / 0.04); border: 1.5px dashed var(--color-campaign); border-radius: 6px; color: rgb(var(--pdp-text)); cursor: pointer; display: inline-flex; gap: 10px; min-height: 36px; padding: 4px 12px; }
+.nwg-pdp-deal__code-value { font-size: 15px; font-weight: 800; letter-spacing: 0.08em; }
+.nwg-pdp-deal__code-action { color: var(--color-campaign-text, #bd4500); font-size: 13px; font-weight: 700; }
+@media (pointer: fine) { .nwg-pdp-deal__code:hover { background: rgb(var(--pdp-text) / 0.08); } }
 .nwg-pdp-info__installments {
   font-family: "GTStandard-M", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 16px;
@@ -413,6 +393,16 @@
 }
 
 .nwg-pdp-variants__values.has-swatches { gap: 8px; }
+/* Text options (Flex, Hand) as equal cards: name, plus a short note ("Most golfers", "Coming soon"). */
+.nwg-pdp-variants__values.is-cards { display: grid; gap: 10px; }
+.nwg-pdp-variants__values.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nwg-pdp-variants__values.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch { border-radius: 10px; flex-direction: column; gap: 2px; height: auto; justify-content: center; min-height: 58px; padding: 8px 12px; }
+.nwg-pdp-swatch__name { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.nwg-pdp-swatch__note { color: rgb(var(--pdp-text) / 0.6); font-size: 12px; font-weight: 600; line-height: 1.2; }
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch.is-disabled { background-image: none; border-style: dashed; }
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch.is-disabled.is-selected { background-image: none; }
+.nwg-pdp-variants__help { color: rgb(var(--pdp-text) / 0.75); font-size: 13.5px; line-height: 1.45; margin: 2px 0 0; }
 .nwg-pdp-color-swatch {
   background: var(--swatch-color) center / cover;
   border-radius: 9999px;
@@ -479,23 +469,10 @@
 .nwg-pdp-info__cart-message.is-error { color: #c21f1f; }
 .nwg-pdp-info__preorder-note { font-size: 14px; line-height: 1.4; margin: 12px 0 0; }
 
-.nwg-pdp-offers {
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-}
-.nwg-pdp-offer {
-  align-content: start;
-  background: #fff;
-  border-radius: 6px;
-  color: #000;
-  display: grid;
-  gap: 8px;
-  justify-items: center;
-  padding: 20px;
-  text-align: center;
-}
-.nwg-pdp-offer span { font-size: 14px; font-weight: 700; line-height: 1.6; }
+/* Trust row under the buy buttons: small icon + short line each, in one row. */
+.nwg-pdp-offers { border-block: 1px solid rgb(var(--pdp-text) / 0.1); display: grid; gap: 8px; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; padding-block: 14px; }
+.nwg-pdp-offer { align-items: center; color: rgb(var(--pdp-text)); display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.nwg-pdp-offer span { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
 
 .nwg-pdp-govx {
   align-items: flex-start;
@@ -554,8 +531,7 @@
 .nwg-pdp-specs-links a { color: rgb(var(--pdp-text) / 0.7); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 700px) {
-  .nwg-pdp-swatch { height: 50px; padding-inline: 24px; }
-  .nwg-pdp-offers { gap: 16px; }
+  .nwg-pdp-variants__values:not(.is-cards) .nwg-pdp-swatch { height: 50px; padding-inline: 24px; }
   .nwg-pdp-badge { font-size: 12px; padding: 2px 8px; }
 }
 

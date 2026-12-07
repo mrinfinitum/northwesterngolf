@@ -134,7 +134,17 @@ function signatureSetTemplate(id: string, handle: string, introHtml: string, vid
     ...DEFAULT_TEMPLATE,
     id,
     // Product details first, then the shared Shipping & Returns.
-    info: { ...DEFAULT_TEMPLATE.info, accordions: [detailsAccordion(handle), ...DEFAULT_TEMPLATE.info.accordions], introHtml },
+    info: {
+      ...DEFAULT_TEMPLATE.info,
+      accordions: [detailsAccordion(handle), ...DEFAULT_TEMPLATE.info.accordions],
+      introHtml,
+      // The trust row under the buy buttons.
+      offers: [
+        { icon: "box", text: "30-day returns" },
+        { icon: "shield", text: "1-year warranty" },
+        { icon: "timer", text: "Golf since 1929" },
+      ],
+    },
     sections: DEFAULT_TEMPLATE.sections.map((section) => {
       if (section.type === "featureVideo") return video;
       if (section.type === "relatedProducts") return DALY_QUOTE;

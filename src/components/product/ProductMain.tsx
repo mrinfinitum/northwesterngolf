@@ -42,6 +42,17 @@ function orderedOptions(product: Product): PickerOption[] {
     });
 }
 
+/** Short line under an option value's name ("Most golfers"). Unavailable values say "Coming soon" instead. */
+const OPTION_VALUE_NOTES: Record<string, Record<string, string>> = {
+  Flex: { Regular: "Most golfers", Stiff: "Faster swings" },
+};
+
+/** Fitting help under the Flex buttons, for the selected flex. Rough industry ranges for driver swing speed. */
+const FLEX_HELP: Record<string, string> = {
+  Regular: "Best for most golfers: driver swing speed under about 95 mph, or drives under about 240 yards.",
+  Stiff: "For faster swings: driver swing speed of about 95 mph and up, or drives over about 240 yards.",
+};
+
 function numericVariantId(id: string) {
   return id.replace("gid://shopify/ProductVariant/", "");
 }
@@ -253,10 +264,6 @@ export function ProductMain({
             </a>
           ) : null}
 
-          {info.introHtml ? (
-            <div className="nwg-pdp-info__block nwg-pdp-info__intro nwg-pdp-prose" dangerouslySetInnerHTML={{ __html: info.introHtml }} />
-          ) : null}
-
           <div aria-live="polite" className="nwg-pdp-info__block nwg-pdp-info__price">
             <span className="nwg-pdp-price">
               <span className="sr-only">Sale price</span>
@@ -274,16 +281,13 @@ export function ProductMain({
             ) : onSale && compareAt ? (
               <span className="nwg-pdp-badge nwg-pdp-badge--sale">
                 Save {formatMoney({ amount: (Number(compareAt.amount) - Number(price.amount)).toFixed(2), currencyCode: price.currencyCode })}
+                {" "}({Math.round((1 - Number(price.amount) / Number(compareAt.amount)) * 100)}%)
               </span>
             ) : null}
           </div>
 
           {promoEvents.length > 0 && onSale && compareAt && available ? (
-            <PdpDeal
-              percentOff={Math.round((1 - Number(price.amount) / Number(compareAt.amount)) * 100)}
-              promos={promoEvents}
-              savings={formatMoney({ amount: (Number(compareAt.amount) - Number(price.amount)).toFixed(2), currencyCode: price.currencyCode })}
-            />
+            <PdpDeal promos={promoEvents} />
           ) : null}
 
           {terms ? (
@@ -301,10 +305,10 @@ export function ProductMain({
               {visibleOptions.map((option, optionIndex) => (
                 <fieldset className="nwg-pdp-variants__option" key={option.id}>
                   <div className="nwg-pdp-variants__label">
-                    <legend>{option.name}:</legend>
+                    <legend>{option.name === "Flex" ? "Shaft flex" : option.name}:</legend>
                     <span>{selected[option.name]}</span>
                   </div>
-                  <div className={`nwg-pdp-variants__values${Object.keys(option.swatches).length ? " has-swatches" : ""}`}>
+                  <div className={`nwg-pdp-variants__values${Object.keys(option.swatches).length ? " has-swatches" : ` is-cards cols-${Math.min(option.values.length, 3)}`}`}>
                     {option.values.map((value) => {
                       const previous = visibleOptions.slice(0, optionIndex);
                       const matches = (candidate: ProductVariant) =>
@@ -335,12 +339,19 @@ export function ProductMain({
                           onClick={() => chooseOption(option.name, value)}
                           type="button"
                         >
-                          <span>{value}</span>
-                          {valueAvailable ? null : <span className="sr-only"> ({UNAVAILABLE_LABEL.toLowerCase()})</span>}
+                          <span className="nwg-pdp-swatch__name">{value}</span>
+                          {valueAvailable ? (
+                            OPTION_VALUE_NOTES[option.name]?.[value] ? <span className="nwg-pdp-swatch__note">{OPTION_VALUE_NOTES[option.name][value]}</span> : null
+                          ) : (
+                            <span className="nwg-pdp-swatch__note">{UNAVAILABLE_LABEL}</span>
+                          )}
                         </button>
                       );
                     })}
                   </div>
+                  {option.name === "Flex" && FLEX_HELP[selected[option.name]] ? (
+                    <p className="nwg-pdp-variants__help">{FLEX_HELP[selected[option.name]]}</p>
+                  ) : null}
                 </fieldset>
               ))}
             </div>
@@ -381,6 +392,10 @@ export function ProductMain({
                 </div>
               ))}
             </div>
+          ) : null}
+
+          {info.introHtml ? (
+            <div className="nwg-pdp-info__block nwg-pdp-info__intro nwg-pdp-prose" dangerouslySetInnerHTML={{ __html: info.introHtml }} />
           ) : null}
 
           {info.govx ? (
