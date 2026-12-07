@@ -59,7 +59,7 @@
   .nwg-pdp-main__grid {
     align-items: start;
     /* Like Ping: a big gallery and a narrow, fixed-width buy column. */
-    gap: clamp(40px, 4vw, 64px);
+    gap: clamp(64px, 7vw, 128px);
     grid-template-columns: minmax(0, 1fr) clamp(380px, 31vw, 470px);
   }
 }
