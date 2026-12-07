@@ -392,12 +392,13 @@
 
 .nwg-pdp-variants__values.has-swatches { gap: 8px; }
 /* Text options (Flex, Hand) as equal cards: name, plus a short note ("Most golfers", "Coming soon"). */
-.nwg-pdp-variants__values.is-cards { display: grid; gap: 10px; }
+.nwg-pdp-variants__values.is-cards { display: grid; gap: 8px; max-width: 420px; }
 .nwg-pdp-variants__values.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nwg-pdp-variants__values.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch { border-radius: 10px; flex-direction: column; gap: 2px; height: auto; justify-content: center; min-height: 58px; padding: 8px 12px; }
-.nwg-pdp-swatch__name { font-size: 16px; font-weight: 700; line-height: 1.2; }
-.nwg-pdp-swatch__note { color: rgb(var(--pdp-text) / 0.6); font-size: 12px; font-weight: 600; line-height: 1.2; }
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch { border-radius: 8px; flex-direction: column; gap: 1px; height: auto; justify-content: center; min-height: 46px; padding: 6px 10px; }
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch::before { box-shadow: 0 0 0 1.5px rgb(var(--pdp-text)); }
+.nwg-pdp-swatch__name { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.nwg-pdp-swatch__note { color: rgb(var(--pdp-text) / 0.6); font-size: 11px; font-weight: 600; line-height: 1.2; }
 .nwg-pdp-variants__values.is-cards .nwg-pdp-swatch.is-disabled { background-image: none; border-style: dashed; }
 .nwg-pdp-variants__values.is-cards .nwg-pdp-swatch.is-disabled.is-selected { background-image: none; }
 .nwg-pdp-variants__help { color: rgb(var(--pdp-text) / 0.75); font-size: 13.5px; line-height: 1.45; margin: 2px 0 0; }
