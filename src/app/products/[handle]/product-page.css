@@ -58,8 +58,9 @@
   .nwg-pdp-main { padding: 48px var(--pdp-gutter); }
   .nwg-pdp-main__grid {
     align-items: start;
-    gap: 48px;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    /* Like Ping: a big gallery and a narrow, fixed-width buy column. */
+    gap: clamp(40px, 4vw, 64px);
+    grid-template-columns: minmax(0, 1fr) clamp(380px, 31vw, 470px);
   }
 }
 
@@ -392,13 +393,14 @@
 
 .nwg-pdp-variants__values.has-swatches { gap: 8px; }
 /* Text options (Flex, Hand) as equal cards: name, plus a short note ("Most golfers", "Coming soon"). */
-.nwg-pdp-variants__values.is-cards { display: grid; gap: 8px; max-width: 420px; }
+.nwg-pdp-variants__values.is-cards { display: grid; gap: 8px; }
 .nwg-pdp-variants__values.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nwg-pdp-variants__values.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch { border-radius: 8px; flex-direction: column; gap: 1px; height: auto; justify-content: center; min-height: 46px; padding: 6px 10px; }
+/* Pill options, name and note on one line, the same family as Add to cart. */
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch { border-radius: 999px; flex-direction: row; flex-wrap: wrap; gap: 0 6px; height: auto; justify-content: center; min-height: 44px; padding: 6px 14px; }
 .nwg-pdp-variants__values.is-cards .nwg-pdp-swatch::before { box-shadow: 0 0 0 1.5px rgb(var(--pdp-text)); }
 .nwg-pdp-swatch__name { font-size: 14px; font-weight: 700; line-height: 1.2; }
-.nwg-pdp-swatch__note { color: rgb(var(--pdp-text) / 0.6); font-size: 11px; font-weight: 600; line-height: 1.2; }
+.nwg-pdp-swatch__note { color: rgb(var(--pdp-text) / 0.55); font-size: 12px; font-weight: 500; line-height: 1.2; }
 .nwg-pdp-variants__values.is-cards .nwg-pdp-swatch.is-disabled { background-image: none; border-style: dashed; }
 .nwg-pdp-variants__values.is-cards .nwg-pdp-swatch.is-disabled.is-selected { background-image: none; }
 .nwg-pdp-variants__help { color: rgb(var(--pdp-text) / 0.75); font-size: 13.5px; line-height: 1.45; margin: 2px 0 0; }
@@ -435,11 +437,14 @@
   color: #fff;
   cursor: pointer;
   display: block;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: 0.14em;
   line-height: 1.6;
-  padding: 16px 32px;
+  min-height: 50px;
+  padding: 12px 32px;
   text-align: center;
+  text-transform: uppercase;
   transition: background-color 0.2s ease;
   width: 100%;
 }
@@ -511,12 +516,11 @@
   /* Desktop: scale the set name with the info column so it stays on one line
      (≈15.4em wide in Barlow caps), up to 48px. */
   .nwg-pdp-info { container-type: inline-size; }
-  .nwg-pdp-info__title { font-size: clamp(24px, 4.8cqi, 36px); }
+  .nwg-pdp-info__title { font-size: clamp(24px, 6.6cqi, 32px); }
   .nwg-pdp-info__subtitle { font-size: max(0.56em, 18px); }
   .nwg-pdp-info__price,
   .nwg-pdp-info__installments { margin-block: 16px; }
-  .nwg-pdp-info__buy { margin-block: 32px; }
-  .nwg-pdp-buy { padding: 17.2px 40px; }
+  .nwg-pdp-info__buy { margin-block: 28px; }
 }
 
 /* ---------------------------------------------------------------- marquee */
