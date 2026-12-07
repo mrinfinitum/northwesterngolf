@@ -7,7 +7,7 @@ import { siteUrl } from "@/config/site";
 import { ProductMain } from "@/components/product/ProductMain";
 import { getProductPageContent } from "@/lib/product-content";
 import { numericId } from "@/lib/klaviyo";
-import { getProductReviews, pickQuote } from "@/lib/klaviyo-reviews";
+import { getProductReviews } from "@/lib/klaviyo-reviews";
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import { getProduct } from "@/lib/shopify";
 import { isRetailCartEnabled } from "@/lib/shopify/commerce-boundary";
@@ -51,12 +51,8 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
 
   const productId = numericId(product.id);
   const reviews = await getProductReviews(productId);
-  // Only the product's own reviews: stars under the title, JSON-LD and the quote by the price.
+  // Only the product's own reviews: stars under the title and JSON-LD.
   const rating = reviews.count > 0 ? { count: reviews.count, value: reviews.average } : undefined;
-  const picked = pickQuote(reviews.reviews);
-  const reviewQuote = picked
-    ? { author: picked.review.author, rating: picked.review.rating, text: picked.text, total: reviews.count, verified: picked.review.verified }
-    : undefined;
   const requestedVariant = typeof query.variant === "string" ? query.variant : undefined;
   const firstVariant = product.variants.find(isPurchasable) ?? product.variants[0];
   const productJsonLd = {
@@ -119,7 +115,6 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
         key={product.handle}
         product={product}
         rating={rating}
-        reviewQuote={reviewQuote}
       />
       <PdpSections handle={product.handle} productId={productId} productTitle={product.title} sections={content.sections} />
       <script dangerouslySetInnerHTML={jsonLdScript([productJsonLd, breadcrumbJsonLd])} type="application/ld+json" />

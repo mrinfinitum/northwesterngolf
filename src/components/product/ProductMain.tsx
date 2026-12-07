@@ -85,7 +85,6 @@ export function ProductMain({
   initialVariantId,
   product,
   rating,
-  reviewQuote,
 }: {
   cartEnabled: boolean;
   info: ProductInfoContent;
@@ -93,8 +92,6 @@ export function ProductMain({
   product: Product;
   /** This product's Klaviyo Reviews summary, shown under the title when it has reviews. */
   rating?: { count: number; value: number };
-  /** A five-star quote from this product's reviews, shown under the price. */
-  reviewQuote?: { author: string; rating: number; text: string; total: number; verified: boolean };
 }) {
   const requestedVariant = product.variants.find((variant) => numericVariantId(variant.id) === initialVariantId);
   const initialVariant =
@@ -295,26 +292,6 @@ export function ProductMain({
               <span className="nwg-pdp-info__shop-logo"><ShopPayLogo height={14} width={34} /></span>
               <InfoCircleIcon className="nwg-pdp-info__installments-icon" height={20} width={20} />
             </p>
-          ) : null}
-
-          {reviewQuote ? (
-            <figure className="nwg-pdp-info__block nwg-pdp-highlight">
-              <span aria-label={`Rated ${reviewQuote.rating} out of 5 stars`} className="nwg-pdp-stars__icons" role="img">
-                {Array.from({ length: 5 }, (_, index) => (
-                  <StarIcon className={index < reviewQuote.rating ? "is-filled" : undefined} key={index} />
-                ))}
-              </span>
-              <blockquote className="nwg-pdp-highlight__text">“{reviewQuote.text}”</blockquote>
-              <figcaption className="nwg-pdp-highlight__meta">
-                <span className="nwg-pdp-highlight__author">
-                  {reviewQuote.author}
-                  {reviewQuote.verified ? " · Verified buyer" : null}
-                </span>
-                <a className="nwg-pdp-highlight__more" href="#nwg-pdp-reviews">
-                  {reviewQuote.total === 1 ? "Read the review" : `Read all ${reviewQuote.total} reviews`}
-                </a>
-              </figcaption>
-            </figure>
           ) : null}
 
           <hr className="nwg-pdp-info__block nwg-pdp-info__separator" />
