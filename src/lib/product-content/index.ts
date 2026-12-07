@@ -78,7 +78,7 @@ function doralVideo(name: "daly-doral-3" | "daly-doral-4"): PdpSection {
 /** What ships in each John Daly Signature Set, keyed by product handle (also used by /llms.txt). "(…)" is the club length. */
 export const signatureSetContents: Record<string, string[]> = {
   "junior-john-daly-signature-set-ages-5-8": [
-    "Driver (34″)", "Hybrid (31″)", "7 Iron (29.5″)", "9 Iron (28.5″)", "Sand Wedge (28″)", "Putter (27″)", "Bag",
+    "Driver (34″)", "Hybrid (31″)", "7 Iron (29.5″)", "Sand Wedge (28″)", "Putter (27″)", "Bag",
   ],
   "junior-john-daly-signature-set-ages-9-12": [
     "Driver (40″)", "Fairway Wood (37″)", "Hybrid (35″)", "7 Iron (33″)", "9 Iron (32″)", "Sand Wedge (31″)", "Putter (30″)", "Bag",
@@ -86,37 +86,53 @@ export const signatureSetContents: Record<string, string[]> = {
   "mens-john-daly-signature-set": ["Driver", "3-Wood", "5-Wood", "5-PW", "Sand Wedge", "Putter", "Bag"],
 };
 
-/** Head and shaft materials for each Signature Set, shown in the "Product details" accordion. */
-const signatureSetDetails: Record<string, Array<[string, string]>> = {
+/**
+ * Head and shaft materials for each Signature Set, shown in "Product details":
+ * woods (and their shafts) in the first column, irons, putter and their shafts in the second.
+ */
+const signatureSetDetails: Record<string, [Array<[string, string]>, Array<[string, string]>]> = {
   "junior-john-daly-signature-set-ages-5-8": [
-    ["Driver", "Highest quality metal alloy"],
-    ["Hybrid", "Highest quality metal alloy"],
-    ["Irons", "431 stainless steel"],
-    ["Putter", "Metal alloy"],
-    ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+    [
+      ["Driver", "Highest quality metal alloy"],
+      ["Hybrid", "Highest quality metal alloy"],
+    ],
+    [
+      ["7 Iron and sand wedge", "431 stainless steel"],
+      ["Putter", "Metal alloy"],
+      ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+    ],
   ],
   "junior-john-daly-signature-set-ages-9-12": [
-    ["Driver", "Highest quality metal alloy"],
-    ["Fairway wood", "Highest quality metal alloy"],
-    ["Hybrid", "Highest quality metal alloy"],
-    ["Irons", "431 stainless steel"],
-    ["Putter", "Metal alloy"],
-    ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+    [
+      ["Driver", "Highest quality metal alloy"],
+      ["Fairway wood", "Highest quality metal alloy"],
+      ["Hybrid", "Highest quality metal alloy"],
+    ],
+    [
+      ["Irons", "431 stainless steel"],
+      ["Putter", "Metal alloy"],
+      ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+    ],
   ],
   "mens-john-daly-signature-set": [
-    ["Driver", "Ti 64 titanium head"],
-    ["Fairway woods", "17-4 stainless steel head"],
-    ["Hybrid", "17-4 stainless steel head"],
-    ["Irons", "431 stainless steel"],
-    ["Putter", "431 stainless steel"],
-    ["Wood shafts", "High modulus graphite"],
-    ["Iron shafts", "Premium stainless steel"],
+    [
+      ["Driver", "Ti 64 titanium head"],
+      ["Fairway woods", "17-4 stainless steel head"],
+      ["Hybrid", "17-4 stainless steel head"],
+      ["Wood shafts", "High modulus graphite"],
+    ],
+    [
+      ["Irons", "431 stainless steel"],
+      ["Iron shafts", "Premium stainless steel"],
+      ["Putter", "431 stainless steel"],
+    ],
   ],
 };
 
 function detailsAccordion(handle: string) {
-  const rows = signatureSetDetails[handle].map(([part, material]) => `<div><dt>${part}</dt><dd>${material}</dd></div>`).join("");
-  return { html: `<dl class="nwg-pdp-specs">${rows}</dl>`, title: "PRODUCT DETAILS" };
+  const column = (rows: Array<[string, string]>) =>
+    `<dl class="nwg-pdp-specs">${rows.map(([part, material]) => `<div><dt>${part}</dt><dd>${material}</dd></div>`).join("")}</dl>`;
+  return { html: `<div class="nwg-pdp-specs-cols">${signatureSetDetails[handle].map(column).join("")}</div>`, title: "PRODUCT DETAILS" };
 }
 
 /** Takes the place of "You may also like" on the Signature Set pages. */
@@ -128,13 +144,33 @@ const DALY_QUOTE: PdpSection = {
   image: "/images/daly/jd-caricature-white-sm.png",
 };
 
+/** Numbered "What’s in the bag" boards, built from the studio photos (public/images/daly). */
+const SET_BOARDS: Record<string, string> = {
+  "junior-john-daly-signature-set-ages-5-8": "/images/daly/junior-5-8-whats-in-the-set.jpg",
+  "junior-john-daly-signature-set-ages-9-12": "/images/daly/junior-9-12-whats-in-the-set.jpg",
+  "mens-john-daly-signature-set": "/images/daly/mens-whats-in-the-set.jpg",
+};
+
 /** The John Daly Signature Sets: default template plus their own lead-in, contents, Doral reel and Daly quote. */
 function signatureSetTemplate(id: string, handle: string, introHtml: string, video: PdpSection): ProductPageTemplate {
   return {
     ...DEFAULT_TEMPLATE,
     id,
     // Product details first, then the shared Shipping & Returns.
-    info: { ...DEFAULT_TEMPLATE.info, accordions: [detailsAccordion(handle), ...DEFAULT_TEMPLATE.info.accordions], introHtml },
+    info: {
+      ...DEFAULT_TEMPLATE.info,
+      accordions: [detailsAccordion(handle), ...DEFAULT_TEMPLATE.info.accordions],
+      introHtml,
+      setBoard: SET_BOARDS[handle],
+      // The "bag on course" shot repeats the main photo (same shot, slightly different crop).
+      hiddenImages: ["-bag-course"],
+      // The trust row under the buy buttons.
+      offers: [
+        { icon: "box", text: "30-day returns" },
+        { icon: "shield", text: "1-year warranty" },
+        { icon: "timer", text: "Golf since 1929" },
+      ],
+    },
     sections: DEFAULT_TEMPLATE.sections.map((section) => {
       if (section.type === "featureVideo") return video;
       if (section.type === "relatedProducts") return DALY_QUOTE;

@@ -1,16 +1,16 @@
-/* Product page reviews (PdpReviews.tsx), laid out like UpSwing's: a tile panel with the
-   average and star breakdown, "Write a review", then one white row per review. */
+/* Product page reviews (PdpReviews.tsx), laid out like Ping's: a grey panel with the average,
+   star breakdown and "Write a review", then a white card per review. */
 
 /* Little bottom padding: the white FAQ below brings its own top space. */
 .nwg-reviews { background: #fff; padding: clamp(56px, 7vw, 96px) var(--pdp-gutter, 20px) clamp(8px, 1.5vw, 16px); }
-.nwg-reviews__container { margin-inline: auto; max-width: 1180px; }
+.nwg-reviews__container { margin-inline: auto; max-width: 1600px; }
 .nwg-reviews__title { color: #111; font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin: 0 0 clamp(20px, 3vw, 32px); text-transform: uppercase; }
 
 .nwg-reviews__panel,
-.nwg-reviews__empty { background: #f3f3f1; border-radius: 8px; padding: 28px 20px; }
+.nwg-reviews__empty { background: #f7f7f6; border-radius: 12px; padding: 28px 16px; }
 @media (min-width: 768px) {
   .nwg-reviews__panel,
-  .nwg-reviews__empty { padding: 40px; }
+  .nwg-reviews__empty { padding: 48px 56px; }
 }
 
 .nwg-reviews__empty-title { font-size: 1.125rem; font-weight: 700; margin: 0 0 6px; }
@@ -22,7 +22,7 @@
 .nwg-reviews__stars--md svg { height: 17px; width: 17.7px; }
 .nwg-reviews__stars--lg svg { height: 21px; width: 21.9px; }
 
-.nwg-reviews__summary { align-items: center; display: flex; flex-wrap: wrap; gap: 24px 64px; margin-bottom: 28px; }
+.nwg-reviews__summary { align-items: center; display: flex; flex-wrap: wrap; gap: 24px 64px; margin-bottom: 32px; }
 .nwg-reviews__average { align-items: center; display: flex; gap: 14px; }
 .nwg-reviews__score { font-size: 3.5rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin: 0; }
 .nwg-reviews__based { color: var(--color-muted, #717171); font-size: 0.875rem; margin: 4px 0 0; }
@@ -32,31 +32,43 @@
 .nwg-reviews__bar dt { white-space: nowrap; }
 .nwg-reviews__bar dd { align-items: center; display: flex; gap: 10px; margin: 0; }
 .nwg-reviews__track { background: #deded9; border-radius: 999px; height: 6px; overflow: hidden; position: relative; width: 140px; }
-.nwg-reviews__fill { background: var(--color-brand, #366683); border-radius: 999px; bottom: 0; left: 0; position: absolute; top: 0; }
+.nwg-reviews__fill { background: var(--color-campaign, #ff711f); border-radius: 999px; bottom: 0; left: 0; position: absolute; top: 0; }
 .nwg-reviews__bar-count { color: var(--color-muted, #717171); min-width: 16px; }
 
 /* The review form sits in the panel: left-aligned, not the centred homepage layout. */
-.nwg-reviews .nwg-review-form__open { margin: 0 0 24px; }
+/* Orange pill on the right of the summary (under it on phones). */
+.nwg-reviews__summary > .nwg-review-form__open { border-radius: 999px; letter-spacing: 0.14em; padding: 18px 36px; }
+@media (min-width: 768px) {
+  .nwg-reviews__summary > .nwg-review-form__open { align-self: flex-start; margin-left: auto; }
+}
+.nwg-reviews__summary > .nwg-review-form { flex-basis: 100%; }
 .nwg-reviews__empty .nwg-review-form__open { margin: 20px 0 0; }
-.nwg-reviews .nwg-review-form { margin: 0 0 24px; max-width: 640px; }
+.nwg-reviews .nwg-review-form { margin: 0; max-width: 640px; }
 .nwg-reviews__empty .nwg-review-form { margin: 20px 0 0; }
 
-.nwg-reviews__list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
-.nwg-review { background: #fff; border-radius: 6px; display: grid; gap: 10px 32px; padding: 20px; }
+/* A white card per review: reviewer on the left, stars and title, the review, date on the right. */
+.nwg-reviews__list { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.nwg-review { background: #fff; border-radius: 12px; display: grid; gap: 12px 40px; padding: 24px 20px; }
 @media (min-width: 768px) {
-  .nwg-review { grid-template-columns: 180px minmax(0, 1fr) auto; padding: 24px 28px; }
+  .nwg-review { grid-template-columns: 240px minmax(0, 1fr) auto; padding: 36px 36px 32px; }
+  .nwg-review__content { max-width: 1100px; }
 }
-.nwg-review__author { font-size: 0.9375rem; font-weight: 700; margin: 0; }
-.nwg-review__verified { align-items: center; color: var(--color-muted, #717171); display: flex; font-size: 0.75rem; gap: 6px; margin: 4px 0 0; }
-.nwg-review__verified svg { fill: var(--color-brand, #366683); height: 14px; width: 14px; }
-.nwg-review__heading { align-items: center; display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-.nwg-review__title { font-size: 0.9375rem; font-weight: 700; margin: 0; }
-.nwg-review__body { color: #444; font-size: 0.9375rem; line-height: 1.6; margin: 0; white-space: pre-line; }
+.nwg-review__author { color: #222; font-size: 1.0625rem; margin: 0; }
+.nwg-review__verified { align-items: center; color: #333; display: flex; font-size: 0.9375rem; gap: 8px; margin: 8px 0 0; }
+.nwg-review__verified svg { fill: var(--color-campaign, #ff711f); height: 18px; width: 18px; }
+.nwg-review__heading { align-items: center; display: flex; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 10px; }
+.nwg-review .nwg-reviews__stars--md svg { height: 22px; width: 23px; }
+.nwg-review__title { font-size: 1.125rem; font-weight: 700; margin: 0; }
+.nwg-review__body { color: #333; font-size: 1rem; line-height: 1.65; margin: 0; white-space: pre-line; }
 .nwg-review__body + .nwg-review__body { margin-top: 8px; }
-.nwg-review__reply { border-left: 2px solid var(--color-campaign, #ff711f); font-size: 0.875rem; margin-top: 14px; padding: 12px 16px; }
+.nwg-review__text.is-clamped { -webkit-box-orient: vertical; -webkit-line-clamp: 3; display: -webkit-box; overflow: hidden; position: relative; }
+.nwg-review__text.is-clamped .nwg-review__more { background: #fff; bottom: 0; box-shadow: -24px 0 16px #fff; position: absolute; right: 0; }
+.nwg-review__more { background: none; border: 0; color: #111; cursor: pointer; font: inherit; font-weight: 700; padding: 0 0 0 4px; }
+.nwg-review__text:not(.is-clamped) .nwg-review__more { margin-top: 6px; padding: 0; }
+.nwg-review__reply { background: #f7f7f6; border-left: 2px solid var(--color-campaign, #ff711f); font-size: 0.875rem; margin-top: 16px; padding: 12px 16px; }
 .nwg-review__reply p { margin: 0; }
 .nwg-review__reply-label { font-weight: 700; margin-bottom: 4px !important; }
-.nwg-review__date { color: var(--color-muted, #717171); font-size: 0.8125rem; white-space: nowrap; }
+.nwg-review__date { color: #666; font-size: 0.875rem; white-space: nowrap; }
 
 .nwg-reviews__more { background: none; border: 1px solid #111; border-radius: 999px; color: #111; cursor: pointer; font: inherit; font-size: 0.875rem; font-weight: 700; margin-top: 20px; padding: 12px 24px; transition: background 200ms ease, color 200ms ease; }
 .nwg-reviews__more:hover { background: #111; color: #fff; }

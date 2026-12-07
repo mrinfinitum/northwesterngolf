@@ -35,8 +35,6 @@ export type PromoBar = {
   hero: { cta: string; eyebrow: string; note: string };
   label: string;
   offer: string;
-  /** Optional extra perk, such as a free-shipping code, shown on the product-page strip. */
-  perk?: string;
   subline: string;
 };
 
@@ -85,7 +83,6 @@ export const promoEvents: PromoBar[] = [
     },
     label: "Launch Event",
     offer: "20% off + free shipping",
-    perk: "Free shipping with code GRIPIT",
     subline: "Use code GRIPIT at checkout",
   },
 ];

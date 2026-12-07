@@ -14,7 +14,7 @@ type GalleryProps = {
 
 /**
  * Impact-style product gallery: scroll-snapping carousel, custom arrow cursor
- * and thumbnail strip on desktop, page dots on mobile, zoom lightbox.
+ * and thumbnail strip (all widths), zoom lightbox.
  */
 export function ProductGallery({ activeIndex, media, onActiveIndexChange, productTitle }: GalleryProps) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -149,20 +149,6 @@ export function ProductGallery({ activeIndex, media, onActiveIndexChange, produc
           <ZoomIcon />
         </button>
       </div>
-
-      {media.length > 1 ? (
-        <div aria-label="Choose image" className="nwg-pdp-gallery__dots" role="group">
-          {media.map((image, index) => (
-            <button
-              aria-current={index === activeIndex}
-              aria-label={`Go to item ${index + 1}`}
-              key={image.id}
-              onClick={() => onActiveIndexChange(index)}
-              type="button"
-            />
-          ))}
-        </div>
-      ) : null}
 
       {media.length > 1 ? (
         <div className="nwg-pdp-gallery__thumbs-wrapper">

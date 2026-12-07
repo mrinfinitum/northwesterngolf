@@ -1,18 +1,19 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useTransition, type CSSProperties } from "react";
-import { addCartLineAction, getCheckoutUrlAction } from "@/app/cart/actions";
+import { addCartLineAction } from "@/app/cart/actions";
 import { publishCartUpdate } from "@/components/cart/cart-events";
 import { formatMoney } from "@/components/commerce/Money";
 import { PdpDeal } from "@/components/promo/PdpDeal";
 import { PREORDER_DELIVERY_NOTE, promoEvents, UNAVAILABLE_LABEL, UNAVAILABLE_NOTE } from "@/config/promo";
-import { decorateForCrossDomain, itemCategory, itemId, trackCart, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
+import { itemCategory, itemId, trackEcommerce, type AnalyticsItem } from "@/lib/analytics";
 import { trackKlaviyoAddedToCart, trackKlaviyoViewedProduct } from "@/lib/klaviyo";
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import type { ProductInfoContent } from "@/lib/product-content";
 import type { Money, Product, ProductVariant } from "@/lib/shopify";
-import { ChevronSmallIcon, InfoCircleIcon, OfferIcon, ShopPayLogo, StarIcon } from "./icons";
+import { InfoCircleIcon, OfferIcon, ShopPayLogo, StarIcon } from "./icons";
 import { ProductGallery } from "./ProductGallery";
+import { ShareButton } from "./ShareButton";
 
 const GOVX_ICON = "https://cdn.shopify.com/extensions/01a13144-9e58-72de-8899-4066b420ebeb/0.0.18/assets/govx-id.svg";
 
@@ -36,11 +37,24 @@ function orderedOptions(product: Product): PickerOption[] {
         if (value && !values.includes(value)) values.push(value);
       }
       for (const value of option.values) if (!values.includes(value)) values.push(value);
+      // Regular flex first (left), whatever order Shopify lists the variants in.
+      if (option.name === "Flex") values.sort((x, y) => Number(y === "Regular") - Number(x === "Regular"));
       const swatches: Record<string, string> = {};
       for (const value of option.optionValues ?? []) if (value.swatch?.color) swatches[value.name] = value.swatch.color;
       return { id: option.id, name: option.name, swatches, values };
     });
 }
+
+/** Short line under an option value's name ("Most golfers"). Unavailable values say "Coming soon" instead. */
+const OPTION_VALUE_NOTES: Record<string, Record<string, string>> = {
+  Flex: { Regular: "Most golfers", Stiff: "Faster swings" },
+};
+
+/** Fitting help under the Flex buttons, for the selected flex. Rough industry ranges for driver swing speed. */
+const FLEX_HELP: Record<string, string> = {
+  Regular: "Best for most golfers: driver swing speed under about 95 mph, or drives under about 240 yards.",
+  Stiff: "For faster swings: driver swing speed of about 95 mph and up, or drives over about 240 yards.",
+};
 
 function numericVariantId(id: string) {
   return id.replace("gid://shopify/ProductVariant/", "");
@@ -98,13 +112,18 @@ export function ProductMain({
     requestedVariant ?? product.variants.find(isPurchasable) ?? product.variants[0];
   const [selected, setSelected] = useState<Record<string, string>>(initialVariant ? optionMap(initialVariant) : {});
   const [hasSelectedVariant, setHasSelectedVariant] = useState(false);
-  const media = product.images;
+  // The set's "What’s in the bag" board goes right after the main photo.
+  const media = useMemo(() => {
+    const images = product.images.filter((image) => !info.hiddenImages?.some((part) => image.url.includes(part)));
+    if (!info.setBoard) return images;
+    const board = { altText: `What’s in the bag: ${product.title}`, height: 2000, id: "set-board", url: info.setBoard, width: 2000 };
+    return [...images.slice(0, 1), board, ...images.slice(1)];
+  }, [info.hiddenImages, info.setBoard, product.images, product.title]);
   // Like Liquid's `selected_variant`, only an explicit ?variant= jumps to its media.
   const initialMediaIndex = Math.max(0, media.findIndex((image) => image.id === requestedVariant?.image?.id));
   const [activeMediaIndex, setActiveMediaIndex] = useState(initialMediaIndex);
   const [cartMessage, setCartMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [isAdding, startAdding] = useTransition();
-  const [isBuying, startBuying] = useTransition();
 
   const variant =
     product.variants.find((candidate) => candidate.selectedOptions.every((option) => selected[option.name] === option.value)) ??
@@ -193,29 +212,6 @@ export function ProductMain({
     });
   }
 
-  // Buy now: add this set and go straight to Shopify checkout (skips the cart drawer).
-  function buyNow() {
-    if (!variant || !cartEnabled || !available) return;
-    setCartMessage(null);
-    startBuying(async () => {
-      const added = await addCartLineAction(variant.id, 1, preorder);
-      if (!added.ok || !added.cart) {
-        setCartMessage({ ok: false, text: added.message });
-        return;
-      }
-      trackEcommerce("add_to_cart", variant.price.currencyCode, [gaItem(product, variant)]);
-      trackKlaviyoAddedToCart(product, variant);
-      const checkout = await getCheckoutUrlAction();
-      if (!checkout.ok || !checkout.url) {
-        publishCartUpdate(added.cart, true, added.message);
-        setCartMessage({ ok: false, text: checkout.message });
-        return;
-      }
-      trackCart("begin_checkout", added.cart);
-      window.location.assign(decorateForCrossDomain(checkout.url));
-    });
-  }
-
   // "Junior … Set – Ages 5-8": show the trailing qualifier as a smaller subtitle.
   const [titleMain, titleSub] = product.title.split(/\s+[–—-]\s+(?=[^–—]*$)/);
 
@@ -230,6 +226,8 @@ export function ProductMain({
         />
 
         <div className="nwg-pdp-info">
+          {/* Title through the rule: kept tight together while the blocks below spread out on desktop. */}
+          <div className="nwg-pdp-info__head">
           <h1 className="nwg-pdp-info__title">
             {titleMain}
             {titleSub ? (
@@ -240,22 +238,21 @@ export function ProductMain({
             ) : null}
           </h1>
 
-          {rating ? (
-            <a className="nwg-pdp-stars" href="#nwg-pdp-reviews">
-              <span aria-hidden="true" className="nwg-pdp-stars__icons">
-                {Array.from({ length: 5 }, (_, index) => (
-                  <StarIcon className={index < Math.round(rating.value) ? "is-filled" : undefined} key={index} />
-                ))}
-              </span>
-              <span className="sr-only">Rated {rating.value.toFixed(1)} out of 5. </span>
-              <span className="nwg-pdp-stars__value" aria-hidden="true">{rating.value.toFixed(1)}</span>
-              <span className="nwg-pdp-stars__count">{rating.count} review{rating.count === 1 ? "" : "s"}</span>
-            </a>
-          ) : null}
-
-          {info.introHtml ? (
-            <div className="nwg-pdp-info__block nwg-pdp-info__intro nwg-pdp-prose" dangerouslySetInnerHTML={{ __html: info.introHtml }} />
-          ) : null}
+          <div className="nwg-pdp-meta">
+            {rating ? (
+              <a className="nwg-pdp-stars" href="#nwg-pdp-reviews">
+                <span aria-hidden="true" className="nwg-pdp-stars__icons">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <StarIcon className={index < Math.round(rating.value) ? "is-filled" : undefined} key={index} />
+                  ))}
+                </span>
+                <span className="sr-only">Rated {rating.value.toFixed(1)} out of 5. </span>
+                <span className="nwg-pdp-stars__value" aria-hidden="true">{rating.value.toFixed(1)}</span>
+                <span className="nwg-pdp-stars__count">{rating.count} review{rating.count === 1 ? "" : "s"}</span>
+              </a>
+            ) : null}
+            <ShareButton title={product.title} />
+          </div>
 
           <div aria-live="polite" className="nwg-pdp-info__block nwg-pdp-info__price">
             <span className="nwg-pdp-price">
@@ -274,16 +271,13 @@ export function ProductMain({
             ) : onSale && compareAt ? (
               <span className="nwg-pdp-badge nwg-pdp-badge--sale">
                 Save {formatMoney({ amount: (Number(compareAt.amount) - Number(price.amount)).toFixed(2), currencyCode: price.currencyCode })}
+                {" "}({Math.round((1 - Number(price.amount) / Number(compareAt.amount)) * 100)}%)
               </span>
             ) : null}
           </div>
 
           {promoEvents.length > 0 && onSale && compareAt && available ? (
-            <PdpDeal
-              percentOff={Math.round((1 - Number(price.amount) / Number(compareAt.amount)) * 100)}
-              promos={promoEvents}
-              savings={formatMoney({ amount: (Number(compareAt.amount) - Number(price.amount)).toFixed(2), currencyCode: price.currencyCode })}
-            />
+            <PdpDeal percentOff={Math.round((1 - Number(price.amount) / Number(compareAt.amount)) * 100)} promos={promoEvents} />
           ) : null}
 
           {terms ? (
@@ -295,16 +289,17 @@ export function ProductMain({
           ) : null}
 
           <hr className="nwg-pdp-info__block nwg-pdp-info__separator" />
+          </div>
 
           {visibleOptions.length ? (
             <div className="nwg-pdp-info__block nwg-pdp-variants">
               {visibleOptions.map((option, optionIndex) => (
                 <fieldset className="nwg-pdp-variants__option" key={option.id}>
                   <div className="nwg-pdp-variants__label">
-                    <legend>{option.name}:</legend>
+                    <legend>{option.name === "Flex" ? "Shaft flex" : option.name}:</legend>
                     <span>{selected[option.name]}</span>
                   </div>
-                  <div className={`nwg-pdp-variants__values${Object.keys(option.swatches).length ? " has-swatches" : ""}`}>
+                  <div className={`nwg-pdp-variants__values${Object.keys(option.swatches).length ? " has-swatches" : ` is-cards cols-${Math.min(option.values.length, 3)}`}`}>
                     {option.values.map((value) => {
                       const previous = visibleOptions.slice(0, optionIndex);
                       const matches = (candidate: ProductVariant) =>
@@ -335,12 +330,19 @@ export function ProductMain({
                           onClick={() => chooseOption(option.name, value)}
                           type="button"
                         >
-                          <span>{value}</span>
-                          {valueAvailable ? null : <span className="sr-only"> ({UNAVAILABLE_LABEL.toLowerCase()})</span>}
+                          <span className="nwg-pdp-swatch__name">{value}</span>
+                          {valueAvailable ? (
+                            OPTION_VALUE_NOTES[option.name]?.[value] ? <span className="nwg-pdp-swatch__note">{OPTION_VALUE_NOTES[option.name][value]}</span> : null
+                          ) : (
+                            <span className="nwg-pdp-swatch__note">{UNAVAILABLE_LABEL}</span>
+                          )}
                         </button>
                       );
                     })}
                   </div>
+                  {option.name === "Flex" && FLEX_HELP[selected[option.name]] ? (
+                    <p className="nwg-pdp-variants__help">{FLEX_HELP[selected[option.name]]}</p>
+                  ) : null}
                 </fieldset>
               ))}
             </div>
@@ -356,11 +358,6 @@ export function ProductMain({
             >
               {buyLabel}
             </button>
-            {available && cartEnabled ? (
-              <button className="nwg-pdp-buy nwg-pdp-buy--now" disabled={isAdding || isBuying} onClick={buyNow} type="button">
-                {isBuying ? "Opening checkout…" : "Buy it now"}
-              </button>
-            ) : null}
             {preorder ? (
               <p className="nwg-pdp-info__preorder-note">
                 <strong>Pre-order.</strong> {PREORDER_DELIVERY_NOTE}
@@ -383,6 +380,10 @@ export function ProductMain({
             </div>
           ) : null}
 
+          {info.introHtml ? (
+            <div className="nwg-pdp-info__block nwg-pdp-info__intro nwg-pdp-prose" dangerouslySetInnerHTML={{ __html: info.introHtml }} />
+          ) : null}
+
           {info.govx ? (
             // GOVX verification is a deferred commerce integration (see
             // COMMERCE_GATE.govx); the bar mirrors live but stays informational.
@@ -393,21 +394,19 @@ export function ProductMain({
             </div>
           ) : null}
 
-          {info.accordions.length ? (
-            <div className="nwg-pdp-info__block nwg-pdp-accordions">
-              {info.accordions.map((item) => (
-                <details className="nwg-pdp-accordion" key={item.title}>
-                  <summary>
-                    <span>{item.title}</span>
-                    <span aria-hidden="true" className="nwg-pdp-accordion__chevron"><ChevronSmallIcon /></span>
-                  </summary>
-                  <div className="nwg-pdp-accordion__content nwg-pdp-prose" dangerouslySetInnerHTML={{ __html: item.html }} />
-                </details>
-              ))}
-            </div>
-          ) : null}
         </div>
       </div>
+      {/* Product details and shipping as an open, full-width section under the gallery and buy column. */}
+      {info.accordions.length ? (
+        <div className="nwg-pdp-specs-section">
+          {info.accordions.map((item) => (
+            <section className="nwg-pdp-specs-card" key={item.title}>
+              <h2 className="nwg-pdp-specs-card__title">{item.title}</h2>
+              <div className="nwg-pdp-prose" dangerouslySetInnerHTML={{ __html: item.html }} />
+            </section>
+          ))}
+        </div>
+      ) : null}
       {/* Phones only (CSS): price + buy button pinned to the bottom once the main button scrolls away. */}
       <div aria-hidden={buyInView} className={`nwg-pdp-sticky${buyInView ? "" : " is-visible"}`} inert={buyInView}>
         <div className="nwg-pdp-sticky__price">
@@ -417,7 +416,7 @@ export function ProductMain({
         </div>
         <button
           className="nwg-pdp-sticky__button"
-          disabled={!cartEnabled || isAdding || isBuying}
+          disabled={!cartEnabled || isAdding}
           onClick={stickyBuy}
           type="button"
         >

@@ -57,9 +57,11 @@
 @media (min-width: 1000px) {
   .nwg-pdp-main { padding: 48px var(--pdp-gutter); }
   .nwg-pdp-main__grid {
-    align-items: start;
-    gap: 48px;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    /* Rows stretch so the buy column can reach the bottom of a taller gallery. */
+    align-items: stretch;
+    /* Photos and buy column at 5:4 (about 56/44), the buy column never under 420px. */
+    gap: clamp(32px, 3vw, 52px);
+    grid-template-columns: minmax(0, 5fr) minmax(420px, 4fr);
   }
 }
 
@@ -115,43 +117,21 @@
 }
 .nwg-pdp-gallery__zoom:hover { transform: scale(1.1); }
 
-.nwg-pdp-gallery__dots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 0;
-  justify-content: center;
-}
-/* 24px tap target (WCAG 2.5.8) around the 6px dot drawn by ::before. */
-.nwg-pdp-gallery__dots button {
-  background: none;
-  border: 0;
-  cursor: pointer;
-  height: 24px;
-  opacity: 0.3;
-  padding: 0;
-  position: relative;
-  transition: opacity 0.2s ease;
-  width: 24px;
-}
-.nwg-pdp-gallery__dots button::before {
-  background: rgb(var(--pdp-text));
-  border-radius: 9999px;
-  content: "";
-  height: 6px;
-  left: 9px;
-  position: absolute;
-  top: 9px;
-  width: 6px;
-}
-.nwg-pdp-gallery__dots button[aria-current="true"] { opacity: 1; }
-
-.nwg-pdp-gallery__thumbs-wrapper { display: none; }
+/* Phones: a scrollable thumbnail strip (the sets have ~25 photos, too many for dots). */
+.nwg-pdp-gallery__thumbs-wrapper { display: grid; min-width: 0; position: relative; }
+.nwg-pdp-gallery__thumbs { display: grid; gap: 8px; grid-auto-columns: 56px; grid-auto-flow: column; overflow-x: auto; scrollbar-width: none; }
+.nwg-pdp-gallery__thumbs::-webkit-scrollbar { display: none; }
+.nwg-pdp-gallery__thumb { background: none; border: 0; cursor: pointer; display: block; padding: 0; }
+.nwg-pdp-gallery__thumb img { aspect-ratio: 1; border-radius: 6px; display: block; height: 56px; object-fit: contain; width: 56px; }
+.nwg-pdp-gallery__thumb::after { background: currentColor; content: ""; display: block; height: 2px; margin-top: 4px; opacity: 0; transition: opacity 0.15s; width: 100%; }
+.nwg-pdp-gallery__thumb[aria-current="true"]::after { opacity: 1; }
+.nwg-pdp-gallery__thumbs-nav { display: none; }
 
 @media (min-width: 1000px) {
-  .nwg-pdp-gallery { gap: 24px; }
+  /* The photos stay in view while the buy column scrolls, so no empty space opens up beside it. */
+  .nwg-pdp-gallery { align-self: start; gap: 24px; position: sticky; top: 96px; }
   .nwg-pdp-gallery__viewport { margin-inline: 0; }
   .nwg-pdp-gallery__track { gap: 12px; padding-inline: 0; scroll-padding-inline: 0; }
-  .nwg-pdp-gallery__dots { display: none; }
 
   .nwg-pdp-gallery__zoom {
     bottom: 30px;
@@ -288,7 +268,7 @@
 .nwg-pdp-info { min-width: 0; }
 
 .nwg-pdp-info__title {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -305,6 +285,7 @@
 
 .nwg-pdp-info__block { margin-block: 24px; }
 .nwg-pdp-info__block:last-child { margin-bottom: 0; }
+.nwg-pdp-info__head > :last-child { margin-bottom: 0; }
 
 .nwg-pdp-info__price {
   align-items: center;
@@ -315,8 +296,8 @@
 }
 .nwg-pdp-info__intro + .nwg-pdp-info__price { margin-top: 24px; }
 
-.nwg-pdp-price { font-size: 20px; line-height: 32px; }
-.nwg-pdp-price--compare { color: rgb(var(--pdp-text) / 0.7); font-size: 16px; }
+.nwg-pdp-price { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; line-height: 34px; }
+.nwg-pdp-price--compare { color: rgb(var(--pdp-text) / 0.55); font-size: 17px; font-weight: 400; }
 
 .nwg-pdp-badge {
   align-items: center;
@@ -329,11 +310,16 @@
   line-height: 1.6;
   padding: 3px 8px;
 }
-.nwg-pdp-badge--sale { background: #f83a3a; }
+.nwg-pdp-badge--sale { background: var(--color-campaign-text, #bd4500); font-size: 12px; padding: 3px 10px; }
 .nwg-pdp-badge--preorder { background: #366683; }
 
 /* Klaviyo review stars under the title; jumps to the reviews section. */
-.nwg-pdp-stars { align-items: center; color: var(--color-ink, #111); display: inline-flex; flex-wrap: wrap; font-size: 15px; gap: 8px; line-height: 1.4; margin-top: 10px; text-decoration: none; }
+/* Rating and Share on one line under the title. */
+.nwg-pdp-meta { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; }
+.nwg-pdp-stars { align-items: center; color: var(--color-ink, #111); display: inline-flex; flex-wrap: wrap; font-size: 15px; gap: 8px; line-height: 1.4; text-decoration: none; }
+.nwg-pdp-share { align-items: center; background: none; border: 0; color: var(--color-ink, #111); cursor: pointer; display: inline-flex; font: inherit; font-size: 13px; font-weight: 700; gap: 8px; letter-spacing: 0.12em; padding: 4px 0; text-transform: uppercase; }
+.nwg-pdp-share svg { height: 18px; width: 18px; }
+.nwg-pdp-share:hover { color: var(--color-campaign-text, #bd4500); }
 .nwg-pdp-stars__icons { display: inline-flex; gap: 2px; }
 .nwg-pdp-stars__icons svg { color: #d6d6d2; height: 17px; width: 17.7px; }
 .nwg-pdp-stars__icons svg.is-filled { color: var(--color-campaign, #ff711f); }
@@ -342,14 +328,9 @@
 .nwg-pdp-stars:hover .nwg-pdp-stars__count { color: var(--color-campaign-text, #bd4500); }
 
 
-/* Launch Event strip under the price: dark pill with the offer and a live countdown. */
-.nwg-pdp-deal { align-items: center; background: #0a0a0a; border-left: 4px solid var(--color-campaign); border-radius: 6px; color: #fff; display: flex; gap: 16px; justify-content: space-between; line-height: 1.25; margin: 14px 0 4px; padding: 12px 16px; }
-.nwg-pdp-deal__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.nwg-pdp-deal__tag { color: var(--color-campaign); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
-.nwg-pdp-deal__offer { font-size: 15px; font-weight: 700; }
-.nwg-pdp-deal__perk { color: rgb(255 255 255 / 0.82); font-size: 13px; font-weight: 600; }
-.nwg-pdp-deal__badge { color: var(--color-campaign); flex-shrink: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; line-height: 1; text-align: right; text-transform: uppercase; white-space: nowrap; }
-.nwg-pdp-deal__badge strong { display: block; font-size: 30px; letter-spacing: -0.01em; }
+/* One line under the price while an event runs: name and end date. */
+.nwg-pdp-deal { align-items: center; display: flex; flex-wrap: wrap; font-size: 14px; font-weight: 600; gap: 4px 10px; margin: 6px 0 0; }
+.nwg-pdp-deal__tag { color: var(--color-campaign-text, #bd4500); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
 .nwg-pdp-info__installments {
   font-family: "GTStandard-M", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 16px;
@@ -413,6 +394,18 @@
 }
 
 .nwg-pdp-variants__values.has-swatches { gap: 8px; }
+/* Text options (Flex, Hand) as equal cards: name, plus a short note ("Most golfers", "Coming soon"). */
+.nwg-pdp-variants__values.is-cards { display: grid; gap: 8px; }
+.nwg-pdp-variants__values.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nwg-pdp-variants__values.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Pill options, name and note on one line, the same family as Add to cart. */
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch { border-radius: 999px; flex-direction: row; flex-wrap: wrap; gap: 0 6px; height: auto; justify-content: center; min-height: 44px; padding: 6px 14px; }
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch::before { box-shadow: 0 0 0 1.5px rgb(var(--pdp-text)); }
+.nwg-pdp-swatch__name { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.nwg-pdp-swatch__note { color: rgb(var(--pdp-text) / 0.55); font-size: 12px; font-weight: 500; line-height: 1.2; }
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch.is-disabled { background-image: none; border-style: dashed; }
+.nwg-pdp-variants__values.is-cards .nwg-pdp-swatch.is-disabled.is-selected { background-image: none; }
+.nwg-pdp-variants__help { color: rgb(var(--pdp-text) / 0.75); font-size: 13.5px; line-height: 1.45; margin: 2px 0 0; }
 .nwg-pdp-color-swatch {
   background: var(--swatch-color) center / cover;
   border-radius: 9999px;
@@ -446,24 +439,19 @@
   color: #fff;
   cursor: pointer;
   display: block;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: 0.14em;
   line-height: 1.6;
-  padding: 16px 32px;
+  min-height: 50px;
+  padding: 12px 32px;
   text-align: center;
+  text-transform: uppercase;
   transition: background-color 0.2s ease;
   width: 100%;
 }
 .nwg-pdp-buy.is-subdued { background: rgb(var(--pdp-text) / 0.1); color: rgb(var(--pdp-text)); }
 .nwg-pdp-buy:disabled { cursor: not-allowed; }
-/* Secondary "Buy it now": straight to checkout, outlined so Add to cart stays the main action. */
-.nwg-pdp-buy--now {
-  background: transparent;
-  border: 2px solid rgb(var(--pdp-text));
-  color: rgb(var(--pdp-text));
-  margin-top: 10px;
-  padding-block: 14px;
-}
 
 /* Phones: price, options and the buy buttons come straight after the title; the
    intro copy, GOVX bar and accordions move below them. Flex column, so block
@@ -472,30 +460,16 @@
   .nwg-pdp-info { display: flex; flex-direction: column; }
   .nwg-pdp-info > * { margin-bottom: 0; }
   .nwg-pdp-info > .nwg-pdp-info__intro,
-  .nwg-pdp-info > .nwg-pdp-govx,
-  .nwg-pdp-info > .nwg-pdp-accordions { order: 1; }
+  .nwg-pdp-info > .nwg-pdp-govx { order: 1; }
 }
 .nwg-pdp-info__cart-message { font-size: 14px; margin-top: 12px; }
 .nwg-pdp-info__cart-message.is-error { color: #c21f1f; }
 .nwg-pdp-info__preorder-note { font-size: 14px; line-height: 1.4; margin: 12px 0 0; }
 
-.nwg-pdp-offers {
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-}
-.nwg-pdp-offer {
-  align-content: start;
-  background: #fff;
-  border-radius: 6px;
-  color: #000;
-  display: grid;
-  gap: 8px;
-  justify-items: center;
-  padding: 20px;
-  text-align: center;
-}
-.nwg-pdp-offer span { font-size: 14px; font-weight: 700; line-height: 1.6; }
+/* Trust row under the buy buttons: small icon + short line each, in one row. */
+.nwg-pdp-offers { border-block: 1px solid rgb(var(--pdp-text) / 0.1); display: grid; gap: 8px; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; padding-block: 14px; }
+.nwg-pdp-offer { align-items: center; color: rgb(var(--pdp-text)); display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.nwg-pdp-offer span { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
 
 .nwg-pdp-govx {
   align-items: flex-start;
@@ -509,40 +483,15 @@
 .nwg-pdp-govx img { flex-shrink: 0; height: 26px; width: 26px; }
 .nwg-pdp-govx p { font-size: 14px; line-height: 16px; margin: 0; max-width: 385px; padding-top: 1px; }
 
-.nwg-pdp-accordion { border-bottom: 1px solid rgb(var(--pdp-text) / 0.12); }
-.nwg-pdp-accordion:first-child { border-top: 1px solid rgb(var(--pdp-text) / 0.12); }
-.nwg-pdp-accordion summary {
-  align-items: center;
-  cursor: pointer;
-  display: flex;
-  font-weight: 700;
-  gap: 8px;
-  justify-content: space-between;
-  list-style: none;
-  padding-block: 20px;
+
+/* Product details + Shipping & Returns: open cards under the main grid (side by side on desktop). */
+.nwg-pdp-specs-section { display: grid; gap: 16px; margin: 32px auto 0; max-width: 1600px; }
+.nwg-pdp-specs-card { background: #fff; border-radius: 12px; padding: 20px; }
+.nwg-pdp-specs-card__title { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; margin: 0 0 14px; text-transform: uppercase; }
+@media (min-width: 1000px) {
+  .nwg-pdp-specs-section { gap: 24px; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin-top: 48px; }
+  .nwg-pdp-specs-card { padding: 28px 32px; }
 }
-.nwg-pdp-accordion summary::-webkit-details-marker { display: none; }
-.nwg-pdp-accordion__chevron {
-  align-items: center;
-  background: rgb(var(--pdp-text) / 0.1);
-  border-radius: 9999px;
-  display: grid;
-  flex-shrink: 0;
-  height: 24px;
-  justify-items: center;
-  transition: 0.2s ease-in-out;
-  width: 24px;
-}
-.nwg-pdp-accordion__chevron svg { transform: rotate(90deg); }
-.nwg-pdp-accordion[open] .nwg-pdp-accordion__chevron {
-  background: rgb(var(--pdp-text));
-  color: #fff;
-  transform: rotate(180deg);
-}
-@media (pointer: fine) {
-  .nwg-pdp-accordion summary:hover .nwg-pdp-accordion__chevron { background: rgb(var(--pdp-text)); color: #fff; }
-}
-.nwg-pdp-accordion__content { margin-bottom: 20px; padding-right: 24px; }
 
 /* Label/value rows inside the Product details and Shipping & Returns panels. */
 .nwg-pdp-specs { margin: 0; }
@@ -550,25 +499,33 @@
 .nwg-pdp-specs > div:first-child { border-top: 0; padding-top: 0; }
 .nwg-pdp-specs dt { color: rgb(var(--pdp-text) / 0.6); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; line-height: 22px; text-transform: uppercase; }
 .nwg-pdp-specs dd { font-size: 15px; line-height: 22px; margin: 0; }
+/* Product details: woods column, then irons column. One list on phones; side by side, label over value, on desktop. */
+.nwg-pdp-specs-cols > .nwg-pdp-specs + .nwg-pdp-specs > div:first-child { border-top: 1px solid rgb(var(--pdp-text) / 0.08); padding-top: 10px; }
+@media (min-width: 1000px) {
+  .nwg-pdp-specs-cols { column-gap: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nwg-pdp-specs-cols > .nwg-pdp-specs + .nwg-pdp-specs > div:first-child { border-top: 0; padding-top: 0; }
+  .nwg-pdp-specs-cols .nwg-pdp-specs > div { gap: 2px; grid-template-columns: minmax(0, 1fr); }
+}
 .nwg-pdp-prose .nwg-pdp-specs-links { display: flex; font-size: 13px; gap: 16px; margin-top: 12px; }
 .nwg-pdp-specs-links a { color: rgb(var(--pdp-text) / 0.7); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 700px) {
-  .nwg-pdp-swatch { height: 50px; padding-inline: 24px; }
-  .nwg-pdp-offers { gap: 16px; }
+  .nwg-pdp-variants__values:not(.is-cards) .nwg-pdp-swatch { height: 50px; padding-inline: 24px; }
   .nwg-pdp-badge { font-size: 12px; padding: 2px 8px; }
 }
 
 @media (min-width: 1000px) {
   /* Desktop: scale the set name with the info column so it stays on one line
      (≈15.4em wide in Barlow caps), up to 48px. */
-  .nwg-pdp-info { container-type: inline-size; }
-  .nwg-pdp-info__title { font-size: clamp(24px, 6.3cqi, 48px); }
+  /* When the gallery is taller, the blocks spread out evenly so the column ends level with it.
+     Flex column, so margins no longer collapse: keep only the top margin on each block. */
+  .nwg-pdp-info { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; }
+  .nwg-pdp-info > * { margin-bottom: 0; }
+  .nwg-pdp-info__title { font-size: clamp(26px, 6.3cqi, 40px); }
   .nwg-pdp-info__subtitle { font-size: max(0.56em, 18px); }
   .nwg-pdp-info__price,
   .nwg-pdp-info__installments { margin-block: 16px; }
-  .nwg-pdp-info__buy { margin-block: 32px; }
-  .nwg-pdp-buy { padding: 17.2px 40px; }
+  .nwg-pdp-info__buy { margin-top: 28px; }
 }
 
 /* ---------------------------------------------------------------- marquee */
