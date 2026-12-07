@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow } from "next/font/google";
+import { AttributionCapture } from "@/components/analytics/AttributionCapture";
 import { GoogleTag } from "@/components/analytics/GoogleTag";
 import { KlaviyoOnsite } from "@/components/analytics/KlaviyoOnsite";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <AttributionCapture />
         {showMetaPixel ? <MetaPixel id={META_PIXEL_ID} /> : null}
         {klaviyoEnabled ? <KlaviyoOnsite companyId={KLAVIYO_COMPANY_ID} /> : null}
         {isProduction ? <MicrosoftClarity id={CLARITY_PROJECT_ID} /> : null}

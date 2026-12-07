@@ -8,8 +8,11 @@ import {
   isStockLimited,
   removeCartLine,
   type ServerCart,
+  updateCartAttributes,
   updateCartLine,
 } from "@/lib/shopify/cart";
+import { cookies } from "next/headers";
+import { ATTRIBUTION_COOKIE, parseAttributionCookie, UTM_KEYS } from "@/lib/attribution";
 import {
   readCartId,
   writeCartId,
@@ -69,6 +72,29 @@ function expectedCheckoutUrl(value: string) {
   } catch {
     return false;
   }
+}
+
+/**
+ * Hands the shopper's source (src/lib/attribution.ts) to Shopify: as cart attributes, which
+ * show on the order under "Additional details", and as UTMs on the checkout URL, which
+ * Shopify's own reports use for the order's source. Never blocks checkout.
+ */
+async function withAttribution(cart: ServerCart) {
+  const attribution = parseAttributionCookie((await cookies()).get(ATTRIBUTION_COOKIE)?.value);
+  const entries = Object.entries(attribution) as Array<[string, string]>;
+  if (!entries.length) return cart.safe.checkoutUrl;
+
+  try {
+    await updateCartAttributes(cart.id, entries.map(([key, value]) => ({ key, value })));
+  } catch {
+    // The order just won't carry the source.
+  }
+
+  const url = new URL(cart.safe.checkoutUrl);
+  for (const key of UTM_KEYS) {
+    if (attribution[key]) url.searchParams.set(key, attribution[key]);
+  }
+  return url.toString();
 }
 
 function lineFor(lines: Cart["lines"] | undefined, merchandiseId: string) {
@@ -241,7 +267,7 @@ export async function getCheckoutUrlAction(): Promise<CheckoutActionResult> {
       };
     }
 
-    return { message: "", ok: true, url: cart.safe.checkoutUrl };
+    return { message: "", ok: true, url: await withAttribution(cart) };
   } catch {
     return {
       message: "Shopify checkout is temporarily unavailable. Please try again.",

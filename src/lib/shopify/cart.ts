@@ -1,6 +1,7 @@
 import "server-only";
 
 import {
+  CART_ATTRIBUTES_UPDATE_MUTATION,
   CART_CREATE_MUTATION,
   CART_LINES_ADD_MUTATION,
   CART_LINES_REMOVE_MUTATION,
@@ -153,4 +154,15 @@ export async function removeCartLine(
 export function emptyCartCost(currencyCode = "USD"): Cart["cost"] {
   const zero: Money = { amount: "0", currencyCode };
   return { subtotalAmount: zero, totalAmount: zero, totalTaxAmount: null };
+}
+
+/** Sets cart-level attributes; they show on the order as "Additional details". Replaces the cart's existing attributes. */
+export async function updateCartAttributes(cartId: string, attributes: CartLineAttribute[]): Promise<ServerCart> {
+  const data = await shopifyFetch<{ cartAttributesUpdate: CartPayload }>({
+    cache: "no-store",
+    query: CART_ATTRIBUTES_UPDATE_MUTATION,
+    variables: { attributes, cartId },
+  });
+
+  return unwrapPayload(data.cartAttributesUpdate);
 }
