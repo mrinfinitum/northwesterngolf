@@ -115,8 +115,8 @@ const signatureSetDetails: Record<string, Array<[string, string]>> = {
 };
 
 function detailsAccordion(handle: string) {
-  const rows = signatureSetDetails[handle].map(([part, material]) => `<li><strong>${part}:</strong> ${material}</li>`).join("");
-  return { html: `<ul>${rows}</ul>`, title: "PRODUCT DETAILS" };
+  const rows = signatureSetDetails[handle].map(([part, material]) => `<div><dt>${part}</dt><dd>${material}</dd></div>`).join("");
+  return { html: `<dl class="nwg-pdp-specs">${rows}</dl>`, title: "PRODUCT DETAILS" };
 }
 
 /** Takes the place of "You may also like" on the Signature Set pages. */

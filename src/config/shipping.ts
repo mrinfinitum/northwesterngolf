@@ -14,13 +14,14 @@ export const SHIPPING = {
 const standard = `$${Number(SHIPPING.standardPrice)}`;
 const days = `${SHIPPING.standardDays.min}–${SHIPPING.standardDays.max}`;
 
-/** Product page "Shipping & Returns" accordion body. */
+/** Product page "Shipping & Returns" accordion body: label/value rows, styled by .nwg-pdp-specs. */
 export const SHIPPING_RETURNS_HTML =
-  `<p><strong>Shipping:</strong> ${standard} flat-rate standard shipping to U.S. addresses (${days} business days once it ships). ` +
-  `Faster FedEx options are priced at checkout.</p>` +
-  `<p><strong>Returns:</strong> Easy 30-day returns and a 1-year warranty, so you can play, test and get comfortable with your clubs. ` +
-  `If the set isn’t right for you, we’ll help you make it right.</p>` +
-  `<p><a href="/policies/shipping-policy">Shipping policy</a> · <a href="/policies/refund-policy">Return policy</a></p>`;
+  `<dl class="nwg-pdp-specs">` +
+  `<div><dt>Shipping</dt><dd>${standard} flat rate to U.S. addresses, ${days} business days once it ships. Faster FedEx options at checkout.</dd></div>` +
+  `<div><dt>Returns</dt><dd>30 days. If the set isn’t right for you, we’ll make it right.</dd></div>` +
+  `<div><dt>Warranty</dt><dd>1 year</dd></div>` +
+  `</dl>` +
+  `<p class="nwg-pdp-specs-links"><a href="/policies/shipping-policy">Shipping policy</a><a href="/policies/refund-policy">Return policy</a></p>`;
 
 /** Shopify has no shipping policy, so /policies/shipping-policy uses this one. */
 export const SHIPPING_POLICY = {
