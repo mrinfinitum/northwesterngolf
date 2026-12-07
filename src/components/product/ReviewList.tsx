@@ -9,6 +9,26 @@ const INITIAL_VISIBLE = 5;
 // Fixed zone so the server and the browser print the same date.
 const dates = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", timeZone: "UTC", year: "numeric" });
 
+/** Long reviews open at about three lines, with "Read more". */
+const CLAMP_CHARS = 260;
+
+function ReviewBody({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > CLAMP_CHARS;
+  return (
+    <div className={`nwg-review__text${long && !open ? " is-clamped" : ""}`}>
+      {text.split(/\n{2,}/).map((paragraph, index) => (
+        <p className="nwg-review__body" key={index}>{paragraph}</p>
+      ))}
+      {long ? (
+        <button className="nwg-review__more" onClick={() => setOpen((value) => !value)} type="button">
+          {open ? "Show less" : "Read more"}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
 /** The reviews themselves, newest first; long lists open with "Show all". */
 export function ReviewList({ reviews }: { reviews: Review[] }) {
   const [expanded, setExpanded] = useState(false);
@@ -32,21 +52,16 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
             </div>
 
             <div className="nwg-review__content">
-              <span aria-hidden="true" className="nwg-reviews__stars nwg-reviews__stars--md">
-                {Array.from({ length: 5 }, (_, index) => (
-                  <StarIcon className={index < review.rating ? "is-filled" : undefined} key={index} />
-                ))}
-              </span>
-              <span className="sr-only">Rated {review.rating} out of 5</span>
-              {review.title ? <h3 className="nwg-review__title">{review.title}</h3> : null}
-              {review.createdAt ? (
-                <time className="nwg-review__date" dateTime={review.createdAt}>
-                  {dates.format(new Date(review.createdAt))}
-                </time>
-              ) : null}
-              {review.body.split(/\n{2,}/).map((paragraph, index) => (
-                <p className="nwg-review__body" key={index}>{paragraph}</p>
-              ))}
+              <div className="nwg-review__heading">
+                <span aria-hidden="true" className="nwg-reviews__stars nwg-reviews__stars--md">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <StarIcon className={index < review.rating ? "is-filled" : undefined} key={index} />
+                  ))}
+                </span>
+                <span className="sr-only">Rated {review.rating} out of 5</span>
+                {review.title ? <h3 className="nwg-review__title">{review.title}</h3> : null}
+              </div>
+              <ReviewBody text={review.body} />
               {review.reply ? (
                 <div className="nwg-review__reply">
                   <p className="nwg-review__reply-label">Response from Northwestern Golf</p>
@@ -55,6 +70,11 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
               ) : null}
             </div>
 
+            {review.createdAt ? (
+              <time className="nwg-review__date" dateTime={review.createdAt}>
+                {dates.format(new Date(review.createdAt))}
+              </time>
+            ) : null}
           </li>
         ))}
       </ul>

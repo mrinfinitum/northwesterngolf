@@ -17,7 +17,7 @@ export function ReviewStars({ rating, size }: { rating: number; size: "lg" | "md
 
 /**
  * This product's own customer reviews from Klaviyo Reviews (never another product's), laid
- * out like UpSwing's: average and star breakdown, "Write a review", then the reviews.
+ * out like Ping's: average, star breakdown and "Write a review" on a grey panel, then a white card per review.
  */
 export async function PdpReviews({ productId, productTitle }: { productId: string; productTitle: string }) {
   const { average, count, reviews } = await getProductReviews(productId);
@@ -67,9 +67,10 @@ export async function PdpReviews({ productId, productTitle }: { productId: strin
                   </div>
                 ))}
               </dl>
-            </div>
 
-            {form}
+              {/* "Write a review" sits on the right of the summary; the form opens full width below it. */}
+              {form}
+            </div>
 
             <ReviewList reviews={reviews} />
           </div>
