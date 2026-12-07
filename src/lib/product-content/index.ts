@@ -86,6 +86,39 @@ export const signatureSetContents: Record<string, string[]> = {
   "mens-john-daly-signature-set": ["Driver", "3-Wood", "5-Wood", "5-PW", "Sand Wedge", "Putter", "Bag"],
 };
 
+/** Head and shaft materials for each Signature Set, shown in the "Product details" accordion. */
+const signatureSetDetails: Record<string, Array<[string, string]>> = {
+  "junior-john-daly-signature-set-ages-5-8": [
+    ["Driver", "Highest quality metal alloy"],
+    ["Hybrid", "Highest quality metal alloy"],
+    ["Irons", "431 stainless steel"],
+    ["Putter", "Metal alloy"],
+    ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+  ],
+  "junior-john-daly-signature-set-ages-9-12": [
+    ["Driver", "Highest quality metal alloy"],
+    ["Fairway wood", "Highest quality metal alloy"],
+    ["Hybrid", "Highest quality metal alloy"],
+    ["Irons", "431 stainless steel"],
+    ["Putter", "Metal alloy"],
+    ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+  ],
+  "mens-john-daly-signature-set": [
+    ["Driver", "Ti 64 titanium head"],
+    ["Fairway woods", "17-4 stainless steel head"],
+    ["Hybrid", "17-4 stainless steel head"],
+    ["Irons", "431 stainless steel"],
+    ["Putter", "431 stainless steel"],
+    ["Wood shafts", "High modulus graphite"],
+    ["Iron shafts", "Premium stainless steel"],
+  ],
+};
+
+function detailsAccordion(handle: string) {
+  const rows = signatureSetDetails[handle].map(([part, material]) => `<li><strong>${part}:</strong> ${material}</li>`).join("");
+  return { html: `<ul>${rows}</ul>`, title: "PRODUCT DETAILS" };
+}
+
 /** Takes the place of "You may also like" on the Signature Set pages. */
 const DALY_QUOTE: PdpSection = {
   type: "quote",
@@ -96,11 +129,12 @@ const DALY_QUOTE: PdpSection = {
 };
 
 /** The John Daly Signature Sets: default template plus their own lead-in, contents, Doral reel and Daly quote. */
-function signatureSetTemplate(id: string, introHtml: string, video: PdpSection): ProductPageTemplate {
+function signatureSetTemplate(id: string, handle: string, introHtml: string, video: PdpSection): ProductPageTemplate {
   return {
     ...DEFAULT_TEMPLATE,
     id,
-    info: { ...DEFAULT_TEMPLATE.info, introHtml },
+    // Product details first, then the shared Shipping & Returns.
+    info: { ...DEFAULT_TEMPLATE.info, accordions: [detailsAccordion(handle), ...DEFAULT_TEMPLATE.info.accordions], introHtml },
     sections: DEFAULT_TEMPLATE.sections.map((section) => {
       if (section.type === "featureVideo") return video;
       if (section.type === "relatedProducts") return DALY_QUOTE;
@@ -112,6 +146,7 @@ function signatureSetTemplate(id: string, introHtml: string, video: PdpSection):
 const SIGNATURE_SET_TEMPLATES: Record<string, ProductPageTemplate> = {
   "junior-john-daly-signature-set-ages-5-8": signatureSetTemplate(
     "daly-junior-5-8",
+    "junior-john-daly-signature-set-ages-5-8",
     setIntro(
       "Grip it and rip it.",
       "Their first real set, made to make the game fun from the very first swing. Everything a young golfer needs to get out there, tee it high and send it like Daly.",
@@ -121,6 +156,7 @@ const SIGNATURE_SET_TEMPLATES: Record<string, ProductPageTemplate> = {
   ),
   "junior-john-daly-signature-set-ages-9-12": signatureSetTemplate(
     "daly-junior-9-12",
+    "junior-john-daly-signature-set-ages-9-12",
     setIntro(
       "Send it like Daly.",
       "The step-up set for growing players who are ready to swing big. Driver to putter, with a fairway wood for the long ones, so they can grip it and rip it all the way round.",
@@ -130,6 +166,7 @@ const SIGNATURE_SET_TEMPLATES: Record<string, ProductPageTemplate> = {
   ),
   "mens-john-daly-signature-set": signatureSetTemplate(
     "daly-mens",
+    "mens-john-daly-signature-set",
     setIntro(
       "Grip it and rip it.",
       "Engineered to help you hit the longest, straightest drives of your life. A classic shape with modern, high-launch technology. Stop fixing your slice. Start splitting fairways, and send it like Daly.",
