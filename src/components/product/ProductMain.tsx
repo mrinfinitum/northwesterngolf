@@ -287,7 +287,7 @@ export function ProductMain({
           </div>
 
           {promoEvents.length > 0 && onSale && compareAt && available ? (
-            <PdpDeal promos={promoEvents} />
+            <PdpDeal percentOff={Math.round((1 - Number(price.amount) / Number(compareAt.amount)) * 100)} promos={promoEvents} />
           ) : null}
 
           {terms ? (

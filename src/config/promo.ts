@@ -28,8 +28,6 @@ export const UNAVAILABLE_NOTE = "Available in January.";
 export const PREORDER_DELIVERY_NOTE = "Every pre-order ships by December 1, in plenty of time for Christmas.";
 
 export type PromoBar = {
-  /** Discount code shoppers type at checkout; the product page offers a one-tap copy. */
-  code?: string;
   cta: { href: string; label: string };
   /** ISO date-time the event ends. Shows a countdown when set; the bar hides itself after it passes. */
   endsAt: string | null;
@@ -37,8 +35,6 @@ export type PromoBar = {
   hero: { cta: string; eyebrow: string; note: string };
   label: string;
   offer: string;
-  /** Optional extra perk shown on the product-page strip, next to the copyable `code` (e.g. "Plus free shipping with code"). */
-  perk?: string;
   subline: string;
 };
 
@@ -76,7 +72,6 @@ export const promoEvents: PromoBar[] = [
     subline: "John Daly Signature Sets",
   },
   {
-    code: "GRIPIT",
     cta: { href: "/collections/all", label: "Shop sets" },
     // Wednesday Dec 9, 11:59 PM Eastern. Free shipping is the Shopify code GRIPIT
     // (standard shipping, ends Dec 9 at 10:59 PM Central = 11:59 PM Eastern).
@@ -88,7 +83,6 @@ export const promoEvents: PromoBar[] = [
     },
     label: "Launch Event",
     offer: "20% off + free shipping",
-    perk: "Plus free shipping with code",
     subline: "Use code GRIPIT at checkout",
   },
 ];
