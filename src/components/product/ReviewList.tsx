@@ -32,15 +32,18 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
             </div>
 
             <div className="nwg-review__content">
-              <div className="nwg-review__heading">
-                <span aria-hidden="true" className="nwg-reviews__stars nwg-reviews__stars--md">
-                  {Array.from({ length: 5 }, (_, index) => (
-                    <StarIcon className={index < review.rating ? "is-filled" : undefined} key={index} />
-                  ))}
-                </span>
-                <span className="sr-only">Rated {review.rating} out of 5</span>
-                {review.title ? <h3 className="nwg-review__title">{review.title}</h3> : null}
-              </div>
+              <span aria-hidden="true" className="nwg-reviews__stars nwg-reviews__stars--md">
+                {Array.from({ length: 5 }, (_, index) => (
+                  <StarIcon className={index < review.rating ? "is-filled" : undefined} key={index} />
+                ))}
+              </span>
+              <span className="sr-only">Rated {review.rating} out of 5</span>
+              {review.title ? <h3 className="nwg-review__title">{review.title}</h3> : null}
+              {review.createdAt ? (
+                <time className="nwg-review__date" dateTime={review.createdAt}>
+                  {dates.format(new Date(review.createdAt))}
+                </time>
+              ) : null}
               {review.body.split(/\n{2,}/).map((paragraph, index) => (
                 <p className="nwg-review__body" key={index}>{paragraph}</p>
               ))}
@@ -52,11 +55,6 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
               ) : null}
             </div>
 
-            {review.createdAt ? (
-              <time className="nwg-review__date" dateTime={review.createdAt}>
-                {dates.format(new Date(review.createdAt))}
-              </time>
-            ) : null}
           </li>
         ))}
       </ul>
