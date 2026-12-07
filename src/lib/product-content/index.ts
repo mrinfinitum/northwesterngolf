@@ -86,37 +86,53 @@ export const signatureSetContents: Record<string, string[]> = {
   "mens-john-daly-signature-set": ["Driver", "3-Wood", "5-Wood", "5-PW", "Sand Wedge", "Putter", "Bag"],
 };
 
-/** Head and shaft materials for each Signature Set, shown in the "Product details" accordion. */
-const signatureSetDetails: Record<string, Array<[string, string]>> = {
+/**
+ * Head and shaft materials for each Signature Set, shown in "Product details":
+ * woods (and their shafts) in the first column, irons, putter and their shafts in the second.
+ */
+const signatureSetDetails: Record<string, [Array<[string, string]>, Array<[string, string]>]> = {
   "junior-john-daly-signature-set-ages-5-8": [
-    ["Driver", "Highest quality metal alloy"],
-    ["Hybrid", "Highest quality metal alloy"],
-    ["Irons", "431 stainless steel"],
-    ["Putter", "Metal alloy"],
-    ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+    [
+      ["Driver", "Highest quality metal alloy"],
+      ["Hybrid", "Highest quality metal alloy"],
+    ],
+    [
+      ["Irons", "431 stainless steel"],
+      ["Putter", "Metal alloy"],
+      ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+    ],
   ],
   "junior-john-daly-signature-set-ages-9-12": [
-    ["Driver", "Highest quality metal alloy"],
-    ["Fairway wood", "Highest quality metal alloy"],
-    ["Hybrid", "Highest quality metal alloy"],
-    ["Irons", "431 stainless steel"],
-    ["Putter", "Metal alloy"],
-    ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+    [
+      ["Driver", "Highest quality metal alloy"],
+      ["Fairway wood", "Highest quality metal alloy"],
+      ["Hybrid", "Highest quality metal alloy"],
+    ],
+    [
+      ["Irons", "431 stainless steel"],
+      ["Putter", "Metal alloy"],
+      ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
+    ],
   ],
   "mens-john-daly-signature-set": [
-    ["Driver", "Ti 64 titanium head"],
-    ["Fairway woods", "17-4 stainless steel head"],
-    ["Hybrid", "17-4 stainless steel head"],
-    ["Irons", "431 stainless steel"],
-    ["Putter", "431 stainless steel"],
-    ["Wood shafts", "High modulus graphite"],
-    ["Iron shafts", "Premium stainless steel"],
+    [
+      ["Driver", "Ti 64 titanium head"],
+      ["Fairway woods", "17-4 stainless steel head"],
+      ["Hybrid", "17-4 stainless steel head"],
+      ["Wood shafts", "High modulus graphite"],
+    ],
+    [
+      ["Irons", "431 stainless steel"],
+      ["Iron shafts", "Premium stainless steel"],
+      ["Putter", "431 stainless steel"],
+    ],
   ],
 };
 
 function detailsAccordion(handle: string) {
-  const rows = signatureSetDetails[handle].map(([part, material]) => `<div><dt>${part}</dt><dd>${material}</dd></div>`).join("");
-  return { html: `<dl class="nwg-pdp-specs nwg-pdp-specs--split">${rows}</dl>`, title: "PRODUCT DETAILS" };
+  const column = (rows: Array<[string, string]>) =>
+    `<dl class="nwg-pdp-specs">${rows.map(([part, material]) => `<div><dt>${part}</dt><dd>${material}</dd></div>`).join("")}</dl>`;
+  return { html: `<div class="nwg-pdp-specs-cols">${signatureSetDetails[handle].map(column).join("")}</div>`, title: "PRODUCT DETAILS" };
 }
 
 /** Takes the place of "You may also like" on the Signature Set pages. */
