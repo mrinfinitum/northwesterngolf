@@ -131,32 +131,3 @@ export async function getProductReviews(productId: string): Promise<ProductRevie
   if (reviews.length === 0) return NO_REVIEWS;
   return { average: reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length, count: reviews.length, reviews };
 }
-
-const QUOTE_MIN = 40;
-const QUOTE_MAX = 180;
-
-/** The review's text, or for a long one its opening sentences ("…"); null if neither fits. */
-function excerpt(review: Review) {
-  const text = review.body.replace(/\s+/g, " ").trim();
-  if (text.length <= QUOTE_MAX) return text.length >= QUOTE_MIN ? text : null;
-  let cut = "";
-  for (const sentence of text.match(/[^.!?]+[.!?]+/g) ?? []) {
-    if ((cut + sentence).trim().length > QUOTE_MAX) break;
-    cut += sentence;
-  }
-  cut = cut.trim();
-  return cut.length >= QUOTE_MIN ? `${cut} …` : null;
-}
-
-export type ReviewQuote = { review: Review; text: string };
-
-/** A five-star review to quote by the price: whole ones first, then verified ones. */
-export function pickQuote(reviews: readonly Review[]): ReviewQuote | null {
-  return (
-    reviews
-      .filter((review) => review.rating >= 5)
-      .map((review) => ({ review, text: excerpt(review) }))
-      .filter((item): item is ReviewQuote => item.text !== null)
-      .sort((a, b) => Number(a.text.endsWith("…")) - Number(b.text.endsWith("…")) || Number(b.review.verified) - Number(a.review.verified))[0] ?? null
-  );
-}
