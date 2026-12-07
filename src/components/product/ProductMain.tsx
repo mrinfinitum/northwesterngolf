@@ -36,6 +36,8 @@ function orderedOptions(product: Product): PickerOption[] {
         if (value && !values.includes(value)) values.push(value);
       }
       for (const value of option.values) if (!values.includes(value)) values.push(value);
+      // Regular flex first (left), whatever order Shopify lists the variants in.
+      if (option.name === "Flex") values.sort((x, y) => Number(y === "Regular") - Number(x === "Regular"));
       const swatches: Record<string, string> = {};
       for (const value of option.optionValues ?? []) if (value.swatch?.color) swatches[value.name] = value.swatch.color;
       return { id: option.id, name: option.name, swatches, values };
