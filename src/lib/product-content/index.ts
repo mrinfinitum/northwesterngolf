@@ -144,6 +144,13 @@ const DALY_QUOTE: PdpSection = {
   image: "/images/daly/jd-caricature-white-sm.png",
 };
 
+/** Numbered "What’s in the bag" boards, built from the studio photos (public/images/daly). */
+const SET_BOARDS: Record<string, string> = {
+  "junior-john-daly-signature-set-ages-5-8": "/images/daly/junior-5-8-whats-in-the-set.jpg",
+  "junior-john-daly-signature-set-ages-9-12": "/images/daly/junior-9-12-whats-in-the-set.jpg",
+  "mens-john-daly-signature-set": "/images/daly/mens-whats-in-the-set.jpg",
+};
+
 /** The John Daly Signature Sets: default template plus their own lead-in, contents, Doral reel and Daly quote. */
 function signatureSetTemplate(id: string, handle: string, introHtml: string, video: PdpSection): ProductPageTemplate {
   return {
@@ -154,6 +161,7 @@ function signatureSetTemplate(id: string, handle: string, introHtml: string, vid
       ...DEFAULT_TEMPLATE.info,
       accordions: [detailsAccordion(handle), ...DEFAULT_TEMPLATE.info.accordions],
       introHtml,
+      setBoard: SET_BOARDS[handle],
       // The trust row under the buy buttons.
       offers: [
         { icon: "box", text: "30-day returns" },

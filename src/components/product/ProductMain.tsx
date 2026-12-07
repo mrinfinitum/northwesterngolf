@@ -111,7 +111,18 @@ export function ProductMain({
     requestedVariant ?? product.variants.find(isPurchasable) ?? product.variants[0];
   const [selected, setSelected] = useState<Record<string, string>>(initialVariant ? optionMap(initialVariant) : {});
   const [hasSelectedVariant, setHasSelectedVariant] = useState(false);
-  const media = product.images;
+  // The set's "What’s in the bag" board goes right after the main photo.
+  const media = useMemo(
+    () =>
+      info.setBoard
+        ? [
+            ...product.images.slice(0, 1),
+            { altText: `What’s in the bag: ${product.title}`, height: 2000, id: "set-board", url: info.setBoard, width: 2000 },
+            ...product.images.slice(1),
+          ]
+        : product.images,
+    [info.setBoard, product.images, product.title],
+  );
   // Like Liquid's `selected_variant`, only an explicit ?variant= jumps to its media.
   const initialMediaIndex = Math.max(0, media.findIndex((image) => image.id === requestedVariant?.image?.id));
   const [activeMediaIndex, setActiveMediaIndex] = useState(initialMediaIndex);

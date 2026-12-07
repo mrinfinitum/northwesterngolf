@@ -25,6 +25,8 @@ export type ProductInfoContent = {
   /** GOVX ID verified-discount bar (third-party app block). */
   govx: boolean;
   accordions: Array<{ title: string; html: HtmlString }>;
+  /** "What’s in the bag" board (a /public path), shown second in the gallery. */
+  setBoard?: string;
 };
 
 export type MarqueeSection = {
