@@ -226,6 +226,8 @@ export function ProductMain({
         />
 
         <div className="nwg-pdp-info">
+          {/* Title through the rule: kept tight together while the blocks below spread out on desktop. */}
+          <div className="nwg-pdp-info__head">
           <h1 className="nwg-pdp-info__title">
             {titleMain}
             {titleSub ? (
@@ -287,6 +289,7 @@ export function ProductMain({
           ) : null}
 
           <hr className="nwg-pdp-info__block nwg-pdp-info__separator" />
+          </div>
 
           {visibleOptions.length ? (
             <div className="nwg-pdp-info__block nwg-pdp-variants">

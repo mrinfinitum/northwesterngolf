@@ -78,7 +78,7 @@ function doralVideo(name: "daly-doral-3" | "daly-doral-4"): PdpSection {
 /** What ships in each John Daly Signature Set, keyed by product handle (also used by /llms.txt). "(…)" is the club length. */
 export const signatureSetContents: Record<string, string[]> = {
   "junior-john-daly-signature-set-ages-5-8": [
-    "Driver (34″)", "Hybrid (31″)", "7 Iron (29.5″)", "9 Iron (28.5″)", "Sand Wedge (28″)", "Putter (27″)", "Bag",
+    "Driver (34″)", "Hybrid (31″)", "7 Iron (29.5″)", "Sand Wedge (28″)", "Putter (27″)", "Bag",
   ],
   "junior-john-daly-signature-set-ages-9-12": [
     "Driver (40″)", "Fairway Wood (37″)", "Hybrid (35″)", "7 Iron (33″)", "9 Iron (32″)", "Sand Wedge (31″)", "Putter (30″)", "Bag",
@@ -97,7 +97,7 @@ const signatureSetDetails: Record<string, [Array<[string, string]>, Array<[strin
       ["Hybrid", "Highest quality metal alloy"],
     ],
     [
-      ["Irons", "431 stainless steel"],
+      ["7 Iron and sand wedge", "431 stainless steel"],
       ["Putter", "Metal alloy"],
       ["Shafts", "Low modulus graphite mix designed specifically for youth swing speeds"],
     ],

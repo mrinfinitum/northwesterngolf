@@ -57,7 +57,8 @@
 @media (min-width: 1000px) {
   .nwg-pdp-main { padding: 48px var(--pdp-gutter); }
   .nwg-pdp-main__grid {
-    align-items: start;
+    /* Rows stretch so the buy column can reach the bottom of a taller gallery. */
+    align-items: stretch;
     /* Photos and buy column at 5:4 (about 56/44), the buy column never under 420px. */
     gap: clamp(32px, 3vw, 52px);
     grid-template-columns: minmax(0, 5fr) minmax(420px, 4fr);
@@ -128,7 +129,7 @@
 
 @media (min-width: 1000px) {
   /* The photos stay in view while the buy column scrolls, so no empty space opens up beside it. */
-  .nwg-pdp-gallery { gap: 24px; position: sticky; top: 96px; }
+  .nwg-pdp-gallery { align-self: start; gap: 24px; position: sticky; top: 96px; }
   .nwg-pdp-gallery__viewport { margin-inline: 0; }
   .nwg-pdp-gallery__track { gap: 12px; padding-inline: 0; scroll-padding-inline: 0; }
 
@@ -267,7 +268,7 @@
 .nwg-pdp-info { min-width: 0; }
 
 .nwg-pdp-info__title {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -284,6 +285,7 @@
 
 .nwg-pdp-info__block { margin-block: 24px; }
 .nwg-pdp-info__block:last-child { margin-bottom: 0; }
+.nwg-pdp-info__head > :last-child { margin-bottom: 0; }
 
 .nwg-pdp-info__price {
   align-items: center;
@@ -515,12 +517,15 @@
 @media (min-width: 1000px) {
   /* Desktop: scale the set name with the info column so it stays on one line
      (≈15.4em wide in Barlow caps), up to 48px. */
-  .nwg-pdp-info { container-type: inline-size; }
-  .nwg-pdp-info__title { font-size: clamp(24px, 6.6cqi, 32px); }
+  /* When the gallery is taller, the blocks spread out evenly so the column ends level with it.
+     Flex column, so margins no longer collapse: keep only the top margin on each block. */
+  .nwg-pdp-info { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; }
+  .nwg-pdp-info > * { margin-bottom: 0; }
+  .nwg-pdp-info__title { font-size: clamp(26px, 6.3cqi, 40px); }
   .nwg-pdp-info__subtitle { font-size: max(0.56em, 18px); }
   .nwg-pdp-info__price,
   .nwg-pdp-info__installments { margin-block: 16px; }
-  .nwg-pdp-info__buy { margin-block: 28px; }
+  .nwg-pdp-info__buy { margin-top: 28px; }
 }
 
 /* ---------------------------------------------------------------- marquee */
