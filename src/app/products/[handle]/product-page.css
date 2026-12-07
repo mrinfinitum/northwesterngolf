@@ -126,7 +126,8 @@
 .nwg-pdp-gallery__thumbs-nav { display: none; }
 
 @media (min-width: 1000px) {
-  .nwg-pdp-gallery { gap: 24px; }
+  /* The photos stay in view while the buy column scrolls, so no empty space opens up beside it. */
+  .nwg-pdp-gallery { gap: 24px; position: sticky; top: 96px; }
   .nwg-pdp-gallery__viewport { margin-inline: 0; }
   .nwg-pdp-gallery__track { gap: 12px; padding-inline: 0; scroll-padding-inline: 0; }
 
@@ -446,8 +447,7 @@
   .nwg-pdp-info { display: flex; flex-direction: column; }
   .nwg-pdp-info > * { margin-bottom: 0; }
   .nwg-pdp-info > .nwg-pdp-info__intro,
-  .nwg-pdp-info > .nwg-pdp-govx,
-  .nwg-pdp-info > .nwg-pdp-accordions { order: 1; }
+  .nwg-pdp-info > .nwg-pdp-govx { order: 1; }
 }
 .nwg-pdp-info__cart-message { font-size: 14px; margin-top: 12px; }
 .nwg-pdp-info__cart-message.is-error { color: #c21f1f; }
@@ -470,40 +470,15 @@
 .nwg-pdp-govx img { flex-shrink: 0; height: 26px; width: 26px; }
 .nwg-pdp-govx p { font-size: 14px; line-height: 16px; margin: 0; max-width: 385px; padding-top: 1px; }
 
-.nwg-pdp-accordion { border-bottom: 1px solid rgb(var(--pdp-text) / 0.12); }
-.nwg-pdp-accordion:first-child { border-top: 1px solid rgb(var(--pdp-text) / 0.12); }
-.nwg-pdp-accordion summary {
-  align-items: center;
-  cursor: pointer;
-  display: flex;
-  font-weight: 700;
-  gap: 8px;
-  justify-content: space-between;
-  list-style: none;
-  padding-block: 20px;
+
+/* Product details + Shipping & Returns: open cards under the main grid (side by side on desktop). */
+.nwg-pdp-specs-section { display: grid; gap: 16px; margin: 32px auto 0; max-width: 1600px; }
+.nwg-pdp-specs-card { background: #fff; border-radius: 12px; padding: 20px; }
+.nwg-pdp-specs-card__title { font-size: 16px; font-weight: 800; letter-spacing: 0.02em; margin: 0 0 14px; text-transform: uppercase; }
+@media (min-width: 1000px) {
+  .nwg-pdp-specs-section { gap: 24px; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin-top: 48px; }
+  .nwg-pdp-specs-card { padding: 28px 32px; }
 }
-.nwg-pdp-accordion summary::-webkit-details-marker { display: none; }
-.nwg-pdp-accordion__chevron {
-  align-items: center;
-  background: rgb(var(--pdp-text) / 0.1);
-  border-radius: 9999px;
-  display: grid;
-  flex-shrink: 0;
-  height: 24px;
-  justify-items: center;
-  transition: 0.2s ease-in-out;
-  width: 24px;
-}
-.nwg-pdp-accordion__chevron svg { transform: rotate(90deg); }
-.nwg-pdp-accordion[open] .nwg-pdp-accordion__chevron {
-  background: rgb(var(--pdp-text));
-  color: #fff;
-  transform: rotate(180deg);
-}
-@media (pointer: fine) {
-  .nwg-pdp-accordion summary:hover .nwg-pdp-accordion__chevron { background: rgb(var(--pdp-text)); color: #fff; }
-}
-.nwg-pdp-accordion__content { margin-bottom: 20px; padding-right: 24px; }
 
 /* Label/value rows inside the Product details and Shipping & Returns panels. */
 .nwg-pdp-specs { margin: 0; }

@@ -12,14 +12,6 @@ export function ZoomIcon(props: IconProps) {
   );
 }
 
-export function ChevronSmallIcon(props: IconProps) {
-  return (
-    <svg aria-hidden="true" height="8" viewBox="0 0 5 8" width="5" {...props}>
-      <path d="m.75 7 3-3-3-3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
 export function ChevronIcon(props: IconProps) {
   return (
     <svg aria-hidden="true" height="10" viewBox="0 0 7 10" width="7" {...props}>

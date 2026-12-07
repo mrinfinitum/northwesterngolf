@@ -11,7 +11,7 @@ import { trackKlaviyoAddedToCart, trackKlaviyoViewedProduct } from "@/lib/klaviy
 import { isPreorderVariant, isPurchasable } from "@/lib/preorder";
 import type { ProductInfoContent } from "@/lib/product-content";
 import type { Money, Product, ProductVariant } from "@/lib/shopify";
-import { ChevronSmallIcon, InfoCircleIcon, OfferIcon, ShopPayLogo, StarIcon } from "./icons";
+import { InfoCircleIcon, OfferIcon, ShopPayLogo, StarIcon } from "./icons";
 import { ProductGallery } from "./ProductGallery";
 
 const GOVX_ICON = "https://cdn.shopify.com/extensions/01a13144-9e58-72de-8899-4066b420ebeb/0.0.18/assets/govx-id.svg";
@@ -381,21 +381,19 @@ export function ProductMain({
             </div>
           ) : null}
 
-          {info.accordions.length ? (
-            <div className="nwg-pdp-info__block nwg-pdp-accordions">
-              {info.accordions.map((item) => (
-                <details className="nwg-pdp-accordion" key={item.title}>
-                  <summary>
-                    <span>{item.title}</span>
-                    <span aria-hidden="true" className="nwg-pdp-accordion__chevron"><ChevronSmallIcon /></span>
-                  </summary>
-                  <div className="nwg-pdp-accordion__content nwg-pdp-prose" dangerouslySetInnerHTML={{ __html: item.html }} />
-                </details>
-              ))}
-            </div>
-          ) : null}
         </div>
       </div>
+      {/* Product details and shipping as an open, full-width section under the gallery and buy column. */}
+      {info.accordions.length ? (
+        <div className="nwg-pdp-specs-section">
+          {info.accordions.map((item) => (
+            <section className="nwg-pdp-specs-card" key={item.title}>
+              <h2 className="nwg-pdp-specs-card__title">{item.title}</h2>
+              <div className="nwg-pdp-prose" dangerouslySetInnerHTML={{ __html: item.html }} />
+            </section>
+          ))}
+        </div>
+      ) : null}
       {/* Phones only (CSS): price + buy button pinned to the bottom once the main button scrolls away. */}
       <div aria-hidden={buyInView} className={`nwg-pdp-sticky${buyInView ? "" : " is-visible"}`} inert={buyInView}>
         <div className="nwg-pdp-sticky__price">
