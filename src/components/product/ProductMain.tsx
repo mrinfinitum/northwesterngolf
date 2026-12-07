@@ -13,6 +13,7 @@ import type { ProductInfoContent } from "@/lib/product-content";
 import type { Money, Product, ProductVariant } from "@/lib/shopify";
 import { InfoCircleIcon, OfferIcon, ShopPayLogo, StarIcon } from "./icons";
 import { ProductGallery } from "./ProductGallery";
+import { ShareButton } from "./ShareButton";
 
 const GOVX_ICON = "https://cdn.shopify.com/extensions/01a13144-9e58-72de-8899-4066b420ebeb/0.0.18/assets/govx-id.svg";
 
@@ -235,18 +236,21 @@ export function ProductMain({
             ) : null}
           </h1>
 
-          {rating ? (
-            <a className="nwg-pdp-stars" href="#nwg-pdp-reviews">
-              <span aria-hidden="true" className="nwg-pdp-stars__icons">
-                {Array.from({ length: 5 }, (_, index) => (
-                  <StarIcon className={index < Math.round(rating.value) ? "is-filled" : undefined} key={index} />
-                ))}
-              </span>
-              <span className="sr-only">Rated {rating.value.toFixed(1)} out of 5. </span>
-              <span className="nwg-pdp-stars__value" aria-hidden="true">{rating.value.toFixed(1)}</span>
-              <span className="nwg-pdp-stars__count">{rating.count} review{rating.count === 1 ? "" : "s"}</span>
-            </a>
-          ) : null}
+          <div className="nwg-pdp-meta">
+            {rating ? (
+              <a className="nwg-pdp-stars" href="#nwg-pdp-reviews">
+                <span aria-hidden="true" className="nwg-pdp-stars__icons">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <StarIcon className={index < Math.round(rating.value) ? "is-filled" : undefined} key={index} />
+                  ))}
+                </span>
+                <span className="sr-only">Rated {rating.value.toFixed(1)} out of 5. </span>
+                <span className="nwg-pdp-stars__value" aria-hidden="true">{rating.value.toFixed(1)}</span>
+                <span className="nwg-pdp-stars__count">{rating.count} review{rating.count === 1 ? "" : "s"}</span>
+              </a>
+            ) : null}
+            <ShareButton title={product.title} />
+          </div>
 
           <div aria-live="polite" className="nwg-pdp-info__block nwg-pdp-info__price">
             <span className="nwg-pdp-price">

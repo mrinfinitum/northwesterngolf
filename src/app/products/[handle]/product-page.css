@@ -266,7 +266,7 @@
 .nwg-pdp-info { min-width: 0; }
 
 .nwg-pdp-info__title {
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -311,7 +311,12 @@
 .nwg-pdp-badge--preorder { background: #366683; }
 
 /* Klaviyo review stars under the title; jumps to the reviews section. */
-.nwg-pdp-stars { align-items: center; color: var(--color-ink, #111); display: inline-flex; flex-wrap: wrap; font-size: 15px; gap: 8px; line-height: 1.4; margin-top: 10px; text-decoration: none; }
+/* Rating and Share on one line under the title. */
+.nwg-pdp-meta { align-items: center; display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 10px; }
+.nwg-pdp-stars { align-items: center; color: var(--color-ink, #111); display: inline-flex; flex-wrap: wrap; font-size: 15px; gap: 8px; line-height: 1.4; text-decoration: none; }
+.nwg-pdp-share { align-items: center; background: none; border: 0; color: var(--color-ink, #111); cursor: pointer; display: inline-flex; font: inherit; font-size: 13px; font-weight: 700; gap: 8px; letter-spacing: 0.12em; padding: 4px 0; text-transform: uppercase; }
+.nwg-pdp-share svg { height: 18px; width: 18px; }
+.nwg-pdp-share:hover { color: var(--color-campaign-text, #bd4500); }
 .nwg-pdp-stars__icons { display: inline-flex; gap: 2px; }
 .nwg-pdp-stars__icons svg { color: #d6d6d2; height: 17px; width: 17.7px; }
 .nwg-pdp-stars__icons svg.is-filled { color: var(--color-campaign, #ff711f); }
@@ -505,7 +510,7 @@
   /* Desktop: scale the set name with the info column so it stays on one line
      (≈15.4em wide in Barlow caps), up to 48px. */
   .nwg-pdp-info { container-type: inline-size; }
-  .nwg-pdp-info__title { font-size: clamp(24px, 6.3cqi, 48px); }
+  .nwg-pdp-info__title { font-size: clamp(24px, 4.8cqi, 36px); }
   .nwg-pdp-info__subtitle { font-size: max(0.56em, 18px); }
   .nwg-pdp-info__price,
   .nwg-pdp-info__installments { margin-block: 16px; }
