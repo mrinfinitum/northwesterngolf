@@ -544,6 +544,15 @@
 }
 .nwg-pdp-accordion__content { margin-bottom: 20px; padding-right: 24px; }
 
+/* Label/value rows inside the Product details and Shipping & Returns panels. */
+.nwg-pdp-specs { margin: 0; }
+.nwg-pdp-specs > div { border-top: 1px solid rgb(var(--pdp-text) / 0.08); display: grid; gap: 16px; grid-template-columns: 112px minmax(0, 1fr); padding-block: 10px; }
+.nwg-pdp-specs > div:first-child { border-top: 0; padding-top: 0; }
+.nwg-pdp-specs dt { color: rgb(var(--pdp-text) / 0.6); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; line-height: 22px; text-transform: uppercase; }
+.nwg-pdp-specs dd { font-size: 15px; line-height: 22px; margin: 0; }
+.nwg-pdp-prose .nwg-pdp-specs-links { display: flex; font-size: 13px; gap: 16px; margin-top: 12px; }
+.nwg-pdp-specs-links a { color: rgb(var(--pdp-text) / 0.7); text-decoration: underline; text-underline-offset: 3px; }
+
 @media (min-width: 700px) {
   .nwg-pdp-swatch { height: 50px; padding-inline: 24px; }
   .nwg-pdp-offers { gap: 16px; }
