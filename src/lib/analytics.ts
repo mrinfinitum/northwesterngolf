@@ -53,14 +53,14 @@ const enabled = process.env.NEXT_PUBLIC_VERCEL_ENV === "production";
 /** Sends a GA4 event once the Google tag is ready. No-op outside production. */
 export function trackEvent(name: string, params: Record<string, unknown>) {
   if (typeof window === "undefined" || !enabled) return;
-  // Page-load events can fire before Next's afterInteractive script defines gtag and
-  // sends `config`; anything queued ahead of `config` has no destination and is dropped.
-  // Wait (up to ~10s) for gtag, so the event lands after `config`.
+  // Page-load events can fire before the Google tag (lazyOnload, after the page loads)
+  // defines gtag and sends `config`; anything queued ahead of `config` has no destination
+  // and is dropped. Wait (up to ~30s) for gtag, so the event lands after `config`.
   let tries = 0;
   const attempt = () => {
     const send = gtag();
     if (send) send("event", name, params);
-    else if (++tries < 40) window.setTimeout(attempt, 250);
+    else if (++tries < 120) window.setTimeout(attempt, 250);
   };
   attempt();
 }

@@ -22,7 +22,8 @@ fbq('init', ${JSON.stringify(id)});`;
 
   return (
     <>
-      <Script dangerouslySetInnerHTML={{ __html: init }} id="nwg-meta-pixel" />
+      {/* After the page has loaded, for speed; trackMeta sends the server copy at once. */}
+      <Script dangerouslySetInnerHTML={{ __html: init }} id="nwg-meta-pixel" strategy="lazyOnload" />
       <MetaPixelPageViews />
     </>
   );

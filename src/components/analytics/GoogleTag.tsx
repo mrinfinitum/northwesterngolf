@@ -22,8 +22,9 @@ gtag('config', ${JSON.stringify(id)}, nwgOptedOut ? { allow_google_signals: fals
 
   return (
     <>
-      <Script dangerouslySetInnerHTML={{ __html: init }} id="nwg-google-tag-init" />
-      <Script id="nwg-google-tag" src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`} />
+      {/* After the page has loaded, to keep the hero paint (LCP) fast; events wait for it. */}
+      <Script dangerouslySetInnerHTML={{ __html: init }} id="nwg-google-tag-init" strategy="lazyOnload" />
+      <Script id="nwg-google-tag" strategy="lazyOnload" src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`} />
     </>
   );
 }
