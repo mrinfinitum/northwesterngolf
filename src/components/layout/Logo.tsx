@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const LOGO_URL = "https://cdn.shopify.com/s/files/1/0728/0869/3923/files/northwestern-logo.svg?v=1765076945";
-const LOGO_LIGHT_URL = "https://cdn.shopify.com/s/files/1/0728/0869/3923/files/New-Northwestern-light-rs-logo.webp?v=1760615019";
+export const LOGO_LIGHT_URL = "https://cdn.shopify.com/s/files/1/0728/0869/3923/files/New-Northwestern-light-rs-logo.webp?v=1760615019";
 
 export function Logo() {
   return (
