@@ -16,12 +16,12 @@
 
 /* Collection banner */
 .nwg-col-header {
-  margin: 32px var(--nwg-col-gutter);
+  margin: 32px var(--nwg-col-gutter) 20px;
   text-align: center;
 }
 
 .nwg-col-eyebrow {
-  color: var(--color-campaign-text, #bd4500);
+  color: var(--color-campaign, #ff711f);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -621,7 +621,7 @@
     --nwg-col-gutter: 32px;
   }
   .nwg-col-header {
-    margin-block: 64px;
+    margin-block: 64px 47px;
   }
   .nwg-col-title {
     font-size: 64px;
