@@ -37,17 +37,27 @@ function sendServerEvent(event: string, eventId: string, params?: Record<string,
   void fetch("/api/meta-events", { body, headers: { "content-type": "application/json" }, keepalive: true, method: "POST" }).catch(() => {});
 }
 
-/** Sends a standard Meta event once the pixel is loaded. No-op where the pixel isn't rendered. */
+/** The pixel is rendered on production only (see src/app/layout.tsx). */
+const pixelLive = process.env.NEXT_PUBLIC_VERCEL_ENV === "production";
+
+/**
+ * Sends a standard Meta event. The pixel loads after the page (lazyOnload, for speed),
+ * so on production the server copy goes out at once, which counts visitors who leave
+ * before the pixel arrives; the browser copy follows when fbq exists (up to ~30s) and
+ * Meta de-duplicates the two by event ID. Elsewhere both wait for the pixel, so
+ * nothing is sent where it isn't rendered.
+ */
 export function trackMeta(event: string, params?: Record<string, unknown>) {
   if (typeof window === "undefined") return;
   const eventId = newEventId();
+  if (pixelLive) sendServerEvent(event, eventId, params);
   let tries = 0;
   const attempt = () => {
     const fbq = (window as unknown as { fbq?: unknown }).fbq;
     if (typeof fbq === "function") {
       (fbq as Fbq)("track", event, params, { eventID: eventId });
-      sendServerEvent(event, eventId, params);
-    } else if (++tries < 40) window.setTimeout(attempt, 250);
+      if (!pixelLive) sendServerEvent(event, eventId, params);
+    } else if (++tries < 120) window.setTimeout(attempt, 250);
   };
   attempt();
 }
