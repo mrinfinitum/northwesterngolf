@@ -6,5 +6,6 @@ import Script from "next/script";
  * klaviyo.js reads when it loads).
  */
 export function KlaviyoOnsite({ companyId }: { companyId: string }) {
-  return <Script id="nwg-klaviyo" src={`https://static.klaviyo.com/onsite/js/${encodeURIComponent(companyId)}/klaviyo.js`} />;
+  // After the page has loaded (forms open after a delay anyway); queued events wait for it.
+  return <Script id="nwg-klaviyo" strategy="lazyOnload" src={`https://static.klaviyo.com/onsite/js/${encodeURIComponent(companyId)}/klaviyo.js`} />;
 }
