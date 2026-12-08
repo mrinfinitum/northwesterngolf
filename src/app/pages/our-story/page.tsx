@@ -53,7 +53,7 @@ export default function OurStoryPage() {
           </div>
         </div>
         <div className="os-hero__media">
-          <Image alt={HERO.alt} className="os-hero__image" fill priority sizes="(max-width: 1400px) 100vw, 1320px" src={HERO.src} style={{ objectPosition: HERO.focus }} />
+          <Image alt={HERO.alt} className="os-hero__image" fetchPriority="high" fill preload sizes="(max-width: 1400px) 100vw, 1320px" src={HERO.src} style={{ objectPosition: HERO.focus }} />
         </div>
       </section>
 

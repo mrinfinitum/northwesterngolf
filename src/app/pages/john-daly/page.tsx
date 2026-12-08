@@ -192,7 +192,7 @@ export default async function JohnDalyPage() {
  * phones keep the original frame.
  */
 function HeroImage() {
-  const common = { alt: "John Daly at the top of his backswing at Doral, with his Signature Set bag", fill: true, priority: true, sizes: "100vw" };
+  const common = { alt: "John Daly at the top of his backswing at Doral, with his Signature Set bag", fetchPriority: "high" as const, fill: true, loading: "eager" as const, sizes: "100vw" };
   const {
     props: { srcSet: desktop },
   } = getImageProps({ ...common, src: "/images/daly/jd-hero-doral-wide.jpg" });

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { PdpVideo } from "@/lib/product-content";
+import { usePlayWhenVisible } from "./usePlayWhenVisible";
 
 const PATHS = {
   muted: "M11 5 6 9H3v6h3l5 4V5zM16 9l5 6M21 9l-5 6",
@@ -31,17 +32,13 @@ export function FeatureVideoPlayer({ video }: { video: PdpVideo }) {
   // A phone-only source (`media`) is the vertical cut, so the frame goes 9:16 there.
   const verticalOnPhones = video.sources.some((source) => source.media);
 
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    element.muted = true;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    element.play().catch(() => undefined);
-  }, []);
+  const userPaused = useRef(false);
+  usePlayWhenVisible(ref, video.poster, userPaused);
 
   function togglePlay() {
     const element = ref.current;
     if (!element) return;
+    userPaused.current = !element.paused;
     if (element.paused) element.play().catch(() => undefined);
     else element.pause();
   }
@@ -67,7 +64,6 @@ export function FeatureVideoPlayer({ video }: { video: PdpVideo }) {
   return (
     <div className={`nwg-film${verticalOnPhones ? " nwg-film--vertical-phone" : ""}`}>
       <video
-        autoPlay
         className="nwg-film__video"
         loop
         muted
@@ -79,8 +75,8 @@ export function FeatureVideoPlayer({ video }: { video: PdpVideo }) {
           if (element.duration) setProgress(element.currentTime / element.duration);
         }}
         playsInline
-        poster={video.poster}
-        preload="metadata"
+       
+        preload="none"
         ref={ref}
       >
         {video.sources.map((source) => (

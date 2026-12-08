@@ -128,7 +128,8 @@ export function ProductGallery({ activeIndex, media, onActiveIndexChange, produc
               <Image
                 alt={image.altText || productTitle}
                 height={image.height ?? 3000}
-                priority={index === 0}
+                fetchPriority={index === 0 ? "high" : undefined}
+                preload={index === 0}
                 sizes="(max-width: 999px) calc(100vw - 40px), min(760px, 50vw)"
                 src={image.url}
                 width={image.width ?? 3000}
