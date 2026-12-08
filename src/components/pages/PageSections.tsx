@@ -18,7 +18,7 @@ function ArtDirectedImage({
   priority?: boolean;
 }) {
   const common = { alt: desktop.alt, sizes: "100vw" };
-  const { props: desktopProps } = getImageProps({ ...common, ...desktop, priority });
+  const { props: desktopProps } = getImageProps({ ...common, ...desktop, fetchPriority: priority ? "high" : undefined, loading: priority ? "eager" : undefined });
   const mobileSrcSet = mobile ? getImageProps({ ...common, ...mobile }).props.srcSet : undefined;
   return (
     <picture>
@@ -33,7 +33,7 @@ function Section({ first, section }: { first: boolean; section: PageSection }) {
     case "banner":
       return (
         <section className="nwg-page-banner">
-          <Image alt="" className="nwg-page-banner__image" fill priority={first} sizes="100vw" src={section.image} style={section.focus ? { objectPosition: section.focus } : undefined} />
+          <Image alt="" className="nwg-page-banner__image" fill fetchPriority={first ? "high" : undefined} preload={first} sizes="100vw" src={section.image} style={section.focus ? { objectPosition: section.focus } : undefined} />
           <div className="nwg-page-banner__overlay" style={{ opacity: section.overlayOpacity }} />
           <div className="nwg-page-banner__container">
             <div className="nwg-page-banner__left">
@@ -50,7 +50,7 @@ function Section({ first, section }: { first: boolean; section: PageSection }) {
       return (
         <section className={`nwg-center-hero${section.image ? "" : " nwg-center-hero--plain"}`}>
           {section.image ? (
-            <Image alt="" className="nwg-center-hero__image" fill priority={first} sizes="100vw" src={section.image} style={section.focus ? { objectPosition: section.focus } : undefined} />
+            <Image alt="" className="nwg-center-hero__image" fill fetchPriority={first ? "high" : undefined} preload={first} sizes="100vw" src={section.image} style={section.focus ? { objectPosition: section.focus } : undefined} />
           ) : null}
           <div className="nwg-center-hero__content">
             <p className="nwg-center-hero__eyebrow">{section.eyebrow}</p>

@@ -121,7 +121,7 @@ export default async function CollectionPage({ params, searchParams }: Collectio
       <header className="nwg-col-header">
         {handle === "all" ? (
           <>
-            <Image alt="" className="nwg-col-daly" height={811} priority sizes="56px" src="/images/daly/jd-caricature.png" width={640} />
+            <Image alt="" className="nwg-col-daly" height={811} loading="eager" sizes="56px" src="/images/daly/jd-caricature.png" width={640} />
             <p className="nwg-col-eyebrow">{allProductsCollection.eyebrow}</p>
           </>
         ) : null}

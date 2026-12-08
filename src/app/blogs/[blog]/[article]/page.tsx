@@ -55,7 +55,8 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           alt={article.image.altText ?? article.title}
           className="nwg-article__image"
           height={article.image.height ?? 800}
-          priority
+          fetchPriority="high"
+          preload
           sizes="(min-width: 1000px) 1000px, 100vw"
           src={article.image.url}
           width={article.image.width ?? 1200}
