@@ -23,5 +23,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 if (${OPTED_OUT_EXPRESSION}) clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
 }`;
 
-  return <Script dangerouslySetInnerHTML={{ __html: init }} id="nwg-clarity" />;
+  // After the page has loaded: recordings don't need the first second, and it keeps the
+  // hero paint (LCP) off the main thread's critical path.
+  return <Script dangerouslySetInnerHTML={{ __html: init }} id="nwg-clarity" strategy="lazyOnload" />;
 }
