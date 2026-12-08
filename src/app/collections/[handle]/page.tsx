@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 import { allProductsCollection, collectionDefaultSort, FALLBACK_COLLECTION_SORT } from "@/components/collection/collection-config";
 import {
@@ -118,7 +119,12 @@ export default async function CollectionPage({ params, searchParams }: Collectio
   return (
     <div className="nwg-col">
       <header className="nwg-col-header">
-        {handle === "all" ? <p className="nwg-col-eyebrow">{allProductsCollection.eyebrow}</p> : null}
+        {handle === "all" ? (
+          <>
+            <Image alt="" className="nwg-col-daly" height={811} priority sizes="56px" src="/images/daly/jd-caricature.png" width={640} />
+            <p className="nwg-col-eyebrow">{allProductsCollection.eyebrow}</p>
+          </>
+        ) : null}
         <h1 className="nwg-col-title">{title}</h1>
         {intro ? <p className="nwg-col-intro">{intro}</p> : null}
       </header>
