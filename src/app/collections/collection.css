@@ -621,7 +621,7 @@
     --nwg-col-gutter: 32px;
   }
   .nwg-col-header {
-    margin-block: 44px 8px;
+    margin-block: 64px;
   }
   .nwg-col-title {
     font-size: 64px;
@@ -730,7 +730,6 @@
 
 .nwg-col-layout.nwg-col-layout--wide {
   grid-template-columns: minmax(0, 1fr);
-  margin-top: 8px;
 }
 
 @media screen and (min-width: 1150px) {
