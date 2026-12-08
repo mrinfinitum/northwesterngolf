@@ -9,6 +9,9 @@ import {
   type SearchParamsRecord,
 } from "@/components/collection/listing-state";
 import { ListingEmptyState, ProductListing } from "@/components/collection/ProductListing";
+import { ShopBenefits } from "@/components/collection/ShopBenefits";
+import { ProofPoints } from "@/components/content/ProofPoints";
+import { Testimonials } from "@/components/content/Testimonials";
 import {
   getAllProductsListing,
   getCollectionListing,
@@ -18,6 +21,8 @@ import {
 import { emptyCollectionDestination, missingLegacyCollections } from "@/config/legacy-redirects";
 import { metadataTitle, openGraphBase } from "@/lib/seo";
 import "../collection.css";
+// Brand story section (ProofPoints) styles.
+import "../../home.css";
 
 type CollectionPageProps = {
   params: Promise<{ handle: string }>;
@@ -113,6 +118,7 @@ export default async function CollectionPage({ params, searchParams }: Collectio
   return (
     <div className="nwg-col">
       <header className="nwg-col-header">
+        {handle === "all" ? <p className="nwg-col-eyebrow">{allProductsCollection.eyebrow}</p> : null}
         <h1 className="nwg-col-title">{title}</h1>
         {intro ? <p className="nwg-col-intro">{intro}</p> : null}
       </header>
@@ -138,6 +144,13 @@ export default async function CollectionPage({ params, searchParams }: Collectio
           />
         )}
       </div>
+      {listing.products.length ? (
+        <>
+          <ShopBenefits />
+          <ProofPoints />
+          <Testimonials />
+        </>
+      ) : null}
     </div>
   );
 }

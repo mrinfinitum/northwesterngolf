@@ -20,6 +20,14 @@
   text-align: center;
 }
 
+.nwg-col-eyebrow {
+  color: var(--color-campaign-text, #bd4500);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
 .nwg-col-intro {
   color: var(--color-ink-subdued);
   font-size: 0.9375rem;
@@ -402,6 +410,56 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* Benefits strip under the grid (Callaway-style: four columns with dividers). */
+.nwg-shop-benefits {
+  border-block: 1px solid var(--nwg-col-border);
+  display: grid;
+  gap: 28px;
+  list-style: none;
+  margin: 0 var(--nwg-col-gutter);
+  padding: 40px 0;
+  text-align: center;
+}
+.nwg-shop-benefits p {
+  margin: 0;
+}
+.nwg-shop-benefits__title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.nwg-shop-benefits__body {
+  color: var(--nwg-col-subdued);
+  font-size: 15px;
+  line-height: 1.5;
+  margin-top: 6px !important;
+  text-wrap: pretty;
+}
+.nwg-shop-benefits__body a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media screen and (min-width: 700px) {
+  .nwg-shop-benefits {
+    gap: 32px 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 48px 0;
+  }
+}
+@media screen and (min-width: 1000px) {
+  .nwg-shop-benefits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .nwg-shop-benefits li {
+    padding-inline: 24px;
+  }
+  .nwg-shop-benefits li + li {
+    border-left: 1px solid var(--nwg-col-border);
+  }
+}
+
 /* Buttons */
 .nwg-col-button {
   align-items: center;
@@ -563,7 +621,7 @@
     --nwg-col-gutter: 32px;
   }
   .nwg-col-header {
-    margin-block: 64px;
+    margin-block: 44px 8px;
   }
   .nwg-col-title {
     font-size: 64px;
@@ -672,6 +730,7 @@
 
 .nwg-col-layout.nwg-col-layout--wide {
   grid-template-columns: minmax(0, 1fr);
+  margin-top: 8px;
 }
 
 @media screen and (min-width: 1150px) {
