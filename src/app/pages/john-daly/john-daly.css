@@ -108,6 +108,15 @@
   position: absolute;
   z-index: -1;
 }
+@media (min-width: 1000px) {
+  /* Wide photo: open course on the left under the headline, John on the right. */
+  .jd-hero__image { object-position: 12% 40%; }
+  .jd-hero::after {
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 50%) 0%, rgb(0 0 0 / 28%) 35%, rgb(0 0 0 / 0) 58%),
+      linear-gradient(0deg, rgb(0 0 0 / 35%) 0%, rgb(0 0 0 / 0) 40%);
+  }
+}
 .jd-hero__content { margin-inline: auto; max-width: var(--jd-max); width: 100%; }
 .jd-hero__content > * { max-width: 560px; }
 .jd-hero__headline {

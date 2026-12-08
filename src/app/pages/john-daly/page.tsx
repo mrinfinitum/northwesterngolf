@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { SetCards } from "@/components/content/SetCards";
 import { getSignatureSets } from "@/lib/signature-sets";
@@ -37,14 +37,7 @@ export default async function JohnDalyPage() {
     <article className="jd">
       {/* Hero: full-bleed swing at Doral, headline over the sky and lake. */}
       <section className="jd-hero">
-        <Image
-          alt="John Daly at the top of his backswing at Doral, with his Signature Set bag"
-          className="jd-hero__image"
-          fill
-          priority
-          sizes="100vw"
-          src="/images/daly/jd-hero.jpg"
-        />
+        <HeroImage />
         <div className="jd-hero__content">
           <p className="jd-eyebrow">John Daly × Northwestern Golf</p>
           <h1 className="jd-hero__headline">
@@ -184,5 +177,27 @@ export default async function JohnDalyPage() {
         <Link className="jd-button" href="#sets">Shop the Signature Sets</Link>
       </section>
     </article>
+  );
+}
+
+/**
+ * Hero photo with art direction: desktop gets the course widened on the left
+ * (Photoshop Generative Fill) so John and his bag sit clear of the headline;
+ * phones keep the original frame.
+ */
+function HeroImage() {
+  const common = { alt: "John Daly at the top of his backswing at Doral, with his Signature Set bag", fill: true, priority: true, sizes: "100vw" };
+  const {
+    props: { srcSet: desktop },
+  } = getImageProps({ ...common, src: "/images/daly/jd-hero-doral-wide.jpg" });
+  const {
+    props: { srcSet: mobile, ...rest },
+  } = getImageProps({ ...common, src: "/images/daly/jd-hero.jpg" });
+  return (
+    <picture>
+      <source media="(min-width: 1000px)" srcSet={desktop} />
+      <source srcSet={mobile} />
+      <img {...rest} alt={common.alt} className="jd-hero__image" />
+    </picture>
   );
 }
