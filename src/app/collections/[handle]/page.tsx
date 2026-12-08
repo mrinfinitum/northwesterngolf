@@ -133,6 +133,8 @@ export default async function CollectionPage({ params, searchParams }: Collectio
             }}
             list={{ id: handle, name: title }}
             products={listing.products}
+            // Three sets don't need filters; they come back if the catalog grows (or a filtered URL is opened).
+            showControls={isFiltered || listing.products.length > 6}
           />
         )}
       </div>

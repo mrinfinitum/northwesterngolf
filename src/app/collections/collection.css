@@ -628,6 +628,14 @@
   }
 }
 
+/* No filters: the sets use the full width, three across from 900px. */
+@media screen and (min-width: 900px) {
+  .nwg-col-grid--wide {
+    gap: 48px 32px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media screen and (min-width: 1000px) {
   .nwg-col,
   .nwg-search {
@@ -662,6 +670,10 @@
   }
 }
 
+.nwg-col-layout.nwg-col-layout--wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 @media screen and (min-width: 1150px) {
   .nwg-col-layout {
     margin-bottom: 80px;
@@ -675,6 +687,9 @@
 }
 
 @media screen and (min-width: 1400px) {
+  .nwg-col-layout.nwg-col-layout--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .nwg-col-title {
     font-size: 80px;
   }

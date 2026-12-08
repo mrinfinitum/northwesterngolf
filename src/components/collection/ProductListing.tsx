@@ -18,6 +18,7 @@ export function ProductListing({
   config,
   list,
   products,
+  showControls = true,
   showCount = true,
 }: {
   clearHref: string;
@@ -25,6 +26,8 @@ export function ProductListing({
   /** GA4 item list (view_item_list / select_item). */
   list: { id: string; name: string };
   products: Product[];
+  /** Filters + sort; off for a small catalog, where the sets fill the full width instead. */
+  showControls?: boolean;
   /** Mobile "N products" line; the live search template omits it. */
   showCount?: boolean;
 }) {
@@ -45,6 +48,18 @@ export function ProductListing({
         }]
       : []),
   ];
+
+  if (!showControls) {
+    return (
+      <div className="nwg-col-layout nwg-col-layout--wide">
+        <ItemListTracker items={listItems(products)} listId={list.id} listName={list.name}>
+          <div className="nwg-col-grid nwg-col-grid--wide">
+            {products.map((product, index) => <ProductCard key={product.id} priority={index < 3} product={product} />)}
+          </div>
+        </ItemListTracker>
+      </div>
+    );
+  }
 
   return (
     <div className="nwg-col-layout">

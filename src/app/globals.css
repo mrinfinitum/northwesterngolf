@@ -653,6 +653,13 @@ button:hover > .circle-chevron { background: var(--color-brand); color: var(--co
 .product-card__price { color: var(--color-ink-subdued); display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
 .product-card__sale-price { color: var(--color-sale); }
 .product-card__compare-price { color: var(--color-ink-subdued); }
+.product-card__rating { align-items: center; color: var(--color-ink, #111); display: inline-flex; font-size: 14px; gap: 6px; line-height: 1.4; margin: 2px 0 4px; text-decoration: none; }
+.product-card__stars { display: inline-flex; gap: 2px; }
+.product-card__stars svg { color: #d6d6d2; height: 15px; width: 15.6px; }
+.product-card__stars svg.is-filled { color: var(--color-campaign, #ff711f); }
+.product-card__rating-value { font-weight: 700; }
+.product-card__rating-count { color: var(--color-ink-subdued); }
+.product-card__rating:hover .product-card__rating-count { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (hover: hover) {
   .product-card__figure:hover .product-card__image--secondary { opacity: 1; }
