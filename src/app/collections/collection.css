@@ -20,6 +20,17 @@
   text-align: center;
 }
 
+.nwg-col-daly {
+  display: block;
+  height: auto;
+  margin: 0 auto 12px;
+  width: 48px;
+}
+@media screen and (min-width: 700px) {
+  .nwg-col-daly {
+    width: 56px;
+  }
+}
 .nwg-col-eyebrow {
   color: var(--color-campaign, #ff711f);
   font-size: 13px;
