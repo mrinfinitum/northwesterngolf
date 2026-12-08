@@ -117,6 +117,11 @@
       linear-gradient(0deg, rgb(0 0 0 / 35%) 0%, rgb(0 0 0 / 0) 40%);
   }
 }
+/* Header logo lockup, smaller, in white over the photo. */
+.jd-hero__lockup { align-items: center; display: flex; gap: 10px; margin: 0; }
+.jd-hero__lockup-wordmark { display: block; height: auto; width: clamp(150px, 15vw, 220px); }
+.jd-hero__lockup-x { display: block; height: auto; width: clamp(20px, 2vw, 28px); }
+.jd-hero__lockup-daly { display: block; height: clamp(40px, 4.2vw, 58px); width: auto; }
 .jd-hero__content { margin-inline: auto; max-width: var(--jd-max); width: 100%; }
 .jd-hero__content > * { max-width: 560px; }
 .jd-hero__headline {

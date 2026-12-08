@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { SetCards } from "@/components/content/SetCards";
+import { LOGO_LIGHT_URL } from "@/components/layout/Logo";
 import { getSignatureSets } from "@/lib/signature-sets";
 import { metadataTitle, openGraphBase } from "@/lib/seo";
 import "./john-daly.css";
@@ -39,7 +40,12 @@ export default async function JohnDalyPage() {
       <section className="jd-hero">
         <HeroImage />
         <div className="jd-hero__content">
-          <p className="jd-eyebrow">John Daly × Northwestern Golf</p>
+          {/* Same lockup as the header (white versions): Northwestern × John Daly caricature. */}
+          <p aria-label="Northwestern Golf × John Daly" className="jd-hero__lockup">
+            <Image alt="" className="jd-hero__lockup-wordmark" height={28} sizes="240px" src={LOGO_LIGHT_URL} width={220} />
+            <img alt="" className="jd-hero__lockup-x" height={100} src="/images/brush-x.svg" width={100} />
+            <Image alt="" className="jd-hero__lockup-daly" height={254} sizes="64px" src="/images/daly/jd-caricature-white-sm.png" width={200} />
+          </p>
           <h1 className="jd-hero__headline">
             <span className="jd-sr">John Daly: </span>
             <span>Grip It.</span>
