@@ -85,4 +85,18 @@ export const promoEvents: PromoBar[] = [
     offer: "20% off + free shipping",
     subline: "Use code GRIPIT at checkout",
   },
+  {
+    cta: { href: "/collections/all", label: "Shop sets" },
+    // Christmas Day, 11:59 PM Eastern. 20% only (GRIPIT free shipping ended Dec 9).
+    // The Shopify compare-at prices must stay in place until then.
+    endsAt: "2026-12-25T23:59:00-05:00",
+    hero: {
+      cta: "Shop the sets",
+      eyebrow: "John Daly Golf Clubs",
+      note: "Ends Christmas Day",
+    },
+    label: "Holiday Event",
+    offer: "20% off sitewide",
+    subline: "John Daly Signature Sets",
+  },
 ];
