@@ -314,6 +314,7 @@
 .club-row__title { font-size: 1.0625rem; font-weight: 700; line-height: 1.25; }
 .club-row__price { display: flex; gap: 10px; margin-top: 4px; }
 .club-row__price s { color: var(--color-muted); }
+.club-row__price:has(s) { color: var(--color-campaign-text); }
 
 .club-row__arrow {
   align-items: center;
